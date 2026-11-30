@@ -1,0 +1,44 @@
+<!-- RETIRED 2026-11-14 - not pasted into Square, not in use.
+     Seena chose to keep Square's own dots. Kept only as a record of how
+     the loader works, in case the question comes up again. -->
+
+<!-- Mike & Patty's — loading animation: pennants instead of dots
+
+     WHERE: Square dashboard -> Website settings -> Tracking tools ->
+     "Add custom header code". Paste this ALONGSIDE the header-bar script tag;
+     both fit inside the 2,000-character field (444 of 2,000 used).
+
+     WHY IT IS INLINE AND NOT IN header-bar.js
+     The loader is on screen before any external script has finished
+     downloading, so hosted CSS arrives too late to catch it. This has to be
+     inline in the head to apply from the first paint.
+
+     WHY IT IS A SCRIPT RATHER THAN A STYLE BLOCK  (learned 2026-11-14)
+     Square validates the root tags in that field and rejects a style block:
+       "Invalid HTML detected. Only script, noscript, meta are allowed as
+        root HTML tags."
+     So the CSS is injected by a script instead of pasted as markup. It still
+     runs in the head before first paint, so the timing argument above holds.
+
+     HOW SQUARE'S LOADER WORKS (read off the live site, 2026-11-14)
+     .loading-view is a full-screen position:fixed overlay, z-index 100, with
+     a TRANSPARENT background — the page shows through, so there is no flash.
+     Inside are three .dot-container elements. Each is a 12.66x54 box filled
+     with a gradient in Mike's Green, and the visible shape comes from a
+     mask-image. The bounce is the keyframes animating mask-position between
+     "center bottom" and "center top".
+
+     So the colour is already on-brand (Square derives it from the theme), and
+     the SHAPE is just a mask. Replacing the mask replaces the shape and the
+     animation keeps running untouched. That is the whole trick.
+
+     DELIBERATELY NOT DONE: giving .loading-view a solid green background. It
+     is transparent today, so navigation is seamless. Making it opaque would
+     flash a full-screen green panel on every page change, which is worse on a
+     fast connection, not better.
+
+     FAILURE MODE: if Square renames .dot-container, this stops matching and
+     the loader silently returns to its default dots. Nothing breaks.
+
+     PASTE EVERYTHING BELOW THIS LINE (350 characters). -->
+<script>(function(){var m="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpolygon points='1,1.5 1,10.5 11,6' fill='%23000'/%3E%3C/svg%3E\")",s=document.createElement("style");s.textContent=".loading-view .dot-container{-webkit-mask-image:"+m+";mask-image:"+m+"}";document.head.appendChild(s)})();</script>

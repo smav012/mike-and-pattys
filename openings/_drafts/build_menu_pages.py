@@ -1,0 +1,89 @@
+"""Build the per-location menu landing pages.
+
+    python _drafts/build_menu_pages.py
+
+Reads _drafts/menu-template.html and _drafts/menu-locations.json and writes
+_drafts/menu-<slug>/index.html for every location. Icons are the A-frame
+exports in _drafts/icons/ (Figma REST SVG exports): their background rects are
+stripped and the colours inverted for the green page (green ink -> mint via
+currentColor, mint knockouts -> Mike's Green).
+"""
+import json
+import pathlib
+import re
+import urllib.parse
+
+HERE = pathlib.Path(__file__).resolve().parent
+GROUP_W, GROUP_H = 1587, 706          # A-frame pennant group the icon boxes are measured in
+GREEN, MINT_FIGMA = "#074E44", "#C2E6DD"
+
+
+def clean_svg(path, cls, label=None):
+    s = (HERE / path).read_text(encoding="utf-8")
+    s = re.sub(r'<rect width="[\d.]+" height="[\d.]+" fill="#E5E5E5"/>\s*', "", s)
+    s = re.sub(r'<rect width="3083\.64" height="4594"[^>]*/>\s*', "", s)   # A-frame background
+    s = s.replace(GREEN, "@@INK@@").replace(MINT_FIGMA, GREEN).replace("@@INK@@", "currentColor")
+    s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
+    aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    s = s.replace("<svg ", f'<svg class="{cls}" {aria} ', 1)
+    return s.strip()
+
+
+def esc(t):
+    return t.replace("&", "&amp;")
+
+
+def build(loc, template):
+    flag = ('<img class="lockup-flag" src="../../assets/branding/M%26P%20Flag_Mint.svg" '
+            'alt="Mike &amp; Patty\'s">')
+    icon_pos, alt_width = "", "0"
+    if loc.get("lockup_alt"):
+        alt = loc["lockup_alt"]
+        lockup = "  " + clean_svg(alt["file"], "lockup-alt", esc(alt["label"]))
+        alt_width = alt["width"]
+    else:
+        icon_html = ""
+        if loc.get("icon"):
+            x, y, w = loc["icon"]["box"]
+            icon_pos = (f"left: {x / GROUP_W * 100:.2f}%; top: {y / GROUP_H * 100:.2f}%; "
+                        f"width: {w / GROUP_W * 100:.2f}%;")
+            icon_html = "\n    " + clean_svg(loc["icon"]["file"], "lockup-icon")
+        lockup = ("  <!-- Same lockup as the A-frames: pennant tilted -6.9deg, location icon tucked\n"
+                  "       under its tail (positions from the A-frame, as percentages). -->\n"
+                  f'  <div class="lockup">\n    {flag}{icon_html}\n  </div>')
+
+    maps_q = urllib.parse.quote_plus(f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
+    out = template
+    for key, val in {
+        "LOCKUP": lockup,
+        "ICON_POS": icon_pos,
+        "ALT_WIDTH": alt_width,
+        "NAME": esc(loc["name"]),
+        "HOURS_LEAD": esc(loc["hours_lead"]),
+        "HOURS_TEXT": esc(loc["hours_text"]),
+        "HOURS_JSON": json.dumps(loc["hours"]),
+        "MAPS_Q": maps_q,
+        "ADDR1": esc(loc["addr1"]),
+        "ADDR2": esc(loc["addr2"]),
+        "ORDER_URL": esc(loc["order_url"]),
+    }.items():
+        out = out.replace("{{" + key + "}}", val)
+    if loc.get("todo"):
+        out = out.replace("<title>", f'<!-- TODO: {esc(loc["todo"])} -->\n<title>', 1)
+    left = re.findall(r"\{\{[A-Z_]+\}\}", out)
+    assert not left, f'{loc["slug"]}: unfilled {left}'
+    dest = HERE / f'menu-{loc["slug"]}' / "index.html"
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(out, encoding="utf-8")
+    return dest
+
+
+def main():
+    template = (HERE / "menu-template.html").read_text(encoding="utf-8")
+    data = json.loads((HERE / "menu-locations.json").read_text(encoding="utf-8"))
+    for loc in data["locations"]:
+        print("wrote", build(loc, template).relative_to(HERE.parent))
+
+
+if __name__ == "__main__":
+    main()

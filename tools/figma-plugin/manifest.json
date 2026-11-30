@@ -1,0 +1,73 @@
+{
+  "name": "M&P Screen Styles",
+  "id": "mp-screen-styles-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  },
+  "menu": [
+    {
+      "name": "1. Apply screen styles (already run)",
+      "command": "apply"
+    },
+    {
+      "name": "2. Text fixes (already run)",
+      "command": "textFixes"
+    },
+    {
+      "name": "3. Fix print menus + re-link (already run)",
+      "command": "fixPrint"
+    },
+    {
+      "name": "4. Finish masters + print styles (already run)",
+      "command": "finishPrint"
+    },
+    {
+      "name": "5. Reflow text (run any time layout looks off)",
+      "command": "reflow"
+    },
+    {
+      "name": "6. Drinks / sides fix + reflow (already run)",
+      "command": "drinksSides"
+    },
+    {
+      "name": "7. BOW + LEX linking, new masters + reflow (already run)",
+      "command": "bowLex"
+    },
+    {
+      "name": "8. NEW badge + sides fixes + reflow (already run)",
+      "command": "badgeTidy"
+    },
+    {
+      "name": "9. Copy audit + reflow (already run)",
+      "command": "copyAudit"
+    },
+    {
+      "name": "10. Avocado 2.5 + reflow (already run)",
+      "command": "avocadoPrice"
+    },
+    {
+      "name": "11. A-frame flow: labels, prices, columns (run again after edits)",
+      "command": "aframeFlow"
+    },
+    {
+      "name": "12. FHB: short prices + reflow (already run)",
+      "command": "fhbTidy"
+    },
+    {
+      "name": "13. LEX: short prices + reflow (run this)",
+      "command": "lexTidy"
+    },
+    {
+      "name": "14. LEX screen 2: one type scale (run after 13)",
+      "command": "lexScreen2Type"
+    }
+  ]
+}

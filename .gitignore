@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+**/.DS_Store
+._*
+Thumbs.db
+
+# Design sources: never committed — this repo is public
+*.ai
+*.psd
+*.sketch
+*.fig
+*.indd
+*.afdesign
+*.afphoto
+
+# Local tooling
+.claude/settings.local.json
+node_modules/
+__pycache__/

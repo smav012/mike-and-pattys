@@ -1,0 +1,51 @@
+# Deploys openings/ to GitHub Pages at openings.mikeandpattys.com.
+#
+# The folder is served from the site ROOT, so /charlestown/ and /northborough/
+# stay exactly where the printed QR codes point. Never rename a location
+# folder inside openings/.
+#
+# Mirrors what Jekyll used to do when the old repo published from its root:
+# anything starting with "_" or "." is left out (so _drafts/ and _template/
+# stay unpublished), and Markdown files are not served.
+name: Deploy openings site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "openings/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site from openings/
+        run: |
+          mkdir _site
+          rsync -a --exclude='_*' --exclude='.*' --exclude='*.md' openings/ _site/
+          echo "Published files:"; find _site -type f | sort
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

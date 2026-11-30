@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Design source + scratch files. Kept locally, never published — this repo is
+# public and serves via GitHub Pages, so anything committed is downloadable.
+*.ai
+~ai-*.tmp
+*.psd
+*.sketch
+*.fig
+*.indd
+*.afdesign
+*.afphoto
+
+# Raster branding exports: the pages inline SVG, so the PNGs are not needed
+# at runtime. The SVGs stay tracked — they are the sources the embeds inline.
+assets/branding/*.png
+assets/photos/*
+!assets/photos/Carolina Caviar for Coming Soon.png
+!assets/photos/og-charlestown.png
+!assets/photos/favicon.png
+!assets/photos/social-image.png
+!assets/photos/social-image_ch.png
+!assets/photos/social-image_nb.png
+!assets/photos/northborough-hero.png
+
+# Local preview scratch
+_prev.html
+_preview*.html
+_eggytest.html
+node_modules/
+.cache/
+
+# Local dev server config
+.claude/
+
+# Local harness for the Square header bar
+_devtest/
