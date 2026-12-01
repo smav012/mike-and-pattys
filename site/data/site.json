@@ -29,12 +29,16 @@
         "line": "Awarded Boston Magazine's Best of 2022"
       },
       {
-        "name": "Hotbox Pizza",
-        "line": "South Shore bar pizza and North Shore roast beef"
+        "name": "Hot Box",
+        "line": "South Shore bar pizza and North Shore roast beef",
+        "url": "https://www.eathotbox.com/",
+        "link": "Order from Hot Box"
       },
       {
         "name": "Flourhouse Bakery",
-        "line": "Breads and pastries made daily"
+        "line": "Breads and pastries made daily",
+        "url": "https://www.flourhousebakery.com/#38",
+        "link": "See the Flourhouse menu"
       }
     ]
   },
@@ -103,27 +107,63 @@
       "url": "https://www.yelp.com/collection/o_x7rS3j9gBTmPDqycu4TQ/Top-Places-to-Eat-in-Boston-according-to-Yelp-Elites"
     }
   ],
-  "faq_draft": true,
+  "faq_draft": false,
   "faq": [
     {
-      "q": "Can I order ahead?",
-      "a": "Yes: order online for pickup at every location except Logan Airport. High Street Place orders go through Toast; the rest through our online ordering."
+      "q": "What are the hours and locations of Mike & Patty's?",
+      "a": "Mike & Patty's has several locations including Bay Village, High Street, Jamaica Plain, Lexington, Logan Airport, Newton at Flourhouse Bakery and Somerville. Each location may have different operating hours.",
+      "link": [
+        "See every location's hours",
+        "/locations/"
+      ]
+    },
+    {
+      "q": "What type of food does Mike & Patty's serve?",
+      "a": "We specialize in All Day sandwiches. Our menu features items like the “Fancy” (Vital Farms pasture-raised fried eggs, bacon, cheddar cheese, avocado, red onions and house mayo on our toasted Flourhouse multigrain), and various other unique sandwich options.",
+      "link": [
+        "See the menu",
+        "/menu/"
+      ]
+    },
+    {
+      "q": "Can I order online from Mike & Patty's?",
+      "a": "Yes, you can order online. We have a convenient online ordering system for each of our locations.",
+      "link": [
+        "Order online",
+        "order"
+      ]
+    },
+    {
+      "q": "Does Mike & Patty's offer a kids menu?",
+      "a": "Yes, we have a kids menu which includes options like a Kids Grilled Cheese and a Kids Happy Meal that comes with a sandwich, drink, and an adventure book."
+    },
+    {
+      "q": "Are there vegan options available at Mike & Patty's?",
+      "a": "Yes, we have two vegan options available. We have our Vegan Breakfast Burrito that features vegan scrambled eggs, vegan Gouda, golden hash brown, avocado, pico de gallo, roasted poblano, salsa verde and salsa roja on a supersized flour tortilla. We also have our Classic that can be made vegan when ordering online or in-store. We can accommodate vegans with our Classic sandwich by substituting the eggs and cheese with our vegan alternatives."
+    },
+    {
+      "q": "What is the history behind Mike & Patty's?",
+      "a": "The original location in Bay Village was started in 2008, and it has since grown into a well-known breakfast and sandwich shop in Boston.",
+      "link": [
+        "Our story",
+        "/about/"
+      ]
     },
     {
       "q": "How do Rewards work?",
-      "a": "You earn 1 point for every $1 you spend. Rewards start at 50 points, with a hash brown or a chocolate chunk cookie, and go up to a full sandwich."
+      "a": "You earn 1 point for every $1 you spend. Rewards start at 50 points, with a hash brown or a chocolate chunk cookie, and go up to a full sandwich.",
+      "link": [
+        "Join Rewards",
+        "/rewards/"
+      ]
     },
     {
-      "q": "Do you have vegan options?",
-      "a": "Yes: the Classic and the Mission Bfast Burrito both come in a vegan version."
-    },
-    {
-      "q": "How far ahead do I need to book catering?",
-      "a": "We need catering orders 48 hours in advance. Send us the details on the catering page and we'll confirm."
-    },
-    {
-      "q": "What are your hours?",
-      "a": "Hours vary by location — every location's hours are on the Locations page."
+      "q": "How far ahead do I need to order catering?",
+      "a": "We require catering orders to be placed 48 hours in advance.",
+      "link": [
+        "Plan a catering order",
+        "/catering/"
+      ]
     }
   ],
   "rewards": {
@@ -137,7 +177,7 @@
       ],
       [
         "Redeem from 50 points",
-        "Start with a hash brown or a chocolate chunk cookie, and work up to a full sandwich: Classic, Carolina Caviar, Fancy, Ruby Melt and more."
+        "Start with a hash brown or a chocolate chunk cookie, and work up to a full sandwich: Classic, Carolina Caviar, Fancy and more."
       ],
       [
         "Exclusive offers",
@@ -170,5 +210,6 @@
         "quote": "Best vegetarian breakfast burrito. Very flavorful, great taste and you will want to keep on going back for the taste and quality."
       }
     ]
-  }
+  },
+  "faq_source": "mikeandpattys.com/faq and the home page FAQ, 2026-12-01. Copied as written except: Lexington and Logan added to the locations answer, 'click here' made a link, 'Your Tiny Sandwich Shop' dropped from the history answer. Rewards and catering answers come from those pages."
 }

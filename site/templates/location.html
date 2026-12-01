@@ -27,12 +27,12 @@
 <section class="section">
   <div class="wrap">
     <div class="head-row">
-      <div class="head"><p class="label">Menu at {{ loc.name }}</p><h2>What's on</h2></div>
+      <div class="head"><p class="label">Menu at {{ loc.name }}</p><h2>What's on</h2><p class="menu-key" style="margin:0"><span class="star" aria-hidden="true">★</span> Our faves</p></div>
       {% if loc.order_url %}<a class="text-link" href="{{ loc.order_url }}" data-mp-link="order">Order from {{ loc.name }} <svg class="icon"><use href="#i-arrow"/></svg></a>{% endif %}
     </div>
     {% for sec in loc_menu.sections %}
     <section class="menu-section">
-      <h3 style="font-size:2rem">{{ sec.title }}</h3>
+      <h3 class="menu-cat">{{ sec.title }}</h3>
     {{ menu_lists(sec["items"]) }}
     </section>
     {% endfor %}

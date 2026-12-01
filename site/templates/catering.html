@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block description %}Mike & Patty's catering: breakfast sandwiches for the office, pickup or delivery. Order 48 hours ahead.{% endblock %}
 {% block main %}
-<section class="page-head">
+<section class="page-head catering-page">
   <div class="wrap two-col">
     <div>
       <h1>Catering</h1>
@@ -42,11 +42,12 @@
         <div><button class="btn btn-primary" type="submit">Send request</button></div>
       </form>
     </div>
-    <aside>
-      <img src="/brand/eggy-coffee.svg" alt="" width="200" height="200" style="width:176px;margin-bottom:24px">
-      <figure class="quote"><p>Delicious breakfast sandwiches and great options for different dietary preferences. The order arrived on time and still hot.</p><cite class="small">KS, Boston</cite></figure>
-      <figure class="quote"><p>They were right on time and the office loved everything we ordered.</p><cite class="small">Jacob, Boston</cite></figure>
+    <aside class="theme-mint" style="padding:24px;border-radius:32px">
+      <p class="label" style="margin-bottom:16px">What offices are saying</p>
+      <figure class="review"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>Delicious breakfast sandwiches and great options for different dietary preferences. The order arrived on time and still hot.</blockquote><figcaption>KS, Boston</figcaption></figure>
+      <figure class="review" style="margin-top:16px"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>They were right on time and the office loved everything we ordered.</blockquote><figcaption>Jacob, Boston</figcaption></figure>
     </aside>
   </div>
+  <img class="catering-eggy" src="/brand/eggy-coffee.svg" alt="" width="200" height="200">
 </section>
 {% endblock %}

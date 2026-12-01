@@ -3,6 +3,8 @@
 {# Hero follows the 2026 window signs: big mint type on green, the sandwich
    cut-out running off the edge, a mustard sticker. Copy from the current site. #}
 <section class="hero theme-green">
+  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true">
+  <img class="hero-bg hero-bg-smiley" src="/brand/smiley-mint.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="label" style="margin-top:8px">Meet Mike &amp; Patty's</p>
     <h1 class="t-hero">Boston's favorite <span class="accent">sandwich spot</span></h1>
@@ -25,7 +27,7 @@
       </div>
       <a class="text-link" href="/menu/">Full menu <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
-    {% set lineup = [("grilled-crack", "Breakfast Grilled Crack"), ("carolina-caviar", "Carolina Caviar"), ("baller", "Baller")] %}
+    {% set lineup = [("fancy", "Fancy"), ("carolina-caviar", "Carolina Caviar"), ("baller", "Baller"), ("patz-turkey", "Patz Turkey")] %}
     {% set by_name = {} %}
     {% for sec in menu.sections %}{% for it in sec["items"] %}{% set _ = by_name.update({it.name: it}) %}{% endfor %}{% endfor %}
     <div class="lineup">
@@ -55,7 +57,7 @@
       </a>
       {% endfor %}
     </div>
-    {% if openings %}<p class="muted" style="margin-top:24px">Opening soon in {% for o in openings %}<a href="https://locations.mikeandpattys.com/{{ o.slug }}/">{{ o.name }}</a>{% if not loop.last %} and {% endif %}{% endfor %}</p>{% endif %}
+    {% if openings %}<p class="muted openings-line" style="margin-top:28px">Opening soon in {% for o in openings %}<a href="https://locations.mikeandpattys.com/{{ o.slug }}/">{{ o.name }}</a>{% if not loop.last %} and {% endif %}{% endfor %}</p>{% endif %}
   </div>
 </section>
 
@@ -80,6 +82,8 @@
 <section class="section">
   <div class="wrap pair">
     <div class="panel theme-green">
+      <img class="rw-star" src="/brand/star.svg" alt="" style="right:16%;top:10%;width:20px">
+      <img class="rw-star" src="/brand/star.svg" alt="" style="right:7%;top:20%;width:14px">
       <p class="label">Catering</p>
       <h2>Bring Mike &amp; Patty's to the office</h2>
       <p>Breakfast for a crowd, picked up or delivered. We need orders 48 hours in advance.</p>
