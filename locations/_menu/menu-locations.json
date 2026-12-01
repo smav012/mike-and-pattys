@@ -184,7 +184,8 @@
       "lockup_partner": {
         "file": "icons/hotbox.svg",
         "label": "Hotbox"
-      }
+      },
+      "qr_icon": "icons/bow-market.svg"
     },
     {
       "slug": "lexington",
