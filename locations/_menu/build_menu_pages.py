@@ -94,11 +94,35 @@ def build(loc, template):
     return dest
 
 
+def build_index(data):
+    """locations/index.html: every location, then the openings."""
+    t = (HERE / "index-template.html").read_text(encoding="utf-8")
+    def li(slug, name, town, status, link, hours=None):
+        data_hours = f" data-hours='{json.dumps(hours)}'" if hours else ""
+        town_html = f'<span class="town">{esc(town)}</span>' if town and town != name else ""
+        return (f'    <li>\n      <a class="loc" href="/{slug}/" data-mp-link="{link}" data-slug="{slug}"{data_hours}>\n'
+                f'        <span><span class="name">{esc(name)}</span>{town_html}</span>\n'
+                f'        <span class="status">{esc(status)}</span>\n      </a>\n    </li>')
+
+    def summary(l):                 # short hours line for the list; JS swaps in Open now / Closed
+        return l["hours_text"] if l["hours_lead"] == "Every day" else l["hours_lead"]
+
+    locs = "\n".join(li(l["slug"], l["name"], l["addr2"].split(",")[0], summary(l), "location", l["hours"])
+                     for l in data["locations"])
+    opens = "\n".join(li(o["slug"], o["name"], o.get("town", ""), o["status"], "opening")
+                      for o in data["openings"])
+    out = t.replace("{{LOCATIONS}}", locs).replace("{{OPENINGS}}", opens)
+    dest = HERE.parent / "index.html"
+    dest.write_text(out, encoding="utf-8")
+    return dest
+
+
 def main():
     template = (HERE / "menu-template.html").read_text(encoding="utf-8")
     data = json.loads((HERE / "menu-locations.json").read_text(encoding="utf-8"))
     for loc in data["locations"]:
         print("wrote", build(loc, template).relative_to(HERE.parent.parent))
+    print("wrote", build_index(data).relative_to(HERE.parent.parent))
 
 
 if __name__ == "__main__":

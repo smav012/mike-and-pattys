@@ -3,21 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mike &amp; Patty's — Openings</title>
+<!-- GENERATED from _menu/index-template.html by _menu/build_menu_pages.py.
+     Locations come from menu-locations.json ("locations"), openings from its "openings" list. -->
+<title>Mike &amp; Patty's — Locations</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Mike &amp; Patty's opening landing pages.">
+<meta name="description" content="Mike &amp; Patty's locations: hours, menus, ordering and rewards.">
 <link rel="icon" type="image/png" href="/assets/photos/favicon.png">
 
-<meta property="og:title" content="Mike &amp; Patty's — Openings">
-<meta property="og:description" content="New Mike &amp; Patty's locations, as they open.">
+<meta property="og:title" content="Mike &amp; Patty's — Locations">
+<meta property="og:description" content="Every Mike &amp; Patty's: hours, menus, ordering and rewards.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://locations.mikeandpattys.com/">
 <meta property="og:image" content="https://locations.mikeandpattys.com/assets/photos/social-image.png">
 <meta property="og:image:width" content="1201">
 <meta property="og:image:height" content="631">
-<meta property="og:image:alt" content="Mike &amp; Patty's — Openings">
+<meta property="og:image:alt" content="Mike &amp; Patty's — Locations">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://www.mikeandpattys.com" crossorigin>
+
+<!-- Google Analytics, same property as the location pages. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8YPWVHZ04H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8YPWVHZ04H');
+</script>
 
 <style>
 /* Fonts: self-hosted on mikeandpattys.com, served with CORS. */
@@ -50,14 +61,14 @@
 .flag-ink   { fill: var(--mp-green-dark); }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { min-height: 100%; }
 body {
   margin: 0;
   background: var(--mp-green-dark);
   color: var(--mp-mint);
   font-family: "BentonSans", system-ui, -apple-system, sans-serif;
-  display: flex; align-items: center; justify-content: center;
-  padding: 2rem 1.25rem;
+  display: flex; justify-content: center;
+  padding: 2.25rem 1.25rem 2rem;
 }
 
 main { width: 100%; max-width: 30rem; }
@@ -104,7 +115,14 @@ a.loc {
   font-size: 1.0625rem;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-a.loc .status {
+a.loc .name { display: block; }
+a.loc .town {
+  display: block; margin-top: 0.125rem;
+  font-family: "BentonSans", system-ui, sans-serif; font-weight: 400;
+  text-transform: none; letter-spacing: 0; font-size: 0.8125rem;
+  color: var(--mp-mint-muted);
+}
+a.loc .status { text-align: right; flex-shrink: 0;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--mp-mint-muted);
@@ -114,9 +132,19 @@ a.loc:hover, a.loc:focus-visible {
   border-color: var(--mp-mustard);
   color: var(--mp-green-dark);
 }
-a.loc:hover .status, a.loc:focus-visible .status { color: var(--mp-green-dark); }
+a.loc:hover .status, a.loc:focus-visible .status,
+a.loc:hover .town, a.loc:focus-visible .town { color: var(--mp-green-dark); }
+a.loc .status.is-open { color: var(--mp-mustard); }
 a.loc:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
+.section-title {
+  margin: 2.5rem 0 0.875rem; padding-top: 1.5rem;
+  border-top: 1px solid rgba(195,229,221,0.2);
+  text-align: center;
+  font-family: "BentonSans Cond", system-ui, sans-serif; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem;
+  color: var(--mp-mustard);
+}
 .foot {
   margin-top: 2.25rem;
   font-size: 0.8125rem;
@@ -129,19 +157,59 @@ a.loc:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 <main>
   <svg class="pennant" role="img" aria-label="Mike &amp; Patty's" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436.05 153.06"> <g> <g> <polygon class="flag-field" points="0 0 0 153.06 436.05 76.53 0 0"/> <g> <path class="flag-ink" d="M17.3,22.56c3.57.28,7.13.64,10.7,1.01,2.09,22.46,2.97,45.05,4.29,67.56.03,0,.04,0,.07,0,1.29-22.18,2.17-44.44,4.36-66.55,3.87.47,7.74.98,11.6,1.51,0,33.67,0,67.34,0,101.01-3.09.42-6.19.83-9.28,1.22,0-15.2,0-30.4,0-45.6.01-7.64.07-15.29.08-22.93-.06,0-.09,0-.15,0-.3,8.19-.72,16.39-1.2,24.57-1.04,14.85-1.91,29.75-3.57,44.55-1.98.23-2.96.35-4.9.56-1.7-14.82-2.54-29.75-3.52-44.62-.5-8.56-.81-17.14-1.14-25.71-.06,0-.08,0-.14,0,.14,7.97.07,15.94.07,23.9,0,15.64,0,31.29,0,46.93-2.97.29-4.43.43-7.27.65,0-36.01,0-72.02,0-108.03Z"/> <path class="flag-ink" d="M53.66,26.82c3.37.48,6.73.96,10.09,1.46,0,32.2,0,64.4,0,96.6-3.36.5-6.73.99-10.09,1.46,0-33.17,0-66.35,0-99.52Z"/> <path class="flag-ink" d="M69.19,29.09c3.31.5,6.62,1,9.93,1.51,0,12.76,0,25.52,0,38.28.94-6.77,1.93-13.53,3.38-20.21,1.22-5.67,2.47-11.34,3.91-16.96,3.47.53,5.19.79,8.6,1.3-2.89,10.9-5.38,21.9-7.74,32.93,2.75,18.04,5.39,36.12,8.9,54.03-3.33.5-6.66,1-9.99,1.51-2.24-12.17-3.94-24.44-5.64-36.69-.57,3.02-.85,4.53-1.41,7.54,0,10.08,0,20.15,0,30.23-3.31.51-6.62,1.01-9.93,1.51,0-31.66,0-63.32,0-94.98Z"/> <path class="flag-ink" d="M97.54,33.4c6.53.97,13.06,1.92,19.61,2.79,0,4.02,0,8.03,0,12.05-3.3-.42-6.59-.84-9.89-1.28,0,6.9,0,13.81,0,20.71,2.82.13,4.21.2,6.95.32v11.98c-2.74.05-4.13.08-6.95.13,0,8.85,0,17.69,0,26.54,3.41-.46,6.83-.9,10.24-1.34,0,3.87,0,7.74,0,11.61-6.66.88-13.32,1.85-19.96,2.84,0-28.79,0-57.58,0-86.37Z"/> <path class="flag-ink" d="M127.85,97.59c-.01-8.18,2.22-16.47,6.91-23.69-1.55-6.13-2.82-12.27-2.78-18.36.04-5.69,1.41-18.14,10.16-16.96,7.45,1,9.21,9.65,9.01,15.68-.28,8.03-2.96,14.94-7.92,21.52.41,1.5.88,2.7,1.42,4.39,1.04,3.11,2.31,6.22,3.72,9.17.75-4.88,1-9.79,1.22-14.71,2.79.02,4.19.03,6.98.05-.44,7.52-1.03,15.09-2.78,22.44,1.35,2.09,2.64,3.19,3.79,3.45,0,3.71,0,7.43,0,11.14-2.92.24-6.34-1.92-7.99-4.17-2.07,3.65-5.44,6.58-9.68,7.16-9.85,1.34-12.04-9.96-12.05-17.11ZM144.71,101.17c-2.1-3.84-3.78-7.9-5.28-12-.47-1.3-1.08-2.8-1.49-4.53-1.32,3.77-1.73,7.68-1.9,11.57-.13,3,.73,8.53,4.74,8.26,1.64-.11,2.91-1.41,3.93-3.3ZM144.03,54.62c.01-3.38-.68-5.46-2.03-5.6-1.62-.17-2.52,2.47-2.44,6.35.08,4.01.6,7.8,1.35,11.82,1.93-3.89,3.1-8.23,3.12-12.57Z"/> <path class="flag-ink" d="M169.29,43.43c3.39.53,6.77,1.05,10.16,1.57,10.43,1.56,12.44,12.48,12.46,21.05.02,8.72-1.58,20.22-12.73,20.59-.51.03-.77.04-1.29.06,0,7.22,0,14.44,0,21.66-3.44.53-5.16.8-8.6,1.34,0-22.09,0-44.19,0-66.28ZM179.31,77.34c4.78-.03,3.94-8.87,4-11.57.06-2.94.58-10.79-4.06-11.15-.54-.06-.81-.09-1.35-.14,0,7.62,0,15.24,0,22.87.57,0,.85,0,1.42,0Z"/> <path class="flag-ink" d="M198.07,47.55c3.63.52,5.44.77,9.07,1.25,2.64,18.11,5.37,36.21,8.19,54.29-3.55.42-5.32.65-8.87,1.12-.48-4.1-.95-8.2-1.42-12.29-2.22.16-3.33.25-5.55.42-.48,4.34-.95,8.68-1.42,13.03-3.3.47-4.96.71-8.26,1.2,2.65-19.69,5.4-39.36,8.26-59.02ZM204.57,85.24c-.52-5.02-1.05-10.11-1.63-15.05-.24-2.03-.41-4.05-.61-6.27-.03,0-.04,0-.07,0-.2,2.27-.4,4.18-.61,6.23-.51,5.1-1.1,10.19-1.69,15.29,1.84-.08,2.76-.12,4.6-.2Z"/> <path class="flag-ink" d="M219.34,58.46c-2.63-.2-3.94-.31-6.57-.54,0-3.28,0-4.92,0-8.2,7.58.91,15.18,1.7,22.76,2.66,0,2.94,0,4.41,0,7.36-2.97-.26-4.41-.39-7.19-.61,0,14.16,0,28.32,0,42.48-3.77.45-5.47.6-9,1,0-14.72,0-29.44,0-44.16Z"/> <path class="flag-ink" d="M244.29,60.57c-3.18-.3-4.74-.45-7.76-.72,0-2.93,0-4.4,0-7.32,9.04,1.19,18.06,2.51,27.08,3.84,0,2.43,0,3.66,0,6.12-3.39-.34-5.07-.52-8.37-.85,0,12.11,0,24.23,0,36.34-3.65.53-7.29,1.05-10.94,1.56,0-12.99,0-25.99,0-38.98Z"/> <path class="flag-ink" d="M274.75,82.92c-3.63-8.73-7.01-17.54-10.26-26.42,3.87.57,7.74,1.15,11.6,1.73,1.12,3.33,2.26,6.66,3.42,9.98.63,2.17,1.44,4.66,1.8,6.44.07,0,.11,0,.18,0,.27-1.82,1.17-4.17,1.89-6.18,1.04-2.91,2.11-5.81,3.24-8.68,3.4.5,6.8.99,10.21,1.47-3.82,6.85-7.14,13.95-10.39,21.09,0,3.67,0,7.34,0,11.01-3.9.57-7.8,1.15-11.7,1.73,0-4.06,0-8.11,0-12.17Z"/> <path class="flag-ink" d="M304.42,67.87c-2.13-.17-3.21-.26-5.37-.44,0-2.38,0-3.56,0-5.86,4.01.56,8.01,1.11,12.02,1.63,0,1.84,0,2.78,0,4.69-2.05,1.96-3.09,3.01-5.17,5.23-1.81-.06-2.72-.09-4.55-.15,1.23-2.12,1.85-3.14,3.07-5.1Z"/> <path class="flag-ink" d="M314.64,81.64c3.28-.26,6.56-.51,9.85-.73.8,3.36,1.7,4.15,4.55,3.94,2.24-.16,3.42-.84,3.42-2.17,0-1.86-3.4-3.09-7.34-4.76-3.59-1.53-9.44-4.12-9.48-8.21-.05-5.29,9.09-5.03,12.93-4.65,4.4.44,11.8,1.06,12.48,6.99-3.3.04-5.04.04-8.67.04-.45-3.2-1.57-3.59-3.66-3.74-1.86-.13-2.66.51-2.66,1.57,0,2.28,3.45,3.89,6.98,5.38,2.98,1.26,8.4,3.17,8.47,6.79.1,4.69-9.15,5.56-12.57,5.91-5.65.57-13.3,1.11-14.32-6.37Z"/> </g> </g> </g> </svg>
 
-  <h1>Openings</h1>
-  <p class="sub">Mike &amp; Patty's — Good Eats Ahead</p>
+  <h1>Locations</h1>
+  <p class="sub">Hours, menus &amp; rewards</p>
 
-  <ul>
+  <ul class="locations">
     <li>
-      <a class="loc" href="/charlestown/">
-        <span>Charlestown</span>
+      <a class="loc" href="/jamaica-plain/" data-mp-link="location" data-slug="jamaica-plain" data-hours='[[480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840]]'>
+        <span><span class="name">Jamaica Plain</span></span>
+        <span class="status">8 AM – 2 PM</span>
+      </a>
+    </li>
+    <li>
+      <a class="loc" href="/bay-village/" data-mp-link="location" data-slug="bay-village" data-hours='[[450, 840], [450, 840], [450, 840], [450, 840], [450, 840], [450, 840], [450, 840]]'>
+        <span><span class="name">Bay Village</span><span class="town">Boston</span></span>
+        <span class="status">7:30 AM – 2 PM</span>
+      </a>
+    </li>
+    <li>
+      <a class="loc" href="/high-street/" data-mp-link="location" data-slug="high-street" data-hours='[null, [420, 840], [420, 840], [420, 840], [420, 840], [420, 840], [540, 900]]'>
+        <span><span class="name">High Street Place</span><span class="town">Boston</span></span>
+        <span class="status">Closed Sundays</span>
+      </a>
+    </li>
+    <li>
+      <a class="loc" href="/bow-market/" data-mp-link="location" data-slug="bow-market" data-hours='[[480, 1260], [480, 1260], [480, 1260], [480, 1260], [480, 1260], [480, 1380], [480, 1380]]'>
+        <span><span class="name">Bow Market</span><span class="town">Somerville</span></span>
+        <span class="status">Sun–Thu 8 AM – 9 PM · Fri–Sat 8 AM – 11 PM</span>
+      </a>
+    </li>
+    <li>
+      <a class="loc" href="/lexington/" data-mp-link="location" data-slug="lexington" data-hours='[[420, 840], [420, 840], [420, 840], [420, 840], [420, 840], [420, 840], [420, 840]]'>
+        <span><span class="name">Lexington</span></span>
+        <span class="status">7 AM – 2 PM</span>
+      </a>
+    </li>
+    <li>
+      <a class="loc" href="/newton/" data-mp-link="location" data-slug="newton" data-hours='[[480, 810], [480, 810], [480, 810], [480, 810], [480, 810], [480, 810], [480, 810]]'>
+        <span><span class="name">Newton</span></span>
+        <span class="status">8 AM – 1:30 PM</span>
+      </a>
+    </li>
+  </ul>
+
+  <h2 class="section-title">Openings</h2>
+  <ul class="openings">
+    <li>
+      <a class="loc" href="/charlestown/" data-mp-link="opening" data-slug="charlestown">
+        <span><span class="name">Charlestown</span></span>
         <span class="status">Opening Soon</span>
       </a>
     </li>
     <li>
-      <a class="loc" href="/northborough/">
-        <span>Northborough</span>
+      <a class="loc" href="/northborough/" data-mp-link="opening" data-slug="northborough">
+        <span><span class="name">Northborough</span></span>
         <span class="status">Coming Soon</span>
       </a>
     </li>
@@ -149,5 +217,32 @@ a.loc:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
   <p class="foot">Back to <a href="https://www.mikeandpattys.com">mikeandpattys.com</a></p>
 </main>
+<script>
+/* Live "Open now" / "Closed" per location, Boston time. data-hours = Sun..Sat
+   [open, close] minutes after midnight, or null. Without JS the hours text stays. */
+(function () {
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    var now = (+get('hour') % 24) * 60 + (+get('minute'));
+    [].forEach.call(document.querySelectorAll('[data-hours]'), function (a) {
+      var h = JSON.parse(a.getAttribute('data-hours'))[day];
+      var s = a.querySelector('.status');
+      var open = h && now >= h[0] && now < h[1];
+      s.textContent = open ? 'Open now' : 'Closed';
+      if (open) s.classList.add('is-open');
+    });
+  } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-mp-link]');
+    if (!a || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'menu_link_click', {
+      link_name: a.dataset.mpLink, destination_url: a.href,
+      opening_location: a.getAttribute('data-slug'), transport_type: 'beacon'
+    });
+  }, false);
+})();
+</script>
 </body>
 </html>

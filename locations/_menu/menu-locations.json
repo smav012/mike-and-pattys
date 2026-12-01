@@ -270,5 +270,17 @@
       },
       "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St)."
     }
+  ],
+  "openings": [
+    {
+      "slug": "charlestown",
+      "name": "Charlestown",
+      "status": "Opening Soon"
+    },
+    {
+      "slug": "northborough",
+      "name": "Northborough",
+      "status": "Coming Soon"
+    }
   ]
 }
