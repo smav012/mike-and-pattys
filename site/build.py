@@ -102,6 +102,10 @@ def main():
     # Main menu: the shared core, items most shops carry. Each location page
     # gets exactly its own menu (Square shops only; Toast/Logan aren't synced).
     menu = filtered(lambda it: len(it.get("at", [])) >= core_min)
+    # The /menu/ page renders every section; mark which ones have shared items,
+    # so ones that don't (Lunch) start hidden until a shop that has them is chosen.
+    for sec in full_menu["sections"]:
+        sec["core"] = any(len(it.get("at", [])) >= core_min for it in sec["items"])
     raw = load(LOCATIONS)
     locations = prep_locations(raw)
     # Faves in the order data/menu-rules.json lists them (menu.json follows Square's order).
@@ -122,7 +126,8 @@ def main():
     # breakfast cut-off; the main site's BOW location would show Hot Box
     # evening slots, so it must not be used for BOW.
     sites = {"www.mikeandpattys.com": rules["square"]["base"],
-             "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816")}
+             "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816"),
+             "www.flourhousebakery.com": rules["square"]["base"].replace("260465419236602008", "998357157350776096")}
     pickup = []
     for l in locations:
         if not l.get("order_url"):

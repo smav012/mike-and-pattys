@@ -280,8 +280,8 @@
           810
         ]
       ],
-      "order_url": "https://www.mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y",
-      "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St). Lockup: M&P Flourhouse Bakery logo (icons/mp-flourhouse.svg); page name hidden because the logo names it.",
+      "order_url": "https://www.flourhousebakery.com/s/order?location=LCTZGX9FFMH5Y",
+      "todo": "Orders go through Flourhouse's own Square site (flourhousebakery.com = 'Mike & Patty's @ Flourhouse'), which also sells the bakery's breads and pastries. Don't point it at the main mikeandpattys.com site (as on 2026-12-01): that only has M&P's menu. ?location=LCTZGX9FFMH5Y opens it on 140R Adams St.",
       "qr_icon": "icons/flourhouse-f.svg",
       "hide_name": true,
       "lockup_alt": {
