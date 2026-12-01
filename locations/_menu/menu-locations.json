@@ -187,13 +187,18 @@
       },
       "qr_icon": "icons/bow-market.svg",
       "hours_extra": [
-        "Hot Box: Mon–Thu 11–2 & 5–9 PM",
-        "Fri–Sat 11 AM – 10 PM · Sun 11 AM – 8 PM"
+        "Hot Box menu after M&P closes",
+        "Mon–Thu 5–9 PM · Fri–Sat until 10 · Sun until 8"
       ],
       "partner_order": {
         "label": "Hot Box menu",
         "note": "Bar pizza, subs & burgers at Bow Market",
         "url": "https://www.eathotbox.com/s/order?location=L53XBTN4HEKNC"
+      },
+      "site_page": {
+        "url": "https://www.mikeandpattys.com/somerville",
+        "label": "About this location",
+        "note": "Bow Market on mikeandpattys.com"
       }
     },
     {

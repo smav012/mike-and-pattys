@@ -55,12 +55,26 @@ def order_block(loc):
     html = (HERE / "order-button.html").read_text(encoding="utf-8")
     p = loc.get("partner_order")
     if p:
-        html += (f'\n    <a class="btn btn-partner" href="{esc(p["url"])}" data-mp-link="partner_menu">\n'
-                 f'      <span>{esc(p["label"])}\n        <span class="note">{esc(p["note"])}</span>\n      </span>\n'
-                 '      <svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">'
-                 '<path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>\n'
-                 '    </a>\n')
+        html += outline_button(p, "partner_menu")
     return html
+
+
+def outline_button(b, link_name, new_tab=False):
+    """A mint-outline button (btn-partner) with a small note line."""
+    target = ' target="_blank" rel="noopener"' if new_tab else ""
+    return (f'\n    <a class="btn btn-partner" href="{esc(b["url"])}" data-mp-link="{link_name}"{target}>\n'
+            f'      <span>{esc(b["label"])}\n        <span class="note">{esc(b["note"])}</span>\n      </span>\n'
+            '      <svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">'
+            '<path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>\n'
+            '    </a>\n')
+
+
+def site_page_block(loc):
+    """Button to this shop's page on mikeandpattys.com, opened in a new tab.
+    Points at the current Square path (e.g. /somerville); after the domain
+    switch site/static/_redirects sends it to /locations/<slug>/."""
+    sp = loc.get("site_page")
+    return outline_button(sp, "site_page", new_tab=True) if sp else ""
 
 
 def build(loc, template):
@@ -99,6 +113,7 @@ def build(loc, template):
     maps_q = urllib.parse.quote_plus(loc.get("maps_q") or f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
     out = template
     out = out.replace("{{ORDER_BLOCK}}", order_block(loc))
+    out = out.replace("{{SITE_PAGE}}", site_page_block(loc))
     if loc.get("faves") is False:   # e.g. Logan: airport menu/prices unconfirmed
         out, n = re.subn(r'\n  <section class="faves".*?</section>\n', "\n", out, count=1, flags=re.S)
         assert n == 1, "faves section not found"
