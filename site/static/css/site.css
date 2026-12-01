@@ -2,7 +2,7 @@
 
    Colour rhythm, taken from M&P's own print work (window signs, apparel):
      .theme-green  Mike's Green field, Patty's Mint type — header, hero, locations, footer
-     (default)     paper #F2F8F6 (white tinted mint), Mike's Green type — reading sections
+     (default)     paper #E1F2ED (light mint), Mike's Green type — reading sections
      .theme-mint   Patty's Mint field — one band per page at most (reviews, perks)
    Mustard: the fave / review star (the signature detail) and sticker accents.
    OG Green: sparingly, for marks that aren't text (open dot, card edges, rules).
@@ -29,7 +29,7 @@
   --mint: #C3E5DD;
   --og: #1F8E83;
   --mustard: #E3B23A;
-  --paper: #F2F8F6;          /* white with a breath of Patty's Mint */
+  --paper: #E1F2ED;          /* light Patty's Mint: the page field, never plain white */
   --display: "BentonSans ExtraComp", "Arial Black", system-ui, sans-serif;
   --label-font: "BentonSans Cond", "Arial Narrow", system-ui, sans-serif;
   --body: "BentonSans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -39,10 +39,10 @@
 
   --bg: var(--paper);
   --fg: var(--green);
-  --muted: #42655D;          /* 6.0:1 on paper */
+  --muted: #42655D;          /* 5.3:1 on paper */
   --line: rgba(7, 78, 68, 0.14);
-  --card: #FFFFFF;
-  --field: #FFFFFF;
+  --card: rgba(255, 255, 255, 0.5);   /* a lighter mint on the paper */
+  --field: #F4FAF8;
   --accent: var(--green);
 }
 .theme-green {
@@ -58,7 +58,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--sticky-h, calc(var(--header-h) + 3rem))); }  /* --sticky-h: header + pickup bar, set in base.html */
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: .18em; }
@@ -141,7 +141,7 @@ p { margin: 12px 0 0; }
 .pickup .change { margin-left: auto; position: relative; }
 .pickup .change summary { list-style: none; cursor: pointer; font-family: var(--label-font); font-weight: 900; padding: 8px 0; text-decoration: underline; text-underline-offset: .2em; }
 .pickup .change summary::-webkit-details-marker { display: none; }
-.pickup-list { position: absolute; right: 0; top: calc(100% + 8px); width: min(22rem, 90vw); background: #FFFFFF; color: var(--green); border: 1px solid rgba(7,78,68,.2); box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 8px; display: grid; z-index: 11; }
+.pickup-list { position: absolute; right: 0; top: calc(100% + 8px); width: min(22rem, 90vw); background: var(--paper); color: var(--green); border: 1px solid rgba(7,78,68,.2); box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 8px; display: grid; z-index: 11; }
 .pickup-list button { all: unset; cursor: pointer; display: grid; gap: 2px; padding: 12px; }
 .pickup-list button:hover, .pickup-list button:focus-visible { background: rgba(7,78,68,.07); }
 .pickup-list .n { font-family: var(--label-font); font-weight: 900; }
@@ -150,6 +150,8 @@ p { margin: 12px 0 0; }
 
 /* ---- Sections -------------------------------------------------------------- */
 .section { padding: clamp(64px, 9vw, 128px) 0; }
+/* Short list pages (press): sections stacked close, one gap between them. */
+.section.tight { padding: clamp(40px, 5vw, 64px) 0; }
 .page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(32px, 4vw, 56px); }
 
 /* Hero: the window-sign composition. Headline centred at the top, actions
@@ -243,7 +245,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 /* Reviews */
 .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 16px; }
 .review { margin: 0; background: var(--card); padding: 28px; display: grid; gap: 12px; align-content: start; }
-.review .stars { color: var(--mustard); letter-spacing: 2px; font-size: 1.125rem; -webkit-text-stroke: .5px var(--green); }
+.review .stars { color: var(--mustard); letter-spacing: 2px; font-size: 1.125rem; }
 .review blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
 .review figcaption { font-family: var(--label-font); font-weight: 900; font-size: .875rem; }
 
@@ -331,16 +333,13 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 @media (max-width: 600px) {
   .menu-section { padding: 28px 0; }
   .menu-items { grid-template-columns: 1fr; gap: 0; margin-top: 12px; }
-  .menu-items li { padding: 16px 0; border-top: 1px solid var(--line); }
-  .menu-items li:first-child { border-top: 0; padding-top: 4px; }
+  /* Lines go between visible items only: hidden extras (other shops' items) would
+     otherwise throw off :first-child / :nth-child and leave stray rules. */
+  .menu-items li { padding: 4px 0 16px; }
+  .menu-items li:not([hidden]) ~ li { padding-top: 16px; border-top: 1px solid var(--line); }
   .menu-items p { font-size: .875rem; line-height: 1.45; margin-top: 6px; }
-  .menu-items.compact { grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0; }
-  .menu-items.compact li { padding: 10px 0; border-top: 1px solid var(--line); }
-  .menu-items.compact li:nth-child(-n+2) { border-top: 0; padding-top: 4px; }
-  .menu-items + .menu-items { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
-  .menu-items.compact h3 { font-size: 1rem; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-  .chips a { flex-shrink: 0; }
+  /* Plain items continue the same single list: one rule, same row rhythm. */
+  .menu-items + .menu-items { margin-top: 0; padding-top: 12px; border-top: 1px solid var(--line); }
 }
 
 /* Forms */
@@ -371,7 +370,11 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .tags a { display: block; border: 2px solid var(--fg); padding: 8px 12px; font-family: var(--label-font); font-weight: 900; font-size: .875rem; text-decoration: none; }
 .tags a:hover { background: var(--fg); color: var(--bg); }
 .faq details { border-top: 1px solid var(--line); padding: 20px 0; }
-.faq summary { cursor: pointer; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; }
+.faq summary { position: relative; padding-left: 1.5rem; list-style: none; cursor: pointer; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; }
+/* Own marker, so a question that wraps keeps its second line under the first word. */
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "▶"; position: absolute; left: 0; top: .32em; font-size: .55em; line-height: 1; transition: transform .15s ease; }
+.faq details[open] summary::before { transform: rotate(90deg); }
 .faq details p { color: var(--muted); max-width: 40rem; }
 .prose p { max-width: 40rem; }
 .two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -385,10 +388,14 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .site-footer { padding: 64px 0 48px; }
 .site-footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 24px 64px; align-items: start; }
 .footer-mark { width: 10rem; transform: rotate(-6.9deg); margin-top: 4px; }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
-.footer-nav a { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 clamp(32px, 6vw, 80px); margin-bottom: 24px; }
+.footer-nav ul { margin: 0; padding: 0; list-style: none; }
+.footer-nav a { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; }
 .footer-nav a:hover { color: var(--mustard); }
-@media (max-width: 600px) { .site-footer .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .site-footer .wrap { grid-template-columns: 1fr; }
+  .footer-nav { grid-template-columns: repeat(3, 1fr); column-gap: 16px; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 

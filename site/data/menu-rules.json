@@ -1,6 +1,5 @@
 {
   "_comment": "Hand-kept rules for site/sync_menu.py, which rebuilds data/menu.json from the live Square Online menu every night. Edit THIS file to change how the menu is shown; never edit menu.json by hand (the sync overwrites it).",
-
   "square": {
     "base": "https://cdn5.editmysite.com/app/store/api/v28/editor/users/137609785/sites/260465419236602008/store-locations/",
     "locations": {
@@ -11,28 +10,134 @@
       "newton": "LCTZGX9FFMH5Y"
     }
   },
-
   "sections": [
-    {"id": "sandos",  "title": "Sandos",           "from": ["Sandwiches"]},
-    {"id": "lunch",   "title": "Lunch",            "from": ["Lunch Specials", "*unnamed*"]},
-    {"id": "sides",   "title": "Sides & Pastries", "from": ["Sides", "Pastries"]},
-    {"id": "coffee",  "title": "Coffee & Tea",     "from": ["Coffee & Tea"]},
-    {"id": "drinks",  "title": "Drinks",           "from": ["Drinks"]},
-    {"id": "kids",    "title": "Kids",             "from": ["Kid's Menu"]}
+    {
+      "id": "sandos",
+      "title": "Sandos",
+      "from": [
+        "Sandwiches"
+      ]
+    },
+    {
+      "id": "lunch",
+      "title": "Lunch",
+      "from": [
+        "Lunch Specials",
+        "*unnamed*"
+      ]
+    },
+    {
+      "id": "sides",
+      "title": "Sides & Pastries",
+      "from": [
+        "Sides",
+        "Pastries"
+      ]
+    },
+    {
+      "id": "coffee",
+      "title": "Coffee & Tea",
+      "from": [
+        "Coffee & Tea"
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "from": [
+        "Drinks"
+      ]
+    },
+    {
+      "id": "kids",
+      "title": "Kids",
+      "from": [
+        "Kid's Menu"
+      ]
+    }
   ],
-  "skip_categories": ["Merch", "Retail"],
-
-  "faves": ["Fancy", "Breakfast Grilled Crack", "Mission Breakfast Burrito", "Classic"],
-
+  "skip_categories": [
+    "Merch",
+    "Retail"
+  ],
+  "faves": [
+    "Fancy",
+    "Breakfast Grilled Crack",
+    "Mission Breakfast Burrito",
+    "Classic"
+  ],
   "fold_into": {
-    "Vegan Classic": ["Classic", "Vegan version available"],
-    "Vegan Breakfast Burrito": ["Mission Breakfast Burrito", "Vegan version available"],
-    "Patz Turkey Jr.": ["Patz Turkey", "Also as a Jr."]
+    "Vegan Classic": [
+      "Classic",
+      "Vegan version available"
+    ],
+    "Vegan Breakfast Burrito": [
+      "Mission Breakfast Burrito",
+      "Vegan version available"
+    ],
+    "Patz Turkey Jr.": [
+      "Patz Turkey",
+      "Also as a Jr."
+    ]
   },
-
-  "hide": ["Side House Mayo", "Side Sriracha Ketchup", "Side Egg", "Side Bacon", "Side Sausage"],
-
+  "group_as": {
+    "_comment": "Flavours and sizes shown as one line, like the Figma drink masters (DRINK / Soda Can, Juice, Milk, San Pellegrino). Square names on the left of each list; the line takes the place of the first one Square lists, and is at every shop that has any of them.",
+    "Soda Can": [
+      "Coke Can",
+      "Diet Coke Can",
+      "Sprite Can"
+    ],
+    "San Pellegrino": [
+      "San Pellegrino Lemon",
+      "San Pellegrino Orange",
+      "San Pellegrino Aranciata",
+      "San Pellegrino Blood Orange"
+    ],
+    "Sparkling Water": [
+      "Sparkling Water",
+      "Spindrift - Sparkling Water Blood Orange Tangerine",
+      "Spindrift - Sparkling Water Raspberry Lime"
+    ],
+    "Bottled Water": [
+      "Bottled Water",
+      "Open Water (Bottled)"
+    ],
+    "Juice": [
+      "Orange Juice",
+      "Strawberry Apple Juice",
+      "Grape Apple Juice",
+      "Apple Juice Can"
+    ],
+    "Milk": [
+      "Coffee Milk",
+      "Strawberry Milk",
+      "Chocolate Milk",
+      "Whole Milk"
+    ],
+    "Bottled Iced Tea": [
+      "Peach Iced Tea",
+      "Green Iced Tea"
+    ],
+    "Latte": [
+      "Hot Latte",
+      "Iced Latte"
+    ],
+    "Tea Latte": [
+      "Hot Tea Latte",
+      "Iced Tea Latte"
+    ],
+    "London Fog": [
+      "London Fog",
+      "Iced London Fog"
+    ]
+  },
+  "hide": [
+    "Side House Mayo",
+    "Side Sriracha Ketchup",
+    "Side Egg",
+    "Side Bacon",
+    "Side Sausage"
+  ],
   "core_min_shops": 3,
-
   "not_on_square": "High Street Place (Toast) and Logan Airport menus may differ"
 }

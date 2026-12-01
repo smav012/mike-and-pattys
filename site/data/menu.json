@@ -342,12 +342,6 @@
           ]
         },
         {
-          "name": "Iced London Fog",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
           "name": "Cortado",
           "at": [
             "lexington"
@@ -372,19 +366,13 @@
           ]
         },
         {
-          "name": "Iced Latte",
+          "name": "Latte",
           "at": [
             "lexington"
           ]
         },
         {
-          "name": "Hot Tea Latte",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "Iced Tea Latte",
+          "name": "Tea Latte",
           "at": [
             "lexington"
           ]
@@ -399,12 +387,6 @@
         },
         {
           "name": "Americano",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "Hot Latte",
           "at": [
             "lexington"
           ]
@@ -426,7 +408,7 @@
           ]
         },
         {
-          "name": "Strawberry Apple Juice",
+          "name": "Juice",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -436,16 +418,7 @@
           ]
         },
         {
-          "name": "Sprite Can",
-          "at": [
-            "jamaica-plain",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "San Pellegrino Lemon",
+          "name": "Soda Can",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -455,17 +428,7 @@
           ]
         },
         {
-          "name": "Orange Juice",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "San Pellegrino Orange",
+          "name": "San Pellegrino",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -490,6 +453,7 @@
             "jamaica-plain",
             "bay-village",
             "bow-market",
+            "lexington",
             "newton"
           ]
         },
@@ -503,27 +467,7 @@
           ]
         },
         {
-          "name": "Coke Can",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Diet Coke Can",
-          "at": [
-            "jamaica-plain",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Coffee Milk",
-          "desc": "Our Family Farms Coffee Milk",
+          "name": "Milk",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -534,50 +478,11 @@
         },
         {
           "name": "Sparkling Water",
-          "desc": "Saratoga Sparkling Water",
           "at": [
             "jamaica-plain",
             "bow-market",
             "lexington",
             "newton"
-          ]
-        },
-        {
-          "name": "Strawberry Milk",
-          "desc": "Our Family Farms Strawberry Milk",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Chocolate Milk",
-          "desc": "Our Family Farms Chocolate Milk",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Grape Apple Juice",
-          "desc": "Red Jacket Grape Apple Juice",
-          "at": [
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "San Pellegrino Aranciata",
-          "at": [
-            "bow-market"
           ]
         },
         {
@@ -590,61 +495,15 @@
           ]
         },
         {
-          "name": "San Pellegrino Blood Orange",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "Apple Juice Can",
+          "name": "Bottled Iced Tea",
           "at": [
             "lexington",
             "newton"
-          ]
-        },
-        {
-          "name": "Peach Iced Tea",
-          "desc": "Bottled Organic flavored black tea",
-          "at": [
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Spindrift - Sparkling Water Blood Orange Tangerine",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "Spindrift - Sparkling Water Raspberry Lime",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "Open Water (Bottled)",
-          "at": [
-            "lexington"
           ]
         },
         {
           "name": "Eggnog",
           "desc": "Rich, creamy, all-natural eggnog made with fresh Massachusetts dairy. A classic holiday favorite, locally produced and pasteurized.",
-          "at": [
-            "newton"
-          ]
-        },
-        {
-          "name": "Green Iced Tea",
-          "desc": "Bottled Organic flavored green Citrus & Ginkgo Iced tea",
-          "at": [
-            "newton"
-          ]
-        },
-        {
-          "name": "Whole Milk",
-          "desc": "Fresh, creamy whole milk from Our Family Farms, made with locally sourced Massachusetts dairy. Pasteurized and homogenized.",
           "at": [
             "newton"
           ]

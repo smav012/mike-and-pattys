@@ -22,3 +22,4 @@
 # (set up in Square before the switch; until then these targets don't exist)
 /s/*                    https://order.mikeandpattys.com/s/:splat         301
 /product/*              https://order.mikeandpattys.com/product/:splat   301
+/shop/*                 https://order.mikeandpattys.com/shop/:splat      301

@@ -87,6 +87,17 @@ def main():
             it["at"].add(slug)
             it["desc"] = it["desc"] or clean_desc(p.get("short_description"))
 
+    # Group flavours into one plain line (Coke, Sprite... -> Soda Can), like
+    # the Figma drink masters. The line sits where the first member was.
+    for line, members in rules.get("group_as", {}).items():
+        if line.startswith("_"):
+            continue
+        found = [items.pop(m) for m in members if m in items]
+        if found:
+            items[line] = {"section": found[0]["section"], "desc": "",
+                           "at": set().union(*(f["at"] for f in found)),
+                           "order": min(f["order"] for f in found)}
+
     # Fold vegan / Jr. versions into their parent as a note.
     notes = {}
     for child, (parent, note) in rules["fold_into"].items():

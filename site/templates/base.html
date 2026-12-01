@@ -72,25 +72,42 @@
   <div class="wrap">
     <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="160" height="56"></a>
     <div>
-      <ul class="footer-nav">
-        <li><a href="/menu/">Menu</a></li>
-        <li><a href="/locations/">Locations</a></li>
-        <li><a href="/catering/">Catering</a></li>
-        <li><a href="/rewards/">Rewards</a></li>
-        <li><a href="{{ site.links.shop }}" data-mp-link="shop">Shop</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/press/">Press</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="{{ site.links.careers }}" data-mp-link="careers">Careers</a></li>
-        <li><a href="{{ site.links.instagram }}" data-mp-link="instagram">Instagram</a></li>
-      </ul>
+      {# Three short columns: food, things to buy, the company #}
+      <div class="footer-nav">
+        <ul>
+          <li><a href="/menu/">Menu</a></li>
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/catering/">Catering</a></li>
+          <li><a href="/rewards/">Rewards</a></li>
+        </ul>
+        <ul>
+          <li><a href="{{ site.links.gift_cards }}" data-mp-link="gift_cards">Gift cards</a></li>
+          <li><a href="{{ site.links.merch }}" data-mp-link="merch">Merch</a></li>
+          <li><a href="{{ site.links.instagram }}" data-mp-link="instagram">Instagram</a></li>
+        </ul>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="{{ site.links.careers }}" data-mp-link="careers">Careers</a></li>
+        </ul>
+      </div>
       <p class="small">© 2026 Mike &amp; Patty's · Breakfast &amp; lunch since 2008</p>
     </div>
   </div>
 </footer>
 
 <script>
+// Jump links (#sandos etc.) land just below the sticky header. Its height
+// changes (the pickup bar wraps to two lines on phones), so measure it.
+(function () {
+  var h = document.querySelector('.site-header');
+  if (!h) return;
+  function set() { document.documentElement.style.setProperty('--sticky-h', h.offsetHeight + 'px'); }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(h); else addEventListener('resize', set);
+})();
 /* Pickup bar + open-now labels + click events.
    The chosen shop is remembered on this device (localStorage) and every
    [data-order] link points at that shop's ordering page. The next pickup
