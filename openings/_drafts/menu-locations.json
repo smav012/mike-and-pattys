@@ -8,9 +8,45 @@
       "addr2": "Jamaica Plain, MA 02130",
       "hours_text": "8 AM – 2 PM",
       "hours_lead": "Every day",
-      "hours": [[480,840],[480,840],[480,840],[480,840],[480,840],[480,840],[480,840]],
+      "hours": [
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ],
+        [
+          480,
+          840
+        ]
+      ],
       "order_url": "https://www.mikeandpattys.com/s/order?location=11ebb3595c05a0b4bfbeac1f6bbbcc9c",
-      "icon": {"file": "icons/jamaica-plain.svg", "box": [1226, 312, 358]}
+      "icon": {
+        "file": "icons/jamaica-plain.svg",
+        "box": [
+          1226,
+          312,
+          358
+        ]
+      }
     },
     {
       "slug": "bay-village",
@@ -19,9 +55,45 @@
       "addr2": "Boston, MA 02116",
       "hours_text": "7:30 AM – 2 PM",
       "hours_lead": "Every day",
-      "hours": [[450,840],[450,840],[450,840],[450,840],[450,840],[450,840],[450,840]],
+      "hours": [
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ],
+        [
+          450,
+          840
+        ]
+      ],
       "order_url": "https://www.mikeandpattys.com/s/order?location=11ed65df691e3447b88dac1f6bbbcc9c",
-      "icon": {"file": "icons/bay-village.svg", "box": [1286.9, 291, 119]}
+      "icon": {
+        "file": "icons/bay-village.svg",
+        "box": [
+          1286.9,
+          291,
+          119
+        ]
+      }
     },
     {
       "slug": "high-street",
@@ -30,9 +102,42 @@
       "addr2": "Boston, MA 02110",
       "hours_text": "Mon–Fri 7 AM – 2 PM · Sat 9 AM – 3 PM",
       "hours_lead": "Closed Sundays",
-      "hours": [null,[420,840],[420,840],[420,840],[420,840],[420,840],[540,900]],
+      "hours": [
+        null,
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          540,
+          900
+        ]
+      ],
       "order_url": "https://order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp",
-      "icon": {"file": "icons/high-street.svg", "box": [1210, 284, 345]},
+      "icon": {
+        "file": "icons/high-street.svg",
+        "box": [
+          1210,
+          284,
+          345
+        ]
+      },
       "todo": "Ordering is on Toast — confirm Square Rewards points apply to Toast orders."
     },
     {
@@ -42,10 +147,42 @@
       "addr2": "Somerville, MA 02143",
       "hours_text": "Sun–Thu 8 AM – 9 PM · Fri–Sat 8 AM – 11 PM",
       "hours_lead": "Every day",
-      "hours": [[480,1260],[480,1260],[480,1260],[480,1260],[480,1260],[480,1380],[480,1380]],
-      "order_url": "https://mike-pattys-bow-market.square.site/s/order",
-      "icon": {"file": "icons/bow-market.svg", "box": [1200, 330, 349]},
-      "todo": "Order site showed 'Pickup from 140R Adams St' (Newton's address) on 2026-11-30 — check the site's location settings. Hotbox has no ordering link yet; add a Hotbox button when it does. Confirm Rewards applies to this separate Square site."
+      "hours": [
+        [
+          480,
+          1260
+        ],
+        [
+          480,
+          1260
+        ],
+        [
+          480,
+          1260
+        ],
+        [
+          480,
+          1260
+        ],
+        [
+          480,
+          1260
+        ],
+        [
+          480,
+          1380
+        ],
+        [
+          480,
+          1380
+        ]
+      ],
+      "order_url": "https://www.mikeandpattys.com/s/order?location=L53XBTN4HEKNC",
+      "todo": "Hotbox has no ordering link yet; add a Hotbox button when it does. (Ordering moved 2026-12-01 from the separate bow-market.square.site, which showed Newton's pickup address, to the main M&P Square site, which shows 5 Bow Market Way.)",
+      "lockup_partner": {
+        "file": "icons/hotbox.svg",
+        "label": "Hotbox"
+      }
     },
     {
       "slug": "lexington",
@@ -54,7 +191,36 @@
       "addr2": "Lexington, MA 02420",
       "hours_text": "7 AM – 2 PM",
       "hours_lead": "Every day",
-      "hours": [[420,840],[420,840],[420,840],[420,840],[420,840],[420,840],[420,840]],
+      "hours": [
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ],
+        [
+          420,
+          840
+        ]
+      ],
       "order_url": "https://www.mikeandpattys.com/s/order?location=11f045539cb4c7048f6a7cc255b410e8",
       "icon": null,
       "todo": "No Lexington icon yet (the A-frame still carries BOW's as a placeholder). Add icons/lexington.svg + box when it's drawn."
@@ -66,10 +232,43 @@
       "addr2": "Newton, MA 02458",
       "hours_text": "8 AM – 1:30 PM",
       "hours_lead": "Every day",
-      "hours": [[480,810],[480,810],[480,810],[480,810],[480,810],[480,810],[480,810]],
-      "order_url": "https://www.flourhousebakery.com/s/order",
-      "lockup_alt": {"file": "icons/flourhouse-lockup.svg", "width": "15rem", "label": "Mike & Patty's at Flourhouse Bakery"},
-      "todo": "Ordering goes through Flourhouse's Square site — confirm Rewards applies."
+      "hours": [
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ],
+        [
+          480,
+          810
+        ]
+      ],
+      "order_url": "https://www.mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y",
+      "lockup_alt": {
+        "file": "icons/flourhouse-lockup.svg",
+        "width": "15rem",
+        "label": "Mike & Patty's at Flourhouse Bakery"
+      },
+      "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St)."
     }
   ]
 }

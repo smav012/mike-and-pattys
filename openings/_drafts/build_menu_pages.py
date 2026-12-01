@@ -23,6 +23,7 @@ def clean_svg(path, cls, label=None):
     s = re.sub(r'<rect width="[\d.]+" height="[\d.]+" fill="#E5E5E5"/>\s*', "", s)
     s = re.sub(r'<rect width="3083\.64" height="4594"[^>]*/>\s*', "", s)   # A-frame background
     s = s.replace(GREEN, "@@INK@@").replace(MINT_FIGMA, GREEN).replace("@@INK@@", "currentColor")
+    s = s.replace('fill="white"', 'fill="currentColor"')            # one-colour partner logos (Hotbox)
     s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     s = s.replace("<svg ", f'<svg class="{cls}" {aria} ', 1)
@@ -48,9 +49,20 @@ def build(loc, template):
             icon_pos = (f"left: {x / GROUP_W * 100:.2f}%; top: {y / GROUP_H * 100:.2f}%; "
                         f"width: {w / GROUP_W * 100:.2f}%;")
             icon_html = "\n    " + clean_svg(loc["icon"]["file"], "lockup-icon")
-        lockup = ("  <!-- Same lockup as the A-frames: pennant tilted -6.9deg, location icon tucked\n"
-                  "       under its tail (positions from the A-frame, as percentages). -->\n"
-                  f'  <div class="lockup">\n    {flag}{icon_html}\n  </div>')
+        if loc.get("lockup_partner"):
+            # Shared shop (BOW = M&P + Hotbox): pennant on its own, a rule, then
+            # the partner logo, in place of a location icon.
+            part = loc["lockup_partner"]
+            partner = clean_svg(part["file"], "lockup-partner", esc(part["label"]))
+            lockup = ('  <div class="lockup-pair">\n'
+                      f'    <div class="lockup">\n      {flag}\n    </div>\n'
+                      '    <span class="lockup-rule" aria-hidden="true"></span>\n'
+                      f'    {partner}\n'
+                      '  </div>')
+        else:
+            lockup = ("  <!-- Same lockup as the A-frames: pennant tilted -6.9deg, location icon tucked\n"
+                      "       under its tail (positions from the A-frame, as percentages). -->\n"
+                      f'  <div class="lockup">\n    {flag}{icon_html}\n  </div>')
 
     maps_q = urllib.parse.quote_plus(f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
     out = template

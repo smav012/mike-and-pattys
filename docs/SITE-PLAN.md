@@ -39,6 +39,10 @@ What's on it, top to bottom:
   green). Pennant width 9.3rem (flag ≈ 9rem, its original size).
   Lexington has no icon yet (pennant only). Newton uses the Flourhouse lockup
   from the FHB A-frame instead of the pennant.
+  Bow Market uses `lockup_partner` instead of an icon (its A-frame icon is
+  illegible small and the shop is shared with Hotbox): pennant, a thin mint
+  rule, then the Hotbox wordmark (`icons/hotbox.svg`, white fills become
+  `currentColor`).
 - **Location name** — big ExtraComp h1. It's the "is this my shop?" check.
 - **Status + hours + address** — status on its own line from Boston time
   using the per-day hours in the JSON ("Open now", "Opens at 7 AM",
@@ -68,25 +72,27 @@ the path once; it gets printed).
 |---|---|---|---|
 | Bay Village | 12 Church Street, Boston, MA 02116 | Every day 7:30 AM – 2 PM | `mikeandpattys.com/s/order?location=11ed65df691e3447b88dac1f6bbbcc9c` |
 | Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `mikeandpattys.com/s/order?location=11ebb3595c05a0b4bfbeac1f6bbbcc9c` |
-| Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `mike-pattys-bow-market.square.site/s/order` (separate Square site, no GA) |
+| Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `mikeandpattys.com/s/order?location=L53XBTN4HEKNC` |
 | High Street Place | 100 High Street, Boston, MA 02110 | Mon–Fri 7 AM – 2 PM, Sat 9 AM – 3 PM, Sun closed | `order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp` (Toast) |
-| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `flourhousebakery.com/s/order` |
+| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y` |
 | Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `mikeandpattys.com/s/order?location=11f045539cb4c7048f6a7cc255b410e8` |
 
 Open questions (also as TODO comments in the generated pages):
 
-- **BOW's order site showed "Pickup from 140R Adams St" (Newton) on
-  2026-11-30** — check its location settings in Square.
+- ~~BOW's separate order site showed Newton's pickup address~~ — fixed
+  2026-12-01: BOW and Newton now link to the main M&P Square site by location
+  id (ids in `docs/MENUS.md`), which shows the right pickup address for each.
+  The separate `mike-pattys-bow-market.square.site` still has the wrong
+  address if anything else links to it.
 - No Hotbox ordering link exists yet for the BOW page's third button.
-- Does Square Rewards apply to HSP (Toast), BOW (separate Square site) and
-  Newton (Flourhouse's Square)? The Rewards button links to the main M&P
+- Does Square Rewards apply to HSP (Toast)? BOW and Newton now order through
+  the main M&P Square site, so they should share its Rewards. The Rewards button links to the main M&P
   loyalty page on every location for now.
 - Logan Airport (Terminal C, 5:30 AM – last flight) has no page — no ordering
   link or A-frame.
 
-Ordering is **not** one system: three locations use mikeandpattys.com Square
-ordering with a location id, BOW has its own Square site, HSP is on Toast,
-Newton goes through Flourhouse. BOW needs a three-way fork
+Ordering: five locations use mikeandpattys.com Square ordering with a location
+id; only HSP is elsewhere (Toast). BOW needs a three-way fork
 (M&P menu / Hotbox menu / Rewards).
 
 ## 2. A custom M&P website, with Square only for checkout

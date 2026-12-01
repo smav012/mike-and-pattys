@@ -7,7 +7,7 @@
      Edit the template or menu-locations.json, then re-run the script.
      Draft: lives in _drafts/ (Jekyll does not publish underscore folders).
      No GA tag on purpose so previews don't count. -->
-<!-- TODO: Ordering goes through Flourhouse's Square site — confirm Rewards applies. -->
+<!-- TODO: Ordering moved 2026-12-01 from flourhousebakery.com to the main M&amp;P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St). -->
 <title>Mike &amp; Patty's Newton — Menu &amp; Rewards</title>
 <meta name="robots" content="noindex">
 <style>
@@ -42,6 +42,11 @@ body::before {
 .lockup { position: relative; width: 9.3rem; aspect-ratio: 1587 / 706; margin: 0 auto 1.25rem; }
 .lockup-flag { position: absolute; left: 49.97%; top: 48.95%; width: 96.6%; height: auto; transform: translate(-50%, -50%) rotate(-6.9deg); }
 .lockup-icon { position: absolute; height: auto; color: var(--mp-mint);  }
+/* Shared shops: pennant | rule | partner logo (BOW + Hotbox) */
+.lockup-pair { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 0 auto 1.25rem; }
+.lockup-pair .lockup { margin: 0; }
+.lockup-rule { align-self: stretch; width: 1px; background: rgba(195,229,221,0.4); }
+.lockup-partner { display: block; height: 5.25rem; width: auto; color: var(--mp-mint); }
 .lockup-alt { display: block; width: 15rem; height: auto; margin: 0 auto 1.25rem; color: var(--mp-mint); }
 
 /* Location name: the one thing a scanner checks ("is this my shop?") */
@@ -173,7 +178,7 @@ body::before {
   </p>
 
   <div class="actions">
-    <a class="btn btn-primary" href="https://www.flourhousebakery.com/s/order" data-mp-link="menu">
+    <a class="btn btn-primary" href="https://www.mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y" data-mp-link="menu">
       <span>Menu &amp; Order
         <span class="note">Pickup at Newton</span>
       </span>
