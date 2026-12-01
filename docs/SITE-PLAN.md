@@ -1,4 +1,4 @@
-# Site plan — menu landing pages and a custom M&P site
+# Site plan — menu landing pages and the new M&P site
 
 Working notes from 2026-11-30. Nothing here is live yet. Verify links and hours
 against mikeandpattys.com before building from them.
@@ -110,41 +110,142 @@ Ordering: five locations use mikeandpattys.com Square ordering with a location
 id; only HSP is elsewhere (Toast). BOW needs a three-way fork
 (M&P menu / Hotbox menu / Rewards).
 
-## 2. A custom M&P website, with Square only for checkout
+## 2. New mikeandpattys.com, with Square only for ordering
 
-Feasible and common: a hand-built brand site (plain HTML/CSS like the opening
-pages) for home, locations, menus, about, catering and jobs; every "Order",
-"Rewards" and "Gift cards" button links out to Square (or Toast for HSP).
-No Square limits on design — no iframes, no `.svg` upload ban, no 2,000-char
-header field.
+Planning started 2026-12-01. Nothing built yet.
 
-Menus start as static pages built from the same items as the Figma masters.
-Live menus from Square's Catalog API would need a small server holding an
-API key — possible later, not needed to start.
+### Why
 
-### Things to plan before switching anything
+The Square Online site is hard to keep right and it shows:
 
-1. **The domain.** Today the apex `mikeandpattys.com` A record points at
-   Square Online (`199.34.228.171`) and ordering lives at
-   `mikeandpattys.com/s/order?location=…`. If the new site takes the apex,
-   Square ordering needs its own host (e.g. `order.mikeandpattys.com`) —
-   confirm in the Square dashboard how it handles a subdomain first. Every
-   existing order link (QR codes, Google Business listings, Instagram bio)
-   then needs a redirect. **MX records are not touched** — they're company
-   email.
-2. **Search.** Keep existing paths (`/jamaica-plain`, `/hours-and-locations`,
-   `/bay-village`, `/somerville`, `/high-street`, `/newton`, `/lex`, …) or
-   301 them.
-3. **Analytics.** The site carries `G-8YPWVHZ04H` itself, like the opening
-   pages. Square checkout keeps its own tag; Bow Market's is still empty.
-4. **Upkeep.** Hours and menus move out of Square's editor into site files.
-   The Figma masters are the source for menu copy.
+- `/menu` says "Items will be added here once imported..." — the menu page is
+  empty.
+- Hours disagree between pages: `/somerville` says 8 AM – 2 PM every day,
+  `/hours-and-locations` says Sun–Thu 8–9 PM, Fri–Sat 8–11 PM; `/catering-1`
+  still lists LEX and JP at old hours.
+- Location pages bury address, hours and the order button under a hero, a
+  ticker and a second photo of the same storefront.
+- Design is limited to Square's blocks (no `.svg` uploads, a 2,000-character
+  header-code field, our header bar is a script patched in from outside).
 
-### Suggested route
+### What stays on Square
 
-Build it at a test address first (a separate subdomain or a Pages preview),
-with every button pointing at today's Square links. Once approved, the domain
-switch is one planned change with redirects ready.
+Ordering, checkout, the product pages, gift cards and Rewards. The new site
+only links to them. Toast stays for High Street Place.
+
+### Pages (current Square page → new page)
+
+| Current | New | Notes |
+|---|---|---|
+| `/` | `/` | Order CTA, locations strip, faves, catering, Rewards, Shop |
+| `/menu` (empty) | `/menu/` | Built from the Figma masters' items: sandos, sides, coffee, drinks. Per-location differences noted (BAY no McLustin). No prices — they live in Square |
+| `/hours-and-locations` | `/locations/` | Same list as locations.mikeandpattys.com |
+| `/jamaica-plain` `/bay-village` `/high-street` `/somerville` `/lex` `/newton` `/logan-airport` | `/locations/<slug>/` | Same pages as locations.*, from the same data and build |
+| `/charlestown` | `/locations/charlestown/` | Opening page |
+| `/catering`, `/catering-1` | `/catering/` | One page; inquiry form to catering@ (see Forms) |
+| `/loyalty-program` | `/rewards/` | Explains Rewards; button to Square's loyalty page |
+| `/about` | `/about/` | |
+| `/brandcollabsandpress` | `/press/` | |
+| `/faq` | `/faq/` | |
+| `/contact-us` | `/contact/` | Form, phone (617) 423-3447, team@ |
+| Careers (gotlanded link) | `/jobs/` or link out | |
+| `/product/*`, `/s/*` | stay on Square | at `order.mikeandpattys.com` (see Domain) |
+
+Every old path gets a redirect to its new one, so Google results, Instagram
+bio links and anything printed keep working.
+
+### How it's built
+
+Same approach as `locations/`, grown up:
+
+```
+site/                         the new mikeandpattys.com (published)
+site/_src/data/               locations.json, menu.json, faq.json …  — the facts
+site/_src/templates/          base layout (header, footer, GA) + one template per page type
+site/_src/build.py            data + templates -> site/<page>/index.html
+```
+
+- **Plain HTML and CSS, no framework.** One Python build script with Jinja2
+  templates, so the header, footer and GA tag are written once.
+- **One source of truth per fact.** `locations.json` replaces
+  `locations/_menu/menu-locations.json` and feeds both mikeandpattys.com and
+  locations.mikeandpattys.com, so hours can't drift between them again.
+  `menu.json` holds the items from the Figma masters (names, descriptions,
+  prices, tags, which locations carry what).
+- **Brand system:** the tokens already in the opening pages (Mike's Green, Patty's Mint,
+  OG Green, Mustard, Benton Sans faces, square corners).
+- **locations.mikeandpattys.com stays** — printed QR codes point at it. It keeps
+  serving the same pages, built from the same data.
+
+### Hosting
+
+**Netlify** (free tier), deploying from this repo. GitHub Pages can't send real
+301 redirects, and moving a whole site's paths needs dozens of them; Netlify
+does them from one `_redirects` file and gives every branch a preview URL for
+review. The apex works with an IONOS A record, so nameservers and MX stay put.
+(Cloudflare Pages would need the DNS moved to Cloudflare — not worth the risk
+to company email.)
+
+### Domain
+
+Today the apex `mikeandpattys.com` is Square Online (A `199.34.228.171`) and
+ordering lives at `mikeandpattys.com/s/order?location=…`.
+
+1. In Square Online, connect **`order.mikeandpattys.com`** as the site's domain
+   (confirm Square supports a subdomain as primary before planning around it).
+2. Point the apex and `www` at Netlify.
+3. Redirect old ordering and product links:
+   `/s/*` → `order.mikeandpattys.com/s/:splat` and
+   `/product/*` → `order.mikeandpattys.com/product/:splat`, keeping the query
+   string (location ids, UTMs).
+4. Update the menu-page order links (`menu-locations.json`), Google Business
+   profiles and Instagram bio to `order.`.
+
+MX, and the `locations` / `openings` CNAMEs, are not touched.
+
+### Forms
+
+Square's catering and contact forms can't come along. Netlify Forms (free tier
+covers this volume) emails catering inquiries to catering@ and contact
+messages to team@. Catering keeps the same fields: date,
+time, pickup or delivery, location, headcount, notes.
+
+### Analytics
+
+Same GA4 property (`G-8YPWVHZ04H`) on every page. `order.` is a subdomain of
+the same root, so GA keeps the session across the hop to checkout. Square's
+own tag stays on the ordering site.
+
+### Phases
+
+1. **Decide** the open questions below.
+2. **Build** on a Netlify preview URL: shared layout, home, locations
+   (moved onto the shared data), menu, catering, rewards, about, press, FAQ,
+   contact. Every button points at today's Square links.
+3. **Review** on phones; fill in copy and artwork.
+4. **Order host:** move Square Online to `order.mikeandpattys.com`; check
+   ordering, Rewards and gift cards there.
+5. **Switch:** apex → Netlify with every redirect in place; verify old URLs,
+   checkout, GA. Rollback = point the apex A record back at Square.
+
+### Decisions (2026-12-01)
+
+- **Look:** the A-frame / print system — brand illustration, location icons,
+  pennant, type — rather than photography. No photo-led layouts.
+- **Menu:** items and descriptions only, **no prices** on the site; prices
+  live in Square ordering. Per-location differences still noted.
+- **Catering form** emails **catering@mikeandpattys.com** (contact form stays
+  on team@).
+- **Hot Box** is a section on the Bow Market page, not its own page.
+- **Merch stays online** — a Shop link to the retail products on the Square
+  ordering site.
+
+### Still open
+
+- Does Square Online accept `order.mikeandpattys.com` as its domain? (Check in
+  Square: Website → Domains.) The domain plan depends on it.
+- Who does the Square and IONOS changes on switch day (needs both logins)?
+- Does `catering@mikeandpattys.com` exist as a mailbox or alias yet?
 
 ## Hosting reminder
 
