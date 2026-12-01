@@ -1,0 +1,71 @@
+<!-- Mike & Patty's — scroll-up header bar (pennant + nav)
+
+     THIS FILE LOOKS BLANK IN A BROWSER. Correct: it is a comment plus one
+     script block, no visible markup of its own. Open it in a text editor.
+
+     WHERE IT GOES
+       Square dashboard -> Website settings -> Tracking tools ->
+       "Add custom header code" -> Add new code -> paste EVERYTHING below the
+       dashes, including the script tags. Save, then Publish.
+       It will NOT show in the editor preview — the editor renders sections in
+       isolation. Check the published site.
+
+     *** OUT OF DATE AS OF 2026-11-13 ***
+     The live design is header-bar.js in this folder: pennant CENTRED, nav
+     links split either side of it, hamburger panel below 1024px. The block
+     below is the older left-aligned-pennant version, kept only because it
+     fits Square's 2,000-character field. If you are pasting fresh, use the
+     one-line loader at the bottom of this comment instead.
+
+     THE 2,000 CHARACTER LIMIT
+     That field caps at 2,000 characters. The block below is 1,968 — about 32
+     to spare. It is written tight on purpose. If you need to change it, the
+     readable source is header-bar.js in this folder; edit THAT, then re-minify,
+     or switch to the hosted route (see the bottom of this comment).
+
+     WHY IT EXISTS (verified live, 2026-11-13)
+     <header> is position:static, so on desktop it scrolls away and nothing is
+     pinned. Square's .w-block-background.bg-sticky div IS position:fixed but
+     sits parked at top:-189px with nothing in it. The banner logo is forced
+     visibility:hidden at any scrollY > 0.
+
+     WHAT IT DOES
+     - Pennant comes from the footer image already on the page (m&pflag2).
+       Reusing that exact URL means the browser has it cached — no extra
+       download. Do not "optimise" the width param; that forces a second fetch.
+     - Nav is read from the live nav at runtime, so editing nav in Square
+       updates this bar. Submenu children (individual locations) are filtered
+       by DOM depth, so you get one "Locations" link, not eight.
+     - Shows after 40px of upward scroll, hides only after 110px of deliberate
+       downward scroll. Direction alone was too twitchy.
+     - HIDDEN BELOW 900px ON PURPOSE. Square already ships its own sticky bar
+       at mobile widths (hamburger + search + cart + Order Online). Two stacked
+       bars is worse than none.
+     - Waits for <body> AND for Square's Vue-rendered nav before building,
+       retrying for ~9s. Header code runs before the body exists.
+
+     IF YOU OUTGROW 2,000 CHARACTERS
+     Host header-bar.js on the locations site and paste a one-line loader
+     instead, which leaves the whole budget free and means you never re-paste:
+       <script src="https://locations.mikeandpattys.com/square-sections/header-bar.js" defer></script>
+     -->
+
+<script>
+(function(){var D=document,W=window,B='#mp-hb';
+function go(f,n){if(D.getElementById('mp-hb'))return;
+var s=D.createElement('style');s.textContent=B+'{position:fixed;top:0;left:0;right:0;z-index:9999;background:#074E44;transform:translateY(-100%);transition:.3s;box-shadow:0 2px 12px #0003}'+B+'.i{transform:none}'+B+' .w{display:flex;align-items:center;gap:18px;max-width:1200px;margin:0 auto;padding:9px 20px}'+B+' img{height:42px;width:auto;display:block}'+B+' .n{display:flex;gap:18px;flex:1;min-width:0;overflow-x:auto}'+B+' a{font:900 12.5px/1 "BentonSans Cond",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#C3E5DD;text-decoration:none;white-space:nowrap}'+B+' .n a:hover{color:#E3B23A}'+B+' .c{background:#E3B23A;color:#074E44;padding:11px 16px}@media(max-width:900px){'+B+'{display:none}}';D.head.appendChild(s);
+var b=D.createElement('div');b.id='mp-hb';b.innerHTML='<div class="w"><a href="/"><img src="'+f.src+'" alt="Mike &amp; Patty&#39;s"></a><div class="n"></div><a class="c" href="/s/order">Order Online</a></div>';
+var v=b.querySelector('.n'),k={};
+[].forEach.call(n.querySelectorAll('a'),function(a){var d=0,p=a;while(p&&p!==n){d++;p=p.parentElement}
+var t=a.textContent.trim().replace(/\s+/g,' '),h=a.getAttribute('href');
+if(d>5||/^home$/i.test(t)||!t||!h||k[t])return;k[t]=1;
+var c=D.createElement('a');c.href=h;c.textContent=t;v.appendChild(c)});
+D.body.appendChild(b);
+var l=W.scrollY,u=0,o=0,r=0;W.addEventListener('scroll',function(){if(r)return;r=1;
+W.requestAnimationFrame(function(){r=0;var y=W.scrollY,e=y-l;l=y;if(e<0){u-=e;o=0}else{o+=e;u=0}
+if(y<=300){b.classList.remove('i');u=o=0;return}
+if(u>40)b.classList.add('i');else if(o>110)b.classList.remove('i')})},{passive:1})}
+var t=0;(function w(){var n=D.querySelector('.nav--desktop,nav.w-nav'),
+f=[].slice.call(D.images).filter(function(i){return /flag/i.test(i.src)})[0];
+if(D.body&&n&&f)return go(f,n);if(t++>60)return;setTimeout(w,150)})()})();
+</script>

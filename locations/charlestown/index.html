@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     MIKE & PATTY'S — OPENING LANDING PAGE TEMPLATE
+     To make a new location page:
+       1. Copy this folder to locations/<location-slug>/
+       2. Find & replace every double-brace token (see locations/README.md)
+       3. Delete any secondary row you don't need
+     ============================================================ -->
+
+<title>Mike &amp; Patty's Charlestown — Opening Soon</title>
+<meta name="description" content="Mike &amp; Patty's Charlestown — Opening Soon. Your tiny sandwich shop.">
+<meta name="robots" content="noindex">
+
+<meta property="og:title" content="Mike &amp; Patty's Charlestown — Opening Soon">
+<meta property="og:description" content="Your tiny sandwich shop, Opening Soon in Charlestown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://locations.mikeandpattys.com/charlestown/">
+<meta property="og:image" content="https://locations.mikeandpattys.com/assets/photos/og-charlestown.png">
+<meta property="og:image:width" content="2401">
+<meta property="og:image:height" content="1261">
+<meta property="og:image:alt" content="Mike &amp; Patty's Charlestown, coming soon — a Carolina Caviar sandwich on a biscuit.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="/assets/photos/favicon.png">
+
+<link rel="preconnect" href="https://www.mikeandpattys.com" crossorigin>
+
+<!-- Google Analytics loader. These pages are served from GitHub Pages on
+     locations.mikeandpattys.com, which carries no tag of its own, so the
+     loader has to live here. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8YPWVHZ04H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8YPWVHZ04H');
+</script>
+
+<style>
+/* ---- Fonts ------------------------------------------------------------
+   All four faces the live site uses, self-hosted on mikeandpattys.com.
+   Verified serving access-control-allow-origin:* so they load cross-origin.
+   Re-declared here because nothing on this host provides them.          */
+@font-face {
+  font-family: "BentonSans ExtraComp";
+  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Bold_1723575496.otf") format("opentype");
+  font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "BentonSans ExtraComp";
+  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf") format("opentype");
+  font-weight: 900; font-display: swap;
+}
+@font-face {
+  font-family: "BentonSans Cond";
+  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20Cond%20Black_1723575496.otf") format("opentype");
+  font-weight: 900; font-display: swap;
+}
+@font-face {
+  font-family: "BentonSans";
+  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf") format("opentype");
+  font-weight: 400; font-display: swap;
+}
+
+/* ---- Tokens -----------------------------------------------------------
+   Greens sampled from the live site's own footer/button computed styles
+   so this page sits flush with the rest of mikeandpattys.com.           */
+:root {
+  /* Official M&P brand palette (brand sheet, 2026-09) */
+  --mp-green-dark: #074E44;   /* Mike's Green  — PMS 3305 C */
+  --mp-mint:       #C3E5DD;   /* Patty's Mint  — PMS 573 U  */
+  --mp-og-green:   #1F8E83;   /* OG Green      — PMS 569 U  */
+  --mp-mustard:    #E3B23A;   /* Mustard       — PMS 142 C  */
+
+  /* Not brand colours — accessibility support only.
+     OG Green is 2.41:1 on Mike's Green, so it can never carry body text;
+     it is used for interactive fills, not type. This muted tone is a tint
+     of Patty's Mint at 5.18:1, for secondary text that must still pass AA. */
+  --mp-mint-muted: #A8C4BD;
+
+  --mp-display: "BentonSans ExtraComp", "Arial Black", system-ui, sans-serif;
+  --mp-label:   "BentonSans Cond", "Arial Narrow", system-ui, sans-serif;
+  --mp-body:    "BentonSans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --mp-max: 30rem;
+  --mp-radius: 0;             /* the site uses square corners throughout */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--mp-green-dark);
+  min-height: 100vh;
+  color: var(--mp-mint);
+  font-family: var(--mp-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Viewport vignette. The site's own version is
+   radial-gradient(circle, #146a62 52%, #fffdd0 100%) — it reaches full cream
+   at the edge. This is the same idea dialled well back: the cream is an
+   alpha overlay so its strength is one number, and at 0.12 the corners lift
+   to about #256355 instead of the site's full #fffdd0.
+   Painted on a fixed pseudo-element so it stays locked to the viewport while
+   the page scrolls, without background-attachment: fixed, which is
+   unreliable on iOS Safari. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%,
+              rgba(255, 253, 208, 0) 38%,
+              rgba(255, 253, 208, 0.12) 100%);
+}
+
+.wrap {
+  position: relative;   /* lift content above the vignette */
+  z-index: 1;
+  max-width: var(--mp-max);
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 0;
+}
+
+/* ---- Masthead -------------------------------------------------------- */
+.pennant { display: block; width: 10.5rem; height: auto; margin: 0 auto 2.25rem; }
+.flag-field { fill: var(--mp-mint); }
+.flag-ink   { fill: var(--mp-green-dark); }
+
+.eyebrow {
+  /* only text line under the logo now, so give it room */
+  font-family: var(--mp-label);
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--mp-mustard);
+  margin: 0 0 1rem;
+}
+
+.kicker {
+  font-family: var(--mp-display);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 5vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--mp-mint);
+  margin: 0 0 1.25rem;
+  text-wrap: balance;
+}
+
+h1.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero artwork. Flat green behind it on purpose — the gradient the site
+   runs under this shot isn't wanted here. NOT full-bleed: the location name
+   is set close to the artwork's own edges, so bleeding it to the viewport
+   leaves the first and last letter kissing the screen edge. */
+.hero-shot {
+  display: block;
+  width: 100%;
+  max-width: none;
+  /* Horizontal margins must stay 0. They were negative when this was
+     full-bleed; left over against width:100% they shove the artwork
+     off-centre. Vertical negatives just absorb the PNG's own padding. */
+  margin: 0.25rem 0 -0.5rem;
+  height: auto;
+}
+
+
+/* ---- Location block --------------------------------------------------
+   Deliberately quieter than h1 and louder than the secondary rows:
+   this is the fact a poster-scanner is actually looking for.           */
+.where { text-align: center; margin: 0 0 2.25rem; }
+
+.where .addr {
+  display: inline-block;
+  max-width: 15rem;
+  font-size: 1.0625rem;
+  color: var(--mp-mint);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.where .addr:hover { color: #fff; }
+.where .hours {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--mp-mint-muted);
+}
+
+/* ---- Actions ---------------------------------------------------------
+   One primary, the rest secondary. The primary is the single thing this
+   page exists to get people to do; equal-weight buttons would waste it. */
+.actions { display: grid; gap: 0.625rem; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mp-label);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--mp-radius);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.btn .chev { flex: none; opacity: 0.55; }
+
+.btn-primary {
+  background: var(--mp-mint);
+  color: var(--mp-green-dark);
+  min-height: 3.75rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+}
+.btn-primary .note {
+  display: block;
+  font-family: var(--mp-body);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #2C6A5F;   /* darkened tint for the sub-note; 4.70:1 on Patty's Mint */
+  margin-top: 0.125rem;
+}
+/* Mustard hover. The note colour must darken with it: #2C6A5F on Mustard is
+   only 3.22:1, under AA — Mike's Green brings it back to 4.90:1. */
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--mp-mustard); }
+.btn-primary:hover .note, .btn-primary:focus-visible .note { color: var(--mp-green-dark); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--mp-mint);
+  border: 1px solid rgba(195, 229, 221, 0.45);
+  min-height: 3rem;
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+}
+.btn-secondary:hover, .btn-secondary:focus-visible {
+  background: var(--mp-og-green);
+  border-color: var(--mp-og-green);
+  color: #fff;
+}
+
+.btn:focus-visible { outline: 3px solid var(--mp-mustard); outline-offset: 2px; }
+
+/* ---- Footer — mirrors the live site footer -------------------------- */
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(195, 229, 221, 0.2);
+  padding: 1.75rem 1.25rem 2.25rem;
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.125rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;          /* 44px touch target */
+  font-family: var(--mp-label);
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: var(--mp-mint);
+  text-decoration: none;
+}
+.footer-nav a:hover, .footer-nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Six links fit one line on a wide column but break 5 + 1 on a phone,
+   orphaning the last one. Capping the width below 3 items' worth forces
+   an even 3 + 3 instead. */
+@media (max-width: 27rem) {
+  .footer-nav { max-width: 12.5rem; }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- Pennant logomark, inlined so the page has no image dependency -->
+  <svg class="pennant" role="img" aria-label="Mike &amp; Patty's" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436.05 153.06"> <g> <g> <polygon class="flag-field" points="0 0 0 153.06 436.05 76.53 0 0"/> <g> <path class="flag-ink" d="M17.3,22.56c3.57.28,7.13.64,10.7,1.01,2.09,22.46,2.97,45.05,4.29,67.56.03,0,.04,0,.07,0,1.29-22.18,2.17-44.44,4.36-66.55,3.87.47,7.74.98,11.6,1.51,0,33.67,0,67.34,0,101.01-3.09.42-6.19.83-9.28,1.22,0-15.2,0-30.4,0-45.6.01-7.64.07-15.29.08-22.93-.06,0-.09,0-.15,0-.3,8.19-.72,16.39-1.2,24.57-1.04,14.85-1.91,29.75-3.57,44.55-1.98.23-2.96.35-4.9.56-1.7-14.82-2.54-29.75-3.52-44.62-.5-8.56-.81-17.14-1.14-25.71-.06,0-.08,0-.14,0,.14,7.97.07,15.94.07,23.9,0,15.64,0,31.29,0,46.93-2.97.29-4.43.43-7.27.65,0-36.01,0-72.02,0-108.03Z"/> <path class="flag-ink" d="M53.66,26.82c3.37.48,6.73.96,10.09,1.46,0,32.2,0,64.4,0,96.6-3.36.5-6.73.99-10.09,1.46,0-33.17,0-66.35,0-99.52Z"/> <path class="flag-ink" d="M69.19,29.09c3.31.5,6.62,1,9.93,1.51,0,12.76,0,25.52,0,38.28.94-6.77,1.93-13.53,3.38-20.21,1.22-5.67,2.47-11.34,3.91-16.96,3.47.53,5.19.79,8.6,1.3-2.89,10.9-5.38,21.9-7.74,32.93,2.75,18.04,5.39,36.12,8.9,54.03-3.33.5-6.66,1-9.99,1.51-2.24-12.17-3.94-24.44-5.64-36.69-.57,3.02-.85,4.53-1.41,7.54,0,10.08,0,20.15,0,30.23-3.31.51-6.62,1.01-9.93,1.51,0-31.66,0-63.32,0-94.98Z"/> <path class="flag-ink" d="M97.54,33.4c6.53.97,13.06,1.92,19.61,2.79,0,4.02,0,8.03,0,12.05-3.3-.42-6.59-.84-9.89-1.28,0,6.9,0,13.81,0,20.71,2.82.13,4.21.2,6.95.32v11.98c-2.74.05-4.13.08-6.95.13,0,8.85,0,17.69,0,26.54,3.41-.46,6.83-.9,10.24-1.34,0,3.87,0,7.74,0,11.61-6.66.88-13.32,1.85-19.96,2.84,0-28.79,0-57.58,0-86.37Z"/> <path class="flag-ink" d="M127.85,97.59c-.01-8.18,2.22-16.47,6.91-23.69-1.55-6.13-2.82-12.27-2.78-18.36.04-5.69,1.41-18.14,10.16-16.96,7.45,1,9.21,9.65,9.01,15.68-.28,8.03-2.96,14.94-7.92,21.52.41,1.5.88,2.7,1.42,4.39,1.04,3.11,2.31,6.22,3.72,9.17.75-4.88,1-9.79,1.22-14.71,2.79.02,4.19.03,6.98.05-.44,7.52-1.03,15.09-2.78,22.44,1.35,2.09,2.64,3.19,3.79,3.45,0,3.71,0,7.43,0,11.14-2.92.24-6.34-1.92-7.99-4.17-2.07,3.65-5.44,6.58-9.68,7.16-9.85,1.34-12.04-9.96-12.05-17.11ZM144.71,101.17c-2.1-3.84-3.78-7.9-5.28-12-.47-1.3-1.08-2.8-1.49-4.53-1.32,3.77-1.73,7.68-1.9,11.57-.13,3,.73,8.53,4.74,8.26,1.64-.11,2.91-1.41,3.93-3.3ZM144.03,54.62c.01-3.38-.68-5.46-2.03-5.6-1.62-.17-2.52,2.47-2.44,6.35.08,4.01.6,7.8,1.35,11.82,1.93-3.89,3.1-8.23,3.12-12.57Z"/> <path class="flag-ink" d="M169.29,43.43c3.39.53,6.77,1.05,10.16,1.57,10.43,1.56,12.44,12.48,12.46,21.05.02,8.72-1.58,20.22-12.73,20.59-.51.03-.77.04-1.29.06,0,7.22,0,14.44,0,21.66-3.44.53-5.16.8-8.6,1.34,0-22.09,0-44.19,0-66.28ZM179.31,77.34c4.78-.03,3.94-8.87,4-11.57.06-2.94.58-10.79-4.06-11.15-.54-.06-.81-.09-1.35-.14,0,7.62,0,15.24,0,22.87.57,0,.85,0,1.42,0Z"/> <path class="flag-ink" d="M198.07,47.55c3.63.52,5.44.77,9.07,1.25,2.64,18.11,5.37,36.21,8.19,54.29-3.55.42-5.32.65-8.87,1.12-.48-4.1-.95-8.2-1.42-12.29-2.22.16-3.33.25-5.55.42-.48,4.34-.95,8.68-1.42,13.03-3.3.47-4.96.71-8.26,1.2,2.65-19.69,5.4-39.36,8.26-59.02ZM204.57,85.24c-.52-5.02-1.05-10.11-1.63-15.05-.24-2.03-.41-4.05-.61-6.27-.03,0-.04,0-.07,0-.2,2.27-.4,4.18-.61,6.23-.51,5.1-1.1,10.19-1.69,15.29,1.84-.08,2.76-.12,4.6-.2Z"/> <path class="flag-ink" d="M219.34,58.46c-2.63-.2-3.94-.31-6.57-.54,0-3.28,0-4.92,0-8.2,7.58.91,15.18,1.7,22.76,2.66,0,2.94,0,4.41,0,7.36-2.97-.26-4.41-.39-7.19-.61,0,14.16,0,28.32,0,42.48-3.77.45-5.47.6-9,1,0-14.72,0-29.44,0-44.16Z"/> <path class="flag-ink" d="M244.29,60.57c-3.18-.3-4.74-.45-7.76-.72,0-2.93,0-4.4,0-7.32,9.04,1.19,18.06,2.51,27.08,3.84,0,2.43,0,3.66,0,6.12-3.39-.34-5.07-.52-8.37-.85,0,12.11,0,24.23,0,36.34-3.65.53-7.29,1.05-10.94,1.56,0-12.99,0-25.99,0-38.98Z"/> <path class="flag-ink" d="M274.75,82.92c-3.63-8.73-7.01-17.54-10.26-26.42,3.87.57,7.74,1.15,11.6,1.73,1.12,3.33,2.26,6.66,3.42,9.98.63,2.17,1.44,4.66,1.8,6.44.07,0,.11,0,.18,0,.27-1.82,1.17-4.17,1.89-6.18,1.04-2.91,2.11-5.81,3.24-8.68,3.4.5,6.8.99,10.21,1.47-3.82,6.85-7.14,13.95-10.39,21.09,0,3.67,0,7.34,0,11.01-3.9.57-7.8,1.15-11.7,1.73,0-4.06,0-8.11,0-12.17Z"/> <path class="flag-ink" d="M304.42,67.87c-2.13-.17-3.21-.26-5.37-.44,0-2.38,0-3.56,0-5.86,4.01.56,8.01,1.11,12.02,1.63,0,1.84,0,2.78,0,4.69-2.05,1.96-3.09,3.01-5.17,5.23-1.81-.06-2.72-.09-4.55-.15,1.23-2.12,1.85-3.14,3.07-5.1Z"/> <path class="flag-ink" d="M314.64,81.64c3.28-.26,6.56-.51,9.85-.73.8,3.36,1.7,4.15,4.55,3.94,2.24-.16,3.42-.84,3.42-2.17,0-1.86-3.4-3.09-7.34-4.76-3.59-1.53-9.44-4.12-9.48-8.21-.05-5.29,9.09-5.03,12.93-4.65,4.4.44,11.8,1.06,12.48,6.99-3.3.04-5.04.04-8.67.04-.45-3.2-1.57-3.59-3.66-3.74-1.86-.13-2.66.51-2.66,1.57,0,2.28,3.45,3.89,6.98,5.38,2.98,1.26,8.4,3.17,8.47,6.79.1,4.69-9.15,5.56-12.57,5.91-5.65.57-13.3,1.11-14.32-6.37Z"/> </g> </g> </g> </svg>
+
+  <h1 class="sr-only">Mike &amp; Patty's Charlestown</h1>
+
+  <!-- The artwork carries the location name AND the COMING SOON callout, so
+       there is no status line or kicker in HTML — nothing here should repeat
+       what the artwork already says. The h1 above exists for screen readers,
+       search and link previews; the alt repeats both, so if the image fails
+       to load the page still says what and where.
+       -->
+  <img class="hero-shot"
+       src="../assets/photos/Carolina%20Caviar%20for%20Coming%20Soon.png"
+       alt="Charlestown, coming soon — a Mike &amp; Patty's Carolina Caviar sandwich: fried egg, sausage and pimento cheese on a biscuit."
+       width="481" height="383">
+
+  <p class="where">
+    <a class="addr" href="https://maps.google.com/?q=297+Main+Street+Charlestown+MA+02129" data-mp-link="directions">297 Main Street<br>Charlestown, MA 02129</a>
+    <span class="hours">Hours announced soon</span>
+  </p>
+
+  <div class="actions">
+
+    <!-- PRIMARY — the one action this page exists for. Keep exactly one. -->
+    <a class="btn btn-primary" href="https://www.mikeandpattys.com/loyalty-program" data-mp-link="loyalty">
+      <span>Join Rewards
+        <span class="note">Free hash brown at 50 points</span>
+      </span>
+      <svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+
+    <a class="btn btn-secondary" href="https://www.mikeandpattys.com/s/order" data-mp-link="menu">
+      <span>See the Menu</span>
+      <svg class="chev" width="8" height="13" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+
+    <a class="btn btn-secondary" href="https://www.mikeandpattys.com/hours-and-locations" data-mp-link="locations">
+      <span>All Locations</span>
+      <svg class="chev" width="8" height="13" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+
+    <a class="btn btn-secondary" href="https://gotlanded.com/jobs/c/jdam-llc-m-a-brands/FeBo?random_seed=0.9416227488663256&keywords=&location=&keywords_responsive=&utm_medium=qr_code" data-mp-link="jobs">
+      <span>Work With Us</span>
+      <svg class="chev" width="8" height="13" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+
+  </div>
+
+  <footer class="site-footer">
+    <ul class="footer-nav">
+      <li><a href="https://www.mikeandpattys.com/s/order" data-mp-link="footer_menu">Menu</a></li>
+      <li><a href="https://www.mikeandpattys.com/about" data-mp-link="footer_about">About</a></li>
+      <li><a href="https://www.mikeandpattys.com/contact-us" data-mp-link="footer_contact">Contact Us</a></li>
+      <li><a href="https://www.workstream.us/j/a6e56262/mike-pattys/positions" data-mp-link="footer_careers">Careers</a></li>
+      <li><a href="https://www.mikeandpattys.com/faq" data-mp-link="footer_faq">FAQ</a></li>
+      <li><a href="https://www.instagram.com/mikeandpattys" data-mp-link="instagram">Instagram</a></li>
+    </ul>
+  </footer>
+
+</main>
+
+<script>
+/* Outbound click tracking.
+
+   Event is deliberately NOT named "click": GA4 Enhanced Measurement already
+   auto-fires a reserved "click" event for outbound links and reserves the
+   param "link_id" for the anchor's HTML id attribute. Custom name + custom
+   params keeps our data out of those columns.
+
+   gtag lookup walks window -> top -> parent so the handler still finds the
+   tag if this markup is ever nested in a same-origin iframe. Standalone —
+   which is how it is served today — the first branch is the one that hits. */
+(function () {
+  function resolveGtag() {
+    try { if (typeof window.gtag === 'function') return window.gtag; } catch (e) {}
+    try { if (typeof top.gtag    === 'function') return top.gtag;    } catch (e) {}
+    try { if (typeof parent.gtag === 'function') return parent.gtag; } catch (e) {}
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-mp-link]');
+    if (!a) return;
+    var g = resolveGtag();
+    if (!g) return;
+    g('event', 'opening_link_click', {
+      link_name: a.dataset.mpLink,
+      destination_url: a.href,
+      opening_location: 'charlestown',
+      transport_type: 'beacon'
+    });
+  }, false);
+})();
+</script>
+
+</body>
+</html>

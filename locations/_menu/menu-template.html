@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GENERATED from locations/_menu/menu-template.html by _menu/build_menu_pages.py.
+     Edit the template or menu-locations.json, then re-run the script.
+     Served at locations.mikeandpattys.com/{{SLUG}}/ -- the path on the printed
+     A-frame QR. Never rename it. -->
+<title>Mike &amp; Patty's {{NAME}} — Menu &amp; Rewards</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/photos/favicon.png">
+
+<!-- Google Analytics, same property as the opening pages (GitHub Pages carries
+     no tag of its own). Printed QR URLs carry
+     ?utm_source=aframe&utm_medium=qr&utm_campaign=menu_<slug>. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8YPWVHZ04H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8YPWVHZ04H');
+</script>
+<style>
+@font-face { font-family: "BentonSans ExtraComp"; src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Bold_1723575496.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "BentonSans Cond"; src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20Cond%20Black_1723575496.otf") format("opentype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "BentonSans"; src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf") format("opentype"); font-weight: 400; font-display: swap; }
+
+:root {
+  --mp-green-dark: #074E44;
+  --mp-mint:       #C3E5DD;
+  --mp-og-green:   #1F8E83;
+  --mp-mustard:    #E3B23A;
+  --mp-mint-muted: #A8C4BD;
+  --mp-display: "BentonSans ExtraComp", "Arial Black", system-ui, sans-serif;
+  --mp-label:   "BentonSans Cond", "Arial Narrow", system-ui, sans-serif;
+  --mp-body:    "BentonSans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mp-max: 30rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--mp-green-dark); color: var(--mp-mint);
+  font-family: var(--mp-body); font-size: 1rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255,253,208,0) 38%, rgba(255,253,208,0.12) 100%);
+}
+.wrap { position: relative; z-index: 1; max-width: var(--mp-max); margin: 0 auto; padding: 2.25rem 1.25rem 0; }
+
+.lockup { position: relative; width: 9.3rem; aspect-ratio: 1587 / 706; margin: 0 auto 1.25rem; }
+.lockup-flag { position: absolute; left: 49.97%; top: 48.95%; width: 96.6%; height: auto; transform: translate(-50%, -50%) rotate(-6.9deg); }
+.lockup-icon { position: absolute; height: auto; color: var(--mp-mint); {{ICON_POS}} }
+/* Shared shops: pennant | rule | partner logo (BOW + Hotbox) */
+.lockup-pair { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 0 auto 1.25rem; }
+.lockup-pair .lockup { margin: 0; }
+.lockup-rule { align-self: stretch; width: 1px; background: rgba(195,229,221,0.4); }
+.lockup-partner { display: block; height: 5.25rem; width: auto; color: var(--mp-mint); }
+.lockup-alt { display: block; width: {{ALT_WIDTH}}; height: auto; margin: 0 auto 1.25rem; color: var(--mp-mint); }
+
+/* Location name: the one thing a scanner checks ("is this my shop?") */
+.place {
+  font-family: var(--mp-display); font-weight: 700;
+  font-size: clamp(3rem, 16vw, 4.25rem); line-height: 0.9;
+  letter-spacing: 0.005em; text-transform: uppercase; text-align: center;
+  margin: 0 0 0.75rem;
+}
+.where { text-align: center; margin: 0 0 1.75rem; font-size: 0.9375rem; color: var(--mp-mint-muted); }
+.where .hours { display: block; margin-bottom: 0.375rem; }
+.where .addr { color: var(--mp-mint); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.where .addr:hover, .where .addr:focus-visible { color: #fff; }
+.where .open { display: block; margin-bottom: 0.125rem; color: var(--mp-mustard); font-family: var(--mp-label); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8125rem; }
+
+/* Two jobs, both promised on the sign. Menu first and biggest; rewards second
+   but still a full-size button, not a footnote. */
+.actions { display: grid; gap: 0.75rem; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-family: var(--mp-label); font-weight: 900; text-transform: uppercase;
+  text-decoration: none; border-radius: 0;
+  transition: background-color .12s ease, color .12s ease, border-color .12s ease;
+}
+.btn .chev { flex: none; opacity: 0.6; }
+.btn .note {
+  display: block; margin-top: 0.125rem;
+  font-family: var(--mp-body); font-weight: 400; font-size: 0.8125rem;
+  text-transform: none; letter-spacing: 0;
+}
+.btn-primary {
+  background: var(--mp-mint); color: var(--mp-green-dark);
+  min-height: 4.5rem; padding: 0.875rem 1.25rem; font-size: 1.5rem; letter-spacing: 0.03em;
+}
+.btn-primary .note { color: #2C6A5F; }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--mp-mustard); }
+.btn-primary:hover .note, .btn-primary:focus-visible .note { color: var(--mp-green-dark); }
+
+.btn-rewards {
+  background: transparent; color: var(--mp-mint);
+  border: 2px solid var(--mp-mustard);
+  min-height: 4rem; padding: 0.75rem 1.25rem; font-size: 1.25rem; letter-spacing: 0.04em;
+}
+.btn-rewards .note { color: var(--mp-mint-muted); }
+.btn-rewards .star { color: var(--mp-mustard); margin-right: 0.4rem; }
+.btn-rewards:hover, .btn-rewards:focus-visible { background: var(--mp-mustard); color: var(--mp-green-dark); }
+.btn-rewards:hover .note, .btn-rewards:focus-visible .note, .btn-rewards:hover .star { color: var(--mp-green-dark); }
+.btn:focus-visible { outline: 3px solid var(--mp-mustard); outline-offset: 2px; }
+
+/* A taste of what's inside — not the menu, just enough to whet the scan */
+.faves { margin: 2rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid rgba(195,229,221,0.2); }
+.faves h2 {
+  margin: 0 0 0.75rem; font-family: var(--mp-label); font-weight: 900; font-size: 0.875rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--mp-mustard); text-align: center;
+}
+.faves ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.125rem; }
+.faves li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 1rem; }
+.faves .desc { grid-column: 1 / -1; margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.4; color: var(--mp-mint-muted); }
+.faves .name { font-family: var(--mp-display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em; }
+.faves .price { font-family: var(--mp-label); font-weight: 900; font-size: 1.0625rem; color: var(--mp-mint-muted); }
+
+.more { text-align: center; margin: 1.5rem 0 0; }
+.more a { font-family: var(--mp-label); font-weight: 900; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mp-mint); text-underline-offset: 0.2em; }
+
+.site-footer { margin-top: 2.5rem; border-top: 1px solid rgba(195,229,221,0.2); padding: 1.5rem 0 2rem; text-align: center; }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.125rem; margin: 0 auto; padding: 0; list-style: none; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--mp-label); font-weight: 900; font-size: 0.875rem; color: var(--mp-mint); text-decoration: none; }
+@media (max-width: 27rem) { .footer-nav { max-width: 12.5rem; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+{{LOCKUP}}
+
+  <h1 class="place">{{NAME}}</h1>
+  <p class="where">
+    <span class="open" id="open-now">{{HOURS_LEAD}}</span>
+    <span class="hours">{{HOURS_TEXT}}</span>
+    <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query={{MAPS_Q}}" data-mp-link="directions">{{ADDR1}}<br>{{ADDR2}}</a>
+  </p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ORDER_URL}}" data-mp-link="menu">
+      <span>Menu &amp; Order
+        <span class="note">Pickup at {{NAME}}</span>
+      </span>
+      <svg class="chev" width="11" height="18" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+
+    <a class="btn btn-rewards" href="https://profile.squareup.com/merchantportal/MLFN6KEBSCFV2/loyalty" data-mp-link="loyalty">
+      <span><span class="star" aria-hidden="true">★</span>Join Rewards
+        <span class="note">Free hash brown at 50 points</span>
+      </span>
+      <svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+    </a>
+  </div>
+
+  <section class="faves" aria-labelledby="faves-h">
+    <h2 id="faves-h">★ Our faves</h2>
+    <ul>
+      <li><span class="name">Fancy</span><span class="price">12</span>
+        <span class="desc">Vital Farms fried eggs, bacon, cheddar, avocado, red onion and house mayo on toasted house-made multigrain</span></li>
+      <li><span class="name">Bfast Grilled Crack</span><span class="price">12.5</span>
+        <span class="desc">Vital Farms fried eggs, extra bacon, American, cheddar, Monterey and Gruyère on buttered house-made sourdough</span></li>
+      <li><span class="name">Mission Bfast Burrito</span><span class="price">14</span>
+        <span class="desc">Vital Farms scrambled eggs, sharp cheddar, hash brown, avocado, pico de gallo, salsas and crema in a supersized flour tortilla</span></li>
+      <li><span class="name">Classic</span><span class="price">6.5</span>
+        <span class="desc">Vital Farms fried egg and American cheese on our house-made English muffin</span></li>
+    </ul>
+  </section>
+
+  <p class="more"><a href="https://www.mikeandpattys.com/hours-and-locations" data-mp-link="locations">Other locations</a></p>
+
+  <footer class="site-footer">
+    <ul class="footer-nav">
+      <li><a href="https://www.mikeandpattys.com/about">About</a></li>
+      <li><a href="https://www.mikeandpattys.com/contact-us">Contact Us</a></li>
+      <li><a href="https://www.mikeandpattys.com/faq">FAQ</a></li>
+      <li><a href="https://www.instagram.com/mikeandpattys">Instagram</a></li>
+    </ul>
+  </footer>
+</main>
+<script>
+/* Open / closed label from Boston time. HOURS[0..6] = Sun..Sat, [open, close]
+   in minutes after midnight, or null when closed. Static text stays if JS is off. */
+(function () {
+  var HOURS = {{HOURS_JSON}};
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(min) {
+    var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return h + (m ? ':' + (m < 10 ? '0' : '') + m : '') + ' ' + ap;
+  }
+  var el = document.getElementById('open-now'); if (!el) return;
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    var t = (+get('hour') % 24) * 60 + (+get('minute'));
+    var today = HOURS[day];
+    if (today && t >= today[0] && t < today[1]) { el.textContent = 'Open now'; return; }
+    if (today && t < today[0]) { el.textContent = 'Opens at ' + fmt(today[0]); return; }
+    for (var i = 1; i <= 7; i++) {
+      var d = (day + i) % 7, h = HOURS[d];
+      if (h) { el.textContent = 'Closed · opens ' + (i === 1 ? 'tomorrow' : DAYS[d]) + ' ' + fmt(h[0]); return; }
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* Outbound click tracking. Own event name, but the same params the opening
+   pages send (link_name, destination_url, opening_location), so the custom
+   dimensions already registered in GA report it with no new setup. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-mp-link]');
+    if (!a || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'menu_link_click', {
+      link_name: a.dataset.mpLink,
+      destination_url: a.href,
+      opening_location: '{{SLUG}}',
+      transport_type: 'beacon'
+    });
+  }, false);
+})();
+</script>
+</body>
+</html>

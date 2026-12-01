@@ -3,8 +3,12 @@
 Seena's design and web work for Mike & Patty's (M&A Food Brands). Each folder
 has its own notes; read them before working there.
 
-- `openings/` — the live site at openings.mikeandpattys.com. **Read
-  `openings/CLAUDE.md`** (brand palette, fonts, Square constraints, GA, DNS).
+- `locations/` — the live site at locations.mikeandpattys.com (opening pages +
+  per-location menu pages). **Read `locations/CLAUDE.md`** (brand palette,
+  fonts, Square constraints, GA, DNS). Was `openings/` on
+  openings.mikeandpattys.com until the switch in `docs/DOMAIN-SWITCH.md`.
+- `tools/openings-redirect/` — source of `smav012/mp-openings-redirect`, which
+  keeps openings.mikeandpattys.com forwarding to locations.
 - `docs/MENUS.md` — Figma "Menus" file: masters, A-frames, the local plugin,
   gotchas. `docs/SITE-PLAN.md` — menu landing pages and the custom-site plan.
 - `tools/figma-plugin/` — "M&P Screen Styles". Figma desktop loads it from
@@ -20,10 +24,10 @@ has its own notes; read them before working there.
 - **Ask before `git commit` or `git push`** unless Seena has asked for it.
 - **The repo must stay public.** GitHub Pages on the free plan does not serve
   private repos; going private 404s every printed QR link.
-- **Never rename a location folder in `openings/`** — the paths are printed.
-- Pages is deployed by `.github/workflows/pages.yml`, which serves `openings/`
+- **Never rename a location folder in `locations/`** — the paths are printed.
+- Pages is deployed by `.github/workflows/pages.yml`, which serves `locations/`
   as the site root and leaves out anything starting with `_` or `.` and all
-  Markdown. Drafts belong in `openings/_drafts/`.
+  Markdown. Unpublished sources belong in `_` folders (`locations/_menu/`).
 - Design sources (`.ai`, `.psd`, `.fig`, …) and the big 2025/2026 asset folders
   stay out of git — everything committed is public.
 

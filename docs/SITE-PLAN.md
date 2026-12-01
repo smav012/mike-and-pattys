@@ -9,23 +9,23 @@ The A-frames say "View the current menu & sign up for our loyalty program", so
 the QR promises two things. Decision: a **fork page** per location, not a
 straight redirect to ordering.
 
-Drafts for every location are **generated**, not hand-edited:
+Pages for every location are **generated**, not hand-edited:
 
 ```
-openings/_drafts/menu-template.html     the page, with {{TOKENS}}
-openings/_drafts/menu-locations.json    name, address, hours, order link, icon per location
-openings/_drafts/icons/                 location icons exported from the A-frames (Figma REST SVG)
-openings/_drafts/build_menu_pages.py    python openings/_drafts/build_menu_pages.py  ->  openings/_drafts/menu-<slug>/index.html
+locations/_menu/menu-template.html     the page, with {{TOKENS}}
+locations/_menu/menu-locations.json    name, address, hours, order link, icon per location
+locations/_menu/icons/                 location icons exported from the A-frames (Figma REST SVG)
+locations/_menu/build_menu_pages.py    python locations/_menu/build_menu_pages.py  ->  locations/<slug>/index.html
 ```
 
-Pages: `menu-jamaica-plain`, `menu-bay-village`, `menu-high-street`,
-`menu-bow-market`, `menu-lexington`, `menu-newton`. Change the design in the
-template, data in the JSON, then re-run the script.
+**Published path (decided 2026-12-01): `locations.mikeandpattys.com/<slug>/`**,
+beside the opening pages. Slugs: `jamaica-plain`, `bay-village`,
+`high-street`, `bow-market`, `lexington`, `newton`. Once a slug is on a
+printed QR it never changes. Change the design in the template, data in the
+JSON, then re-run the script and commit the generated pages.
 
-`openings/_drafts/` is not published — the Pages workflow leaves out anything
-starting with `_` — but the repo is public, so the source is readable. Preview locally with a static server rooted at `openings/`, e.g.
-`python -m http.server 8766 --directory openings`, then open
-`/_drafts/menu-jamaica-plain/`.
+Preview locally with a static server rooted at `locations/`, e.g.
+`python -m http.server 8766 --directory locations`, then open `/jamaica-plain/`.
 
 What's on it, top to bottom:
 
@@ -57,14 +57,30 @@ What's on it, top to bottom:
   masters (keep them in sync with `docs/MENUS.md`).
 - Other locations link + the usual footer.
 
-No GA tag in the draft on purpose. When it ships it gets the same loader and
-`opening_link_click`-style tracking as the opening pages (`link_name`
-menu / loyalty / directions), and the printed QR carries `utm_medium=qr`.
+**GA:** same loader and property (`G-8YPWVHZ04H`) as the opening pages. Clicks
+fire `menu_link_click` with `link_name` (menu / loyalty / directions /
+locations), `destination_url` and `opening_location` = slug. Those params are
+the custom dimensions already registered for the opening pages, so reports
+work with no GA setup.
 
-To make it a template: tokenise location name, icon SVG, hours (+ open/close
-minutes for the script), address, maps query and order link, same as
-`openings/_template/`. Then one folder per location (`/menu/<slug>/` or similar — pick
-the path once; it gets printed).
+### QR URLs (print these exactly)
+
+UTMs go on the printed URL itself — there is no redirect to add them later.
+`utm_medium=qr` already has its channel rule in GA (see `locations/docs/GA-SETUP.md`).
+
+| Location | A-frame QR |
+|---|---|
+| Jamaica Plain | `https://locations.mikeandpattys.com/jamaica-plain/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_jamaica_plain` |
+| Bay Village | `https://locations.mikeandpattys.com/bay-village/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_bay_village` |
+| High Street Place | `https://locations.mikeandpattys.com/high-street/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_high_street` |
+| Bow Market | `https://locations.mikeandpattys.com/bow-market/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_bow_market` |
+| Lexington | `https://locations.mikeandpattys.com/lexington/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_lexington` |
+| Newton | `https://locations.mikeandpattys.com/newton/?utm_source=aframe&utm_medium=qr&utm_campaign=menu_newton` |
+
+For a QR on another surface (register, table tent) change `utm_source`
+(`register`, `table`) and keep the rest, so the campaign stays per location.
+Don't print any of these until `docs/DOMAIN-SWITCH.md` is done and the URL
+loads on a phone.
 
 ### Per-location data (from mikeandpattys.com/hours-and-locations, 2026-11-30)
 
@@ -137,4 +153,5 @@ The monorepo must stay **public** for GitHub Pages on the free plan. Making it
 private switches Pages off and every printed QR link 404s — happened
 2026-11-30 on the old repo. Pages now deploys from GitHub Actions
 (`.github/workflows/pages.yml`, Settings → Pages → Source: GitHub Actions),
-custom domain `openings.mikeandpattys.com`, Enforce HTTPS.
+custom domain `locations.mikeandpattys.com` (after the switch in
+`docs/DOMAIN-SWITCH.md`; `openings.mikeandpattys.com` until then), Enforce HTTPS.
