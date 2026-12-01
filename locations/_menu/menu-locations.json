@@ -46,7 +46,8 @@
           312,
           358
         ]
-      }
+      },
+      "phone": "(617) 299-2990"
     },
     {
       "slug": "bay-village",
@@ -93,7 +94,8 @@
           291,
           119
         ]
-      }
+      },
+      "phone": "(857) 284-7294"
     },
     {
       "slug": "high-street",
@@ -223,7 +225,8 @@
       ],
       "order_url": "https://www.mikeandpattys.com/s/order?location=11f045539cb4c7048f6a7cc255b410e8",
       "icon": null,
-      "todo": "No Lexington icon yet (the A-frame still carries BOW's as a placeholder). Add icons/lexington.svg + box when it's drawn."
+      "todo": "No Lexington icon yet (the A-frame still carries BOW's as a placeholder). Add icons/lexington.svg + box when it's drawn.",
+      "phone": "(781) 698-2907"
     },
     {
       "slug": "newton",
@@ -269,6 +272,50 @@
         "label": "Mike & Patty's at Flourhouse Bakery"
       },
       "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St)."
+    },
+    {
+      "slug": "logan",
+      "name": "Logan Airport",
+      "addr1": "Terminal C",
+      "addr2": "Logan Airport, Boston, MA 02128",
+      "maps_q": "Mike and Patty's Logan Airport Terminal C",
+      "town": "Terminal C",
+      "hours_text": "5:30 AM – last flight",
+      "hours_lead": "Every day",
+      "hours": [
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ],
+        [
+          330,
+          1440
+        ]
+      ],
+      "order_url": null,
+      "icon": null,
+      "todo": "No online ordering at Logan (not in the Square location picker), so no Menu & Order button. No A-frame or icon. Close time is 'last flight'; the open-now check treats it as midnight. Confirm Rewards works at the airport. Faves hidden (\"faves\": false) until the airport menu and prices are confirmed.",
+      "faves": false
     }
   ],
   "openings": [

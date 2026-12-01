@@ -36,6 +36,20 @@ def esc(t):
     return t.replace("&", "&amp;")
 
 
+def phone_html(loc):
+    if not loc.get("phone"):
+        return ""
+    digits = re.sub(r"\D", "", loc["phone"])
+    return f'<br><a class="tel" href="tel:+1{digits}" data-mp-link="phone">{esc(loc["phone"])}</a>'
+
+
+def order_block(loc):
+    """Menu & Order button from order-button.html; left out where there is no online ordering (Logan)."""
+    if not loc.get("order_url"):
+        return ""
+    return (HERE / "order-button.html").read_text(encoding="utf-8")
+
+
 def build(loc, template):
     flag = ('<img class="lockup-flag" src="/assets/branding/M%26P%20Flag_Mint.svg" '
             'alt="Mike &amp; Patty\'s">')
@@ -66,8 +80,12 @@ def build(loc, template):
                       "       under its tail (positions from the A-frame, as percentages). -->\n"
                       f'  <div class="lockup">\n    {flag}{icon_html}\n  </div>')
 
-    maps_q = urllib.parse.quote_plus(f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
+    maps_q = urllib.parse.quote_plus(loc.get("maps_q") or f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
     out = template
+    out = out.replace("{{ORDER_BLOCK}}", order_block(loc))
+    if loc.get("faves") is False:   # e.g. Logan: airport menu/prices unconfirmed
+        out, n = re.subn(r'\n  <section class="faves".*?</section>\n', "\n", out, count=1, flags=re.S)
+        assert n == 1, "faves section not found"
     for key, val in {
         "LOCKUP": lockup,
         "ICON_POS": icon_pos,
@@ -79,7 +97,8 @@ def build(loc, template):
         "MAPS_Q": maps_q,
         "ADDR1": esc(loc["addr1"]),
         "ADDR2": esc(loc["addr2"]),
-        "ORDER_URL": esc(loc["order_url"]),
+        "ORDER_URL": esc(loc["order_url"] or ""),
+        "PHONE_HTML": phone_html(loc),
         "SLUG": loc["slug"],
     }.items():
         out = out.replace("{{" + key + "}}", val)
@@ -107,7 +126,7 @@ def build_index(data):
     def summary(l):                 # short hours line for the list; JS swaps in Open now / Closed
         return l["hours_text"] if l["hours_lead"] == "Every day" else l["hours_lead"]
 
-    locs = "\n".join(li(l["slug"], l["name"], l["addr2"].split(",")[0], summary(l), "location", l["hours"])
+    locs = "\n".join(li(l["slug"], l["name"], l.get("town") or l["addr2"].split(",")[0], summary(l), "location", l["hours"])
                      for l in data["locations"])
     opens = "\n".join(li(o["slug"], o["name"], o.get("town", ""), o["status"], "opening")
                       for o in data["openings"])
