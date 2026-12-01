@@ -132,11 +132,15 @@ body::before {
 .footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--mp-label); font-weight: 900; font-size: 0.875rem; color: var(--mp-mint); text-decoration: none; }
 @media (max-width: 27rem) { .footer-nav { max-width: 12.5rem; } }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* Logo links home to mikeandpattys.com */
+.logo-link { display: block; width: fit-content; margin: 0 auto; color: inherit; }
+.logo-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 </style>
 </head>
 <body>
 <main class="wrap">
 
+<a class="logo-link" href="https://www.mikeandpattys.com/" data-mp-link="home">
   <div class="lockup-pair">
     <div class="lockup">
       <img class="lockup-flag" src="/assets/branding/M%26P%20Flag_Mint.svg" alt="Mike &amp; Patty's">
@@ -151,6 +155,7 @@ body::before {
 <path d="M300.513 247.346L257.594 247.594C241.296 247.594 227.155 258.891 223.567 274.807C223.243 276.277 224.293 277.498 225.8 277.498L246.01 277.25C246.411 277.25 246.735 277.575 246.735 277.975V348.795C246.735 350.112 247.861 351.162 249.178 351.066C265.571 351.066 278.853 337.784 278.853 321.391V277.594C278.853 277.403 279.006 277.231 279.216 277.231C293.223 277.04 304.521 265.628 304.521 251.563V251.353C304.521 249.14 302.727 247.327 300.494 247.327L300.513 247.346Z" fill="currentColor"/>
 </svg>
   </div>
+</a>
 
   <h1 class="place">Bow Market</h1>
   <p class="where">

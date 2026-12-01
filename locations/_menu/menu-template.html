@@ -131,12 +131,17 @@ body::before {
 .footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--mp-label); font-weight: 900; font-size: 0.875rem; color: var(--mp-mint); text-decoration: none; }
 @media (max-width: 27rem) { .footer-nav { max-width: 12.5rem; } }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* Logo links home to mikeandpattys.com */
+.logo-link { display: block; width: fit-content; margin: 0 auto; color: inherit; }
+.logo-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 </style>
 </head>
 <body>
 <main class="wrap">
 
+<a class="logo-link" href="https://www.mikeandpattys.com/" data-mp-link="home">
 {{LOCKUP}}
+</a>
 
   <h1 class="place">{{NAME}}</h1>
   <p class="where">
