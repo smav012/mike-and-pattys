@@ -64,6 +64,8 @@ def build(loc, template):
             x, y, w = loc["icon"]["box"]
             icon_pos = (f"left: {x / GROUP_W * 100:.2f}%; top: {y / GROUP_H * 100:.2f}%; "
                         f"width: {w / GROUP_W * 100:.2f}%;")
+            if loc["icon"].get("color"):            # e.g. Flourhouse F in FH Pink
+                icon_pos += f' color: {loc["icon"]["color"]};'
             icon_html = "\n    " + clean_svg(loc["icon"]["file"], "lockup-icon")
         if loc.get("lockup_partner"):
             # Shared shop (BOW = M&P + Hotbox): pennant on its own, a rule, then
@@ -78,7 +80,8 @@ def build(loc, template):
         else:
             lockup = ("  <!-- Same lockup as the A-frames: pennant tilted -6.9deg, location icon tucked\n"
                       "       under its tail (positions from the A-frame, as percentages). -->\n"
-                      f'  <div class="lockup">\n    {flag}{icon_html}\n  </div>')
+                      f'  <div class="lockup{" lockup--solo" if loc.get("hide_name") else ""}">\n'
+                      f'    {flag}{icon_html}\n  </div>')
 
     maps_q = urllib.parse.quote_plus(loc.get("maps_q") or f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
     out = template
@@ -86,6 +89,9 @@ def build(loc, template):
     if loc.get("faves") is False:   # e.g. Logan: airport menu/prices unconfirmed
         out, n = re.subn(r'\n  <section class="faves".*?</section>\n', "\n", out, count=1, flags=re.S)
         assert n == 1, "faves section not found"
+    if loc.get("hide_name"):        # the lockup already names it (Newton: Flourhouse F)
+        assert '<h1 class="place">' in out
+        out = out.replace('<h1 class="place">', '<h1 class="place visually-hidden">', 1)
     for key, val in {
         "LOCKUP": lockup,
         "ICON_POS": icon_pos,

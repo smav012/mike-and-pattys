@@ -37,8 +37,12 @@ What's on it, top to bottom:
   Icons come from each `*_AFRAME_NOV 2026` frame; the build strips the
   A-frame background and inverts colours (green ink → mint, mint knockouts →
   green). Pennant width 9.3rem (flag ≈ 9rem, its original size).
-  Lexington has no icon yet (pennant only). Newton uses the Flourhouse lockup
-  from the FHB A-frame instead of the pennant.
+  Lexington has no icon yet (pennant only). Newton uses the M&P Flourhouse Bakery
+  logo (`icons/mp-flourhouse.svg`, pennant + FLOURHOUSE BAKERY) and no visible
+  name (`hide_name`) since the logo names it. Its QR uses the Flourhouse F. Flourhouse's
+  guide (FH_DesignGuide_Aug2024.pdf): M&P Green, M&P Mint and FH Pink only —
+  OG Green is M&P-only; Benton Sans for type; the Flourhouse (Albra) face is
+  for the logo alone.
   Bow Market uses `lockup_partner` instead of an icon (its A-frame icon is
   illegible small and the shop is shared with Hotbox): pennant, a thin mint
   rule, then the Hotbox wordmark (`icons/hotbox.svg`, white fills become
