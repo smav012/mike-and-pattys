@@ -272,7 +272,8 @@
         "width": "15rem",
         "label": "Mike & Patty's at Flourhouse Bakery"
       },
-      "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St)."
+      "todo": "Ordering moved 2026-12-01 from flourhousebakery.com to the main M&P Square site (location LCTZGX9FFMH5Y, pickup 140R Adams St).",
+      "qr_icon": "icons/flourhouse-f.svg"
     },
     {
       "slug": "logan",
