@@ -144,3 +144,90 @@ and makes equal-count columns end on the same line.
   order**, not array order — the bottom-most layer is the one cut.
 - The MCP screenshot service caches renders; if a screenshot shows an old
   state, request it again at a different `maxDimension`.
+
+## Square is the price source (checked 2026-11-27)
+
+Live ordering menus, five locations with online ordering:
+
+| Location | Square `location=` id |
+|---|---|
+| Newton @ Flourhouse | `LCTZGX9FFMH5Y` |
+| Jamaica Plain | `L90YWXKZSV29C` |
+| Lexington | `L7YN27ECN5BZ7` |
+| Bow Market | `L53XBTN4HEKNC` |
+| Bay Village | `LFX8SKYCCVBZT` |
+
+Read one with `https://www.mikeandpattys.com/s/order?location=<id>`.
+**HSP and Logan are not in the picker** — no online ordering, so Figma is the
+only source for them.
+
+**Online is authoritative for PRICES, not for what is on the menu.** The JMP
+print menu carries BOOZY THINGS (cider, lager, mimosa) that cannot appear
+online because alcohol is not orderable. BAY's Square has no hash browns,
+chips or iced coffee, yet they are on its printed menu. Never drop an item
+merely because Square does not list it — ask instead.
+
+All five sell the **same sandos**, with one exception: **BAY has no McLustin**.
+Variation between locations is in sides, coffee and drinks.
+
+Vegan Classic, Vegan Breakfast Burrito and Patz Turkey Jr. are **modifiers on
+the parent sando**, not separate items — they belong in the mustard tag chip.
+Masters with no live counterpart (Thicc, Nutella Fluff, Maple Clucker, OG
+Burger, OG Clucker, Patty Melt, Savage Burger, Chicken Wrap) are discontinued.
+
+## Working on menus from the MCP
+
+- **Print instances are RESCALED, not resized.** On the JMP print menu sandos
+  run at **0.3624** (title 52 -> 18.8437) but drinks at **0.327**; LEX is
+  **0.42**. There is no single print factor — measure the menu you are on. A
+  new instance merely resized to the column width keeps screen-size type.
+- **`rescale()` works without fonts loaded** — it scales `fontSize` and throws
+  nothing. With the `fontSize` setter blocked, it is the way to resize type.
+- **`setTextStyleIdAsync()` also works without fonts loaded**, as does
+  `setRangeTextStyleIdAsync()` for part of a string. This is the fix for
+  off-brand text: applying a preset sets the face *and* the size.
+- **But `rescale()` after applying a style DETACHES it.** You cannot have both
+  a style link and a size that differs from the style. A screen with its own
+  scale (Logan) needs its own style set, and `createTextStyle()` **can't** take
+  a Benton `fontName` without the font loaded — so new styles are plugin work.
+- **`resetOverrides()` works without fonts** and is the quickest repair for
+  text someone retyped in the wrong face: it restores the master's font and
+  copy. It fixed 18 of 21 Lato nodes on BOW 11-2 Screen 2 in one call.
+- **You cannot add a child to an instance.** To hang a Faves star beside an
+  item, wrap the instance in a hug frame and add the star as a sibling with
+  `layoutPositioning = 'ABSOLUTE'` and a negative x.
+- **Size cannot be overridden on an instance sublayer.** Rescale the instance
+  itself, not its inner row.
+- **Accessing `findAllWithCriteria` on a TEXT node THROWS** rather than
+  returning undefined, so `typeof n.findAllWithCriteria !== 'function'` does
+  not guard it. Gate on `node.type`. Where text inside instances matters,
+  prefer a manual recursive walk.
+- A freshly added instance reports `layoutSizingHorizontal` as FIXED while its
+  siblings are FILL, and its description keeps a stale width. Set FILL
+  explicitly; the stale width clears on reflow (command 5).
+
+## Measuring before changing
+
+- **Compare painted extents, not bounding boxes.** A hamburger built from
+  absolutely-positioned pseudo-elements, or a hung star, paints outside its
+  own box; a rect-vs-rect overlap test cannot see it.
+- **Never infer a container by walking up the tree and then deleting it.**
+  On BAY Screen 1 that walk ran past the intended row to a frame-level group
+  holding every sando, and removing it wiped the screen. Require the walk to
+  *find* the expected parent and skip the item otherwise. A result that looks
+  wrong (an instance 1958 px wide on a 1920 frame) is a stop signal.
+- `tools/audit-menu.js` reports type-size drift, style linkage, painted-extent
+  overflow and item rosters per frame. Point `TARGETS` at any page.
+
+### Settled sizes, for the audit to measure against
+
+| | Sandos | Line items (sides + drinks) |
+|---|---|---|
+| JMP print | 19.47 | 10.57 |
+| BAY print | 18.84 | 9.25 |
+| LEX front | 21.84 | 15.14 |
+| JMP Draft 1 | 52 | — |
+| JMP Draft 3 | 39.52 | — |
+
+Each print menu should carry exactly two item sizes: one for sandos, one for
+every line item. Headings are a third.
