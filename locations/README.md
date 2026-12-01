@@ -27,7 +27,7 @@ Then open `index.html` and replace every `{{TOKEN}}`. Search for `{{` — when t
 | `{{OG_IMAGE_URL}}` | share image, 1200×630 |
 | `{{LOYALTY_URL}}` | `https://www.mikeandpattys.com/loyalty-program` |
 | `{{MENU_URL}}` | `https://www.mikeandpattys.com/s/order` |
-| `{{LOCATIONS_URL}}` | `https://www.mikeandpattys.com/hours-and-locations` |
+| `{{LOCATIONS_URL}}` | `/` (the locations list on locations.mikeandpattys.com) |
 | `{{JOBS_URL}}` | `https://www.workstream.us/j/a6e56262/mike-pattys/positions` |
 | `{{INSTAGRAM_URL}}` | `https://www.instagram.com/mikeandpattys` |
 
