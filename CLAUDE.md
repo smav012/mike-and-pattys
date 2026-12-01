@@ -6,7 +6,7 @@ has its own notes; read them before working there.
 - `locations/` — the live site at locations.mikeandpattys.com (opening pages +
   per-location menu pages). **Read `locations/CLAUDE.md`** (brand palette,
   fonts, Square constraints, GA, DNS). Was `openings/` on
-  openings.mikeandpattys.com until the switch in `docs/DOMAIN-SWITCH.md`.
+  openings.mikeandpattys.com until 2026-12-01 (`docs/DOMAIN-SWITCH.md`).
 - `tools/openings-redirect/` — source of `smav012/mp-openings-redirect`, which
   keeps openings.mikeandpattys.com forwarding to locations.
 - `docs/MENUS.md` — Figma "Menus" file: masters, A-frames, the local plugin,

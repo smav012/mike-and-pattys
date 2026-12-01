@@ -1,9 +1,11 @@
 # CLAUDE.md — Mike & Patty's (locations/)
 
-> **Domain move pending (2026-12-01):** this folder was `openings/` on
-> openings.mikeandpattys.com; it is being moved to locations.mikeandpattys.com,
-> with openings.* redirecting. Steps and status: `../docs/DOMAIN-SWITCH.md`.
-> Older notes below still say `openings` where they describe history.
+> **Domain moved 2026-12-01:** this folder was `openings/` on
+> openings.mikeandpattys.com; it is now served at locations.mikeandpattys.com,
+> and openings.* forwards there (same path, query kept) from the
+> `smav012/mp-openings-redirect` repo. Details: `../docs/DOMAIN-SWITCH.md`.
+> Older notes below still say `openings` where they describe history; the
+> DNS table is missing `locations CNAME smav012.github.io`.
 
 This folder is `locations/` in the `smav012/mike-and-pattys` monorepo (see the
 root CLAUDE.md). Menu notes and the site plan live in `../docs/`.

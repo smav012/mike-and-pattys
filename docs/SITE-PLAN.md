@@ -79,8 +79,7 @@ UTMs go on the printed URL itself — there is no redirect to add them later.
 
 For a QR on another surface (register, table tent) change `utm_source`
 (`register`, `table`) and keep the rest, so the campaign stays per location.
-Don't print any of these until `docs/DOMAIN-SWITCH.md` is done and the URL
-loads on a phone.
+The domain is live (2026-12-01). Scan a proof on a real phone before printing.
 
 ### Per-location data (from mikeandpattys.com/hours-and-locations, 2026-11-30)
 
@@ -153,5 +152,5 @@ The monorepo must stay **public** for GitHub Pages on the free plan. Making it
 private switches Pages off and every printed QR link 404s — happened
 2026-11-30 on the old repo. Pages now deploys from GitHub Actions
 (`.github/workflows/pages.yml`, Settings → Pages → Source: GitHub Actions),
-custom domain `locations.mikeandpattys.com` (after the switch in
-`docs/DOMAIN-SWITCH.md`; `openings.mikeandpattys.com` until then), Enforce HTTPS.
+custom domain `locations.mikeandpattys.com` (since 2026-12-01; openings.*
+forwards — `docs/DOMAIN-SWITCH.md`), Enforce HTTPS.

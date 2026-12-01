@@ -1,7 +1,9 @@
 # Domain switch: openings. → locations.mikeandpattys.com
 
-Status (2026-12-01): **prepped, not switched.** Live site is still
-openings.mikeandpattys.com, served from `main`.
+Status: **switched 2026-12-01 ~11:52.** locations.mikeandpattys.com is the
+live site (HTTPS enforced); openings.mikeandpattys.com is served by
+`smav012/mp-openings-redirect` and forwards every path with its query string.
+Certificates came through in under a minute. Only step 5 (Square tag) is left.
 
 ## Why
 
@@ -16,9 +18,9 @@ Northborough's poster has not been printed.
 
 | Piece | Where | State |
 |---|---|---|
-| Site, folder renamed `openings/` → `locations/`, menu pages at `/<slug>/`, GA on menu pages | branch `locations-domain` in `smav012/mike-and-pattys` | ready, not merged |
-| Redirect site for openings.* | `smav012/mp-openings-redirect` (source in `tools/openings-redirect/`), Pages on, **no custom domain yet** | ready |
-| DNS `CNAME locations → smav012.github.io` | IONOS | **not added** |
+| Site, folder renamed `openings/` → `locations/`, menu pages at `/<slug>/`, GA on menu pages | branch `locations-domain` in `smav012/mike-and-pattys` | live |
+| Redirect site for openings.* | `smav012/mp-openings-redirect` (source in `tools/openings-redirect/`), Pages on, custom domain openings.mikeandpattys.com | live |
+| DNS `CNAME locations → smav012.github.io` | IONOS | added 2026-12-01 |
 
 GitHub Pages allows one custom domain per repo, which is why the redirect is
 its own repo.
