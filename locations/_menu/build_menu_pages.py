@@ -48,10 +48,19 @@ def phone_html(loc):
 
 
 def order_block(loc):
-    """Menu & Order button from order-button.html; left out where there is no online ordering (Logan)."""
+    """Menu & Order button from order-button.html; left out where there is no online
+    ordering (Logan). A shared shop (BOW) adds its partner's menu button under it."""
     if not loc.get("order_url"):
         return ""
-    return (HERE / "order-button.html").read_text(encoding="utf-8")
+    html = (HERE / "order-button.html").read_text(encoding="utf-8")
+    p = loc.get("partner_order")
+    if p:
+        html += (f'\n    <a class="btn btn-partner" href="{esc(p["url"])}" data-mp-link="partner_menu">\n'
+                 f'      <span>{esc(p["label"])}\n        <span class="note">{esc(p["note"])}</span>\n      </span>\n'
+                 '      <svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">'
+                 '<path d="M1.5 1.5 8 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>\n'
+                 '    </a>\n')
+    return html
 
 
 def build(loc, template):
@@ -103,6 +112,9 @@ def build(loc, template):
         "NAME": esc(loc["name"]),
         "HOURS_LEAD": esc(loc["hours_lead"]),
         "HOURS_TEXT": esc(loc["hours_text"]),
+        # hours_extra: a list of short lines (BOW: Hot Box evening hours)
+        "HOURS_EXTRA": ("".join(f'<span class="hours-extra">{esc(x)}</span>' for x in loc["hours_extra"])
+                        if loc.get("hours_extra") else ""),
         "HOURS_JSON": json.dumps(loc["hours"]),
         "MAPS_Q": maps_q,
         "ADDR1": esc(loc["addr1"]),

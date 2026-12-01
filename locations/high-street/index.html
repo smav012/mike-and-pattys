@@ -73,6 +73,7 @@ body::before {
 }
 .where { text-align: center; margin: 0 0 1.75rem; font-size: 0.9375rem; color: var(--mp-mint-muted); }
 .where .hours { display: block; margin-bottom: 0.375rem; }
+.where .hours-extra { display: block; margin: -0.125rem 0 0.375rem; font-size: 0.875rem; }
 .where .addr { color: var(--mp-mint); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .where .addr:hover, .where .addr:focus-visible { color: #fff; }
 .where .tel { display: inline-block; margin-top: 0.375rem; color: var(--mp-mint); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
@@ -102,6 +103,12 @@ body::before {
 .btn-primary:hover, .btn-primary:focus-visible { background: var(--mp-mustard); }
 .btn-primary:hover .note, .btn-primary:focus-visible .note { color: var(--mp-green-dark); }
 
+/* Partner menu on a shared shop (BOW: Hot Box). Outline in mint, quieter than
+   Menu & Order, same size as Rewards. */
+.btn-partner { background: transparent; color: var(--mp-mint); border: 2px solid var(--mp-mint); min-height: 4rem; padding: 0.75rem 1.25rem; font-size: 1.25rem; letter-spacing: 0.04em; }
+.btn-partner .note { color: var(--mp-mint-muted); }
+.btn-partner:hover, .btn-partner:focus-visible { background: var(--mp-mint); color: var(--mp-green-dark); }
+.btn-partner:hover .note, .btn-partner:focus-visible .note { color: var(--mp-green-dark); }
 .btn-rewards {
   background: transparent; color: var(--mp-mint);
   border: 2px solid var(--mp-mustard);
