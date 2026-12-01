@@ -52,8 +52,8 @@ What's on it, top to bottom:
 - **★ Join Rewards** (mustard outline, full size) →
   `profile.squareup.com/merchantportal/MLFN6KEBSCFV2/loyalty` (carries the
   merchant ID — see CLAUDE.md content rules).
-- **★ Our faves** — Fancy 12, Bfast Grilled Crack 12.5, Mission Bfast Burrito
-  14, Classic 6.5, with descriptions copied word-for-word from the Figma
+- **★ Our faves** — Fancy, Bfast Grilled Crack, Mission Bfast Burrito
+  and Classic, with no prices (they live in Square), descriptions copied word-for-word from the Figma
   masters (keep them in sync with `docs/MENUS.md`).
 - Other locations link + the usual footer.
 
