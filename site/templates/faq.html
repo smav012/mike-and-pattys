@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>FAQ</h1>
+    {% if site.faq_draft %}<p class="label draft">Draft answers to confirm</p>{% endif %}
+  </div>
+</section>
+<div class="wrap faq">
+  {% for f in site.faq %}
+  <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+  {% endfor %}
+  <p class="muted" style="margin-top:32px">Something else? <a href="/contact/">Get in touch</a></p>
+</div>
+{% endblock %}

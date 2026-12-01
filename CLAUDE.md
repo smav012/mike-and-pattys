@@ -7,6 +7,12 @@ has its own notes; read them before working there.
   per-location menu pages). **Read `locations/CLAUDE.md`** (brand palette,
   fonts, Square constraints, GA, DNS). Was `openings/` on
   openings.mikeandpattys.com until 2026-12-01 (`docs/DOMAIN-SWITCH.md`).
+- `site/` — the new mikeandpattys.com, not live yet. Jinja2 templates + data
+  files; `python site/build.py` writes `site/dist/` (gitignored). Locations
+  come from `locations/_menu/menu-locations.json`, so both sites share one
+  source. Plan and decisions: `docs/SITE-PLAN.md` section 2.
+  The menu is generated nightly from live Square (`site/sync_menu.py`) —
+  never hand-edit `site/data/menu.json`; change `site/data/menu-rules.json`.
 - `tools/openings-redirect/` — source of `smav012/mp-openings-redirect`, which
   keeps openings.mikeandpattys.com forwarding to locations.
 - `docs/MENUS.md` — Figma "Menus" file: masters, A-frames, the local plugin,

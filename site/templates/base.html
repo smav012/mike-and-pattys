@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · Mike &amp; Patty's{% else %}Mike &amp; Patty's · Boston's favorite sandwich spot since 2008{% endif %}</title>
+<meta name="description" content="{% block description %}Breakfast sandwiches on house-made bread at seven Boston-area shops. Order ahead, find a location or book catering.{% endblock %}">
+<meta name="robots" content="noindex">{# preview: remove at launch #}
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.ga_id }}');
+</script>
+</head>
+<body{% if loc and loc.order_url %} data-shop="{{ loc.slug }}"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+{# Icons: lucide-style line icons, one size and stroke #}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+{% set nav = [("Menu", "/menu/", "menu"), ("Locations", "/locations/", "locations"), ("Catering", "/catering/", "catering"), ("Rewards", "/rewards/", "rewards"), ("About", "/about/", "about")] %}
+<header class="site-header theme-green">
+  <div class="wrap bar">
+    <nav class="nav" aria-label="Main">
+      {% for label, href, key in nav %}<a href="{{ href }}"{% if page == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    <details class="menu-toggle">
+      <summary class="icon-btn" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></summary>
+      <div class="menu-panel">
+        {% for label, href, key in nav %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
+        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
+      </div>
+    </details>
+    <a class="logo" href="/">
+      <img src="/brand/wordmark-mint.svg" alt="Mike &amp; Patty's" width="240" height="42">
+    </a>
+    <div class="actions">
+      <a class="icon-btn hide-sm" href="/locations/" aria-label="Locations"><svg class="icon"><use href="#i-pin"/></svg></a>
+      <a class="icon-btn hide-sm" href="{{ site.links.rewards_check }}" aria-label="Rewards account" data-mp-link="loyalty_check"><svg class="icon"><use href="#i-user"/></svg></a>
+      <a class="icon-btn" href="{{ site.links.order }}" aria-label="Order online" data-order data-mp-link="order"><svg class="icon"><use href="#i-bag"/></svg></a>
+      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
+    </div>
+  </div>
+  <div class="pickup">
+    <div class="wrap">
+      <span class="where"><svg class="icon"><use href="#i-pin"/></svg><span id="pickup-label">Choose a pickup location</span></span>
+      <span class="when" id="pickup-when"></span>
+      <details class="change">
+        <summary id="pickup-change">Choose</summary>
+        <div class="pickup-list" role="list">
+          {% for p in pickup %}<button type="button" role="listitem" data-pick="{{ p.slug }}"><span class="n">{{ p.name }}</span><span class="a">{{ p.addr1 }}</span></button>{% endfor %}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer theme-green">
+  <div class="wrap">
+    <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="160" height="56"></a>
+    <div>
+      <ul class="footer-nav">
+        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/locations/">Locations</a></li>
+        <li><a href="/catering/">Catering</a></li>
+        <li><a href="/rewards/">Rewards</a></li>
+        <li><a href="{{ site.links.shop }}" data-mp-link="shop">Shop</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/press/">Press</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="{{ site.links.careers }}" data-mp-link="careers">Careers</a></li>
+        <li><a href="{{ site.links.instagram }}" data-mp-link="instagram">Instagram</a></li>
+      </ul>
+      <p class="small">© 2026 Mike &amp; Patty's · Breakfast &amp; lunch since 2008</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Pickup bar + open-now labels + click events.
+   The chosen shop is remembered on this device (localStorage) and every
+   [data-order] link points at that shop's ordering page. The next pickup
+   time comes live from Square Online's public schedule endpoint, the same one
+   its own "Pickup from …" bar uses; if that fails the bar just shows the shop.
+   A location page preselects its own shop without saving it. */
+(function () {
+  var SHOPS = {{ pickup | tojson }};
+  var SQ = {{ square_base | tojson }};
+  var KEY = 'mp-pickup';
+  function shop(slug) { for (var i = 0; i < SHOPS.length; i++) if (SHOPS[i].slug === slug) return SHOPS[i]; return null; }
+  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function choose(slug, remember) {
+    var s = shop(slug); if (!s) return;
+    if (remember) { try { localStorage.setItem(KEY, slug); } catch (e) {} }
+    var label = document.getElementById('pickup-label');
+    label.textContent = 'Pickup from ';
+    var strong = document.createElement('strong'); strong.textContent = s.name + ', ' + s.addr1; label.appendChild(strong);
+    document.getElementById('pickup-change').textContent = 'Change';
+    [].forEach.call(document.querySelectorAll('[data-order]'), function (a) { a.href = s.order_url; });
+    var when = document.getElementById('pickup-when'); when.textContent = '';
+    if (s.sq) {
+      var now = Math.floor(Date.now() / 1000);
+      fetch(s.base + s.sq + '/schedule?fulfillment=pickup&from=' + now + '&to=' + (now + 3 * 86400) + '&interval=5m')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { var e = d && d.data && d.data.earliest; if (e && e.time_formatted) when.textContent = e.time_formatted; })
+        .catch(function () {});
+    } else if (s.toast) {
+      when.textContent = 'Ordering on Toast';
+    }
+    filterMenu(s);
+  }
+  /* On /menu/, show the chosen shop's own menu (its extras included, items it
+     doesn't carry hidden). Items carry data-at="<slugs>" from the nightly sync.
+     High Street Place isn't in the Square data, so it keeps the shared menu. */
+  function filterMenu(s) {
+    var items = document.querySelectorAll('.menu-items li[data-at]');
+    if (!items.length) return;
+    var known = [].some.call(items, function (li) { return (' ' + li.getAttribute('data-at') + ' ').indexOf(' ' + s.slug + ' ') > -1; });
+    [].forEach.call(items, function (li) {
+      var at = ' ' + li.getAttribute('data-at') + ' ';
+      li.hidden = known ? at.indexOf(' ' + s.slug + ' ') === -1 : li.classList.contains('extra');
+    });
+    [].forEach.call(document.querySelectorAll('.menu-items'), function (ul) {
+      ul.hidden = ![].some.call(ul.children, function (li) { return !li.hidden; });
+    });
+    [].forEach.call(document.querySelectorAll('.menu-section'), function (sec) {
+      sec.hidden = ![].some.call(sec.querySelectorAll('.menu-items'), function (ul) { return !ul.hidden; });
+      var chip = document.querySelector('.chips a[href="#' + sec.id + '"]'); if (chip) chip.hidden = sec.hidden;
+    });
+    var note = document.getElementById('menu-scope');
+    if (note) note.textContent = known ? 'Showing the menu at ' + s.name + '. Change the pickup location above to see another shop.'
+                                      : s.name + "'s menu isn't in our online data yet, so this is what most shops carry.";
+  }
+  var initial = document.body.getAttribute('data-shop') || stored();
+  if (initial) choose(initial, false);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pick]');
+    if (b) { choose(b.getAttribute('data-pick'), true); b.closest('details').open = false; }
+  });
+
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    var mins = (+get('hour') % 24) * 60 + (+get('minute'));
+    [].forEach.call(document.querySelectorAll('[data-hours]'), function (el) {
+      var h = JSON.parse(el.getAttribute('data-hours'))[day];
+      var s = el.querySelector('.status'); if (!s) return;
+      var open = h && mins >= h[0] && mins < h[1];
+      s.textContent = open ? 'Open now' : 'Closed now';
+      if (open) s.classList.add('is-open');
+    });
+  } catch (e) {}
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-mp-link]');
+    if (!a || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'site_link_click', { link_name: a.dataset.mpLink, destination_url: a.href, transport_type: 'beacon' });
+  }, false);
+})();
+</script>
+</body>
+</html>

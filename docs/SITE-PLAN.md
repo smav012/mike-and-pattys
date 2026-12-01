@@ -235,14 +235,70 @@ own tag stays on the ordering site.
 ### Decisions (2026-12-01)
 
 - **Look:** the A-frame / print system — brand illustration, location icons,
-  pennant, type — rather than photography. No photo-led layouts.
+  pennant, type. Some photography from the Square site (storefronts, one
+  sandwich hero), used sparingly — cleaner than the current site, no tickers
+  or repeated heroes. (Updated 2026-12-01.)
 - **Menu:** items and descriptions only, **no prices** on the site; prices
   live in Square ordering. Per-location differences still noted.
+- **Menu syncs itself (2026-12-01):** Seena doesn't edit the menu, so the site
+  reads it from live Square ordering every night (`site/sync_menu.py`,
+  `.github/workflows/menu-sync.yml`). Whatever is visible in online ordering
+  appears on the site the next morning. The main /menu/ shows the shared core
+  (items at 3+ of the 5 Square shops, `core_min_shops`); each location page
+  shows exactly that shop's menu, so lunch and Lexington's coffee bar live on
+  their own pages. No "Not at …" notes. Grouping, faves and folded variants live in
+  `site/data/menu-rules.json`. It uses Square Online's public storefront JSON
+  (no key); if Square changes it the job fails and the last menu stays up.
+  HSP (Toast) and Logan aren't in Square, so the menu notes they may differ.
+- **Name line:** M&P is moving away from "Your tiny sandwich shop" — not used
+  on the new site.
+- **Design rules:** unslop (github.com/heydamir/unslop) on top of the brand:
+  near-white pages (#F3F8F6) with mint bands and green hero + footer; OG Green
+  sparingly for non-text marks; wordmark in
+  the header, pennant in the footer; sentence-case labels; 4px spacing grid;
+  mustard star as the one signature detail.
 - **Catering form** emails **catering@mikeandpattys.com** (contact form stays
   on team@).
 - **Hot Box** is a section on the Bow Market page, not its own page.
 - **Merch stays online** — a Shop link to the retail products on the Square
   ordering site.
+
+### Build status (2026-12-01)
+
+First pass built in `site/` (not deployed): home, menu, locations + one page
+per location, catering and contact forms (Netlify Forms), rewards, about,
+press & collabs, FAQ, thanks, 404. `python site/build.py` writes `site/dist/`;
+`netlify.toml` builds the same way. Pages carry `noindex` until launch.
+Drafts flagged on-page: Rewards copy, FAQ answers, press article links.
+
+### Design pass 3 (2026-12-01)
+
+- Follows the 2026 print work in `Projects/M&A/2026/` (window signs, apparel):
+  green fields with big mint ExtraComp type and sandwich cut-outs running off
+  the edge, a mustard sticker. Light ground is paper #F2F8F6 (white tinted
+  mint); cream was tried and dropped as off-brand. Hero is the window sign's
+  composition: centred headline and buttons, sandwich centred and running off
+  the bottom edge.
+- Colour rhythm on the home page: green header + hero → paper line-up →
+  green locations strip → mint reviews → paper catering/rewards pair → green
+  footer.
+- Header copies the current site: links left, wordmark centred, locations / rewards / bag icons + Order
+  right (plain wordmark, no subline). Under it a **pickup bar** like Square's: choose a shop (remembered on
+  the device), every Order link follows it, and the next pickup time is read
+  live from Square's public schedule endpoint ("Tomorrow at 8:15 AM").
+- Locations show as tiles with each shop's A-frame icon in mint on green
+  (Logan: the airplane; smiley where there's no icon yet: Lexington), not storefront
+  photos. Photos remain only on the single location pages. The "Made in
+  house" sticker was tried in the hero and removed.
+- Reviews are real Google reviews from the current site's widget, trimmed.
+- Cut-outs (`site/static/img/sandos/`) come from the 2026 window and Logan
+  poster links folders.
+
+- **High Street Place is on Toast**, which blocks automated reads, so its
+  menu can't sync nightly. Its page shows a copy of the Toast menu:
+  `site/data/toast-hsp.txt` (paste from the Toast page) → `python
+  site/hsp_menu.py` → `site/data/menu-hsp.json`. Refresh by hand when HSP's
+  menu changes.
 
 ### Still open
 

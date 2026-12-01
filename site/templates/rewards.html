@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block description %}Mike & Patty's Rewards: 1 point for every $1. Rewards from 50 points, birthday treats and early access to deals.{% endblock %}
+{% block main %}
+{% set r = site.rewards %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="label"><span class="star" aria-hidden="true">★</span> Rewards</p>
+    <h1 style="margin-top:12px">{{ r.title }}</h1>
+    <p class="lead">{{ r.lead }}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ site.links.rewards }}" data-mp-link="loyalty">Sign up now</a>
+      <a class="btn" href="{{ site.links.rewards_check }}" data-mp-link="loyalty_check">Check your points</a>
+    </div>
+    <p class="small" style="margin-top:12px">{{ r.fine }}</p>
+  </div>
+</section>
+<section class="section theme-mint">
+  <div class="wrap">
+    <div class="head"><h2>Why join</h2></div>
+    <div class="grid">
+      {% for t, body in r.perks %}<article class="card"><h3>{{ t }}</h3><p>{{ body }}</p></article>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

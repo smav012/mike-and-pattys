@@ -1,0 +1,24 @@
+# Netlify redirects for the new mikeandpattys.com.
+# Every path on the old Square Online site keeps working once the domain moves
+# here (docs/SITE-PLAN.md section 2). Query strings (UTMs, ?location=) carry
+# over automatically. On the preview address these are harmless.
+
+# Old Square pages -> new pages
+/loyalty-program        /rewards/                        301
+/hours-and-locations    /locations/                      301
+/jamaica-plain          /locations/jamaica-plain/        301
+/bay-village            /locations/bay-village/          301
+/high-street            /locations/high-street/          301
+/somerville             /locations/bow-market/           301
+/newton                 /locations/newton/               301
+/lex                    /locations/lexington/            301
+/logan-airport          /locations/logan/                301
+/charlestown            https://locations.mikeandpattys.com/charlestown/   301
+/catering-1             /catering/                       301
+/brandcollabsandpress   /press/                          301
+/contact-us             /contact/                        301
+
+# Ordering, products and checkout stay on Square at order.mikeandpattys.com
+# (set up in Square before the switch; until then these targets don't exist)
+/s/*                    https://order.mikeandpattys.com/s/:splat         301
+/product/*              https://order.mikeandpattys.com/product/:splat   301

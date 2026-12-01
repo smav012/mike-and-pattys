@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block description %}Mike & Patty's started in 2008 in a 175-square-foot shop in Bay Village, Boston.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h1>About</h1>
+      <p class="lead">{{ site.about.lead }}</p>
+      {% for p in site.about.paragraphs %}<p>{{ p }}</p>{% endfor %}
+    </div>
+    {% set bay = locations | selectattr("slug", "equalto", "bay-village") | first %}
+    {% if bay and bay.photo %}<figure style="margin:0"><img src="{{ bay.photo }}" width="720" height="540" alt="The original Mike &amp; Patty's on Church Street, Bay Village"><figcaption class="small" style="margin-top:8px">The original shop, 12 Church Street</figcaption></figure>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>Sister concepts</h2><p>From M&amp;A Brands</p></div>
+    <ul class="rows">
+      {% for s in site.about.sisters %}<li><h3>{{ s.name }}</h3><p class="muted" style="margin-top:4px">{{ s.line }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

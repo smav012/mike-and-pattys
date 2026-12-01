@@ -1,0 +1,174 @@
+"""Build the new mikeandpattys.com into site/dist/.
+
+    pip install -r site/requirements.txt
+    python site/build.py
+    python -m http.server 8767 --directory site/dist      # preview
+
+Facts live in data files, layout in templates:
+    ../locations/_menu/menu-locations.json   every location (shared with locations.mikeandpattys.com)
+    data/menu.json                           the menu, GENERATED nightly from live Square by sync_menu.py
+    data/menu-rules.json                     how the synced menu is grouped, folded and starred
+    data/site.json                           links, contact, about, press, FAQ
+    templates/                               base.html + one template per page
+    static/                                  CSS, brand marks, images -> copied to dist/
+
+Netlify runs this same script (netlify.toml) and publishes dist/.
+"""
+import hashlib
+import json
+import pathlib
+import shutil
+import re
+import urllib.parse
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+HERE = pathlib.Path(__file__).resolve().parent
+DIST = HERE / "dist"
+LOCATIONS = HERE.parent / "locations" / "_menu" / "menu-locations.json"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+ICONS = HERE.parent / "locations" / "_menu" / "icons"
+INK, MINT_FIGMA = "#074E44", "#C2E6DD"
+
+
+def shop_icon(loc):
+    """The location's A-frame icon as inline SVG for a green tile: green ink
+    becomes currentColor (mint), mint knockouts become Mike's Green. Mint-only
+    artwork (JP) keeps its mint as currentColor. None if the shop has no icon."""
+    f = loc.get("qr_icon") or (loc.get("icon") or {}).get("file")
+    if not f:
+        return None
+    s = (ICONS / pathlib.Path(f).name).read_text(encoding="utf-8")
+    s = re.sub(r'<rect width="[\d.]+" height="[\d.]+" fill="#E5E5E5"/>\s*', "", s)
+    s = re.sub(r'<rect width="3083\.64" height="4594"[^>]*/>\s*', "", s)
+    if "#218E83" in s:
+        # Badge-style icons (HSP: an OG Green disc with the letters on it) keep
+        # their own colours; only the disc turns mint so it reads on green.
+        s = s.replace("#218E83", "currentColor")
+    elif INK in s:
+        s = s.replace(INK, "@@INK@@").replace(MINT_FIGMA, INK).replace("@@INK@@", "currentColor")
+    else:
+        s = s.replace(MINT_FIGMA, "currentColor")
+    s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
+    # Figma exports reuse ids like "stroke0_1062_3431" across files; inline on
+    # one page they collide (HSP's disc drew Bay Village's lamppost). Prefix them.
+    p = loc["slug"] + "-"
+    s = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', s)
+    s = re.sub(r'(href="#|url\(#)([^")]+)', lambda m: f"{m.group(1)}{p}{m.group(2)}", s)
+    return s.replace("<svg ", '<svg class="shop-icon" aria-hidden="true" ', 1).strip()
+
+
+def prep_locations(raw):
+    """Add what the templates need (maps link, photo, town) to the shared location data."""
+    out = []
+    for loc in raw["locations"]:
+        l = dict(loc)
+        q = l.get("maps_q") or f'{l["addr1"]} {l["addr2"]}'.replace(",", "")
+        l["maps_url"] = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
+        l["town"] = l.get("town") or l["addr2"].split(",")[0]
+        l["photo"] = f'/img/stores/{l["slug"]}.jpg' if (HERE / "static/img/stores" / f'{l["slug"]}.jpg').exists() else None
+        l["hours_summary"] = l["hours_text"] if l["hours_lead"] == "Every day" else l["hours_lead"]
+        if any(d in l["hours_text"] for d in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
+            # Day-by-day hours ("Sun–Thu 8 AM – 9 PM · …") read on their own.
+            extra = "" if l["hours_lead"] == "Every day" else " · " + l["hours_lead"]
+            l["hours_line"] = l["hours_text"] + extra
+        else:
+            l["hours_line"] = f'{l["hours_lead"]}, {l["hours_text"]}'
+        l["qr_page"] = f'https://locations.mikeandpattys.com/{l["slug"]}/'
+        l["icon_svg"] = shop_icon(l)
+        out.append(l)
+    return out
+
+
+def main():
+    site = load(HERE / "data" / "site.json")
+    full_menu = load(HERE / "data" / "menu.json")
+    core_min = load(HERE / "data" / "menu-rules.json").get("core_min_shops", 3)
+
+    def filtered(keep):
+        """Menu with only the items keep(item) accepts; empty sections dropped."""
+        secs = []
+        for sec in full_menu["sections"]:
+            its = [it for it in sec["items"] if keep(it)]
+            if its:
+                secs.append({**sec, "items": its})
+        return {**full_menu, "sections": secs}
+
+    # Main menu: the shared core, items most shops carry. Each location page
+    # gets exactly its own menu (Square shops only; Toast/Logan aren't synced).
+    menu = filtered(lambda it: len(it.get("at", [])) >= core_min)
+    raw = load(LOCATIONS)
+    locations = prep_locations(raw)
+    # Faves in the order data/menu-rules.json lists them (menu.json follows Square's order).
+    fave_order = load(HERE / "data" / "menu-rules.json")["faves"]
+    faves = sorted((it for sec in menu["sections"] for it in sec["items"] if it.get("fave")),
+                   key=lambda it: fave_order.index(it["name"]) if it["name"] in fave_order else 99)
+
+    env = Environment(loader=FileSystemLoader(HERE / "templates"),
+                      autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+    # Cache-busting version for the stylesheet, so a deploy never serves stale CSS.
+    css_v = hashlib.sha1((HERE / "static/css/site.css").read_bytes()).hexdigest()[:8]
+    # Pickup bar: shops you can order from online, with their Square location id
+    # so the bar can show the next pickup time live (same public API as sync_menu).
+    rules = load(HERE / "data" / "menu-rules.json")
+    sq = rules["square"]["locations"]
+    # Pickup times come from the Square site the order link points at. BOW
+    # orders on its own Square site (site id below), which applies its 2 PM
+    # breakfast cut-off; the main site's BOW location would show Hot Box
+    # evening slots, so it must not be used for BOW.
+    sites = {"www.mikeandpattys.com": rules["square"]["base"],
+             "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816")}
+    pickup = []
+    for l in locations:
+        if not l.get("order_url"):
+            continue
+        host = urllib.parse.urlparse(l["order_url"]).netloc
+        base = sites.get(host)
+        pickup.append({"slug": l["slug"], "name": l["name"], "addr1": l["addr1"], "order_url": l["order_url"],
+                       "sq": sq.get(l["slug"]) if base else None, "base": base,
+                       "toast": "toasttab.com" in host})
+    common = dict(site=site, locations=locations, openings=raw.get("openings", []),
+                  menu=menu, faves=faves, css_v=css_v, pickup=pickup,
+                  square_base=rules["square"]["base"])
+
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(HERE / "static", DIST)
+
+    pages = [
+        ("index.html", "home.html", {"page": "home", "title": None}),
+        ("menu/index.html", "menu.html", {"page": "menu", "title": "Menu", "menu": full_menu, "core_min": core_min}),
+        ("locations/index.html", "locations.html", {"page": "locations", "title": "Locations"}),
+        ("catering/index.html", "catering.html", {"page": "catering", "title": "Catering"}),
+        ("rewards/index.html", "rewards.html", {"page": "rewards", "title": "Rewards"}),
+        ("about/index.html", "about.html", {"page": "about", "title": "About"}),
+        ("press/index.html", "press.html", {"page": "press", "title": "Press & Collabs"}),
+        ("faq/index.html", "faq.html", {"page": "faq", "title": "FAQ"}),
+        ("contact/index.html", "contact.html", {"page": "contact", "title": "Contact"}),
+        ("thanks/index.html", "thanks.html", {"page": "thanks", "title": "Thanks"}),
+        ("404.html", "404.html", {"page": "404", "title": "Not found"}),
+    ]
+    for loc in locations:
+        slug = loc["slug"]
+        on_square = any(slug in it.get("at", []) for sec in full_menu["sections"] for it in sec["items"])
+        loc_menu = filtered(lambda it: slug in it.get("at", [])) if on_square else None
+        if slug == "high-street" and (HERE / "data" / "menu-hsp.json").exists():
+            loc_menu = load(HERE / "data" / "menu-hsp.json")      # Toast, copied by hand (hsp_menu.py)
+        pages.append((f'locations/{slug}/index.html', "location.html",
+                      {"page": "locations", "title": loc["name"], "loc": loc, "loc_menu": loc_menu}))
+
+    for dest, tpl, ctx in pages:
+        html = env.get_template(tpl).render(**{**common, **ctx})
+        out = DIST / dest
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        print("wrote", dest)
+
+
+if __name__ == "__main__":
+    main()

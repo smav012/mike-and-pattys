@@ -1,0 +1,15 @@
+{% macro menu_lists(items, core_min=0) %}
+{% set described = items | selectattr("desc") | list %}
+{% set plain = items | rejectattr("desc") | list %}
+{% for group, cls in [(described, ""), (plain, " compact")] if group %}
+<ul class="menu-items{{ cls }}">
+  {% for it in group %}
+  <li{% if it.at %} data-at="{{ it.at | join(' ') }}"{% endif %}{% if core_min and (it.at or [])|length < core_min %} class="extra" hidden{% endif %}>
+    <h3>{% if it.fave %}<span class="star" aria-label="Fave">★</span>{% endif %}{{ it.name }}</h3>
+    {% if it.desc %}<p>{{ it.desc }}</p>{% endif %}
+    {% for n in it.notes or [] %}<p class="label">{{ n }}</p>{% endfor %}
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endmacro %}

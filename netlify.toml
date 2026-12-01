@@ -1,0 +1,9 @@
+# New mikeandpattys.com (preview until the domain switch in docs/SITE-PLAN.md).
+# Netlify installs site/requirements.txt, runs the build, and publishes site/dist.
+[build]
+  base    = "site"
+  command = "python build.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

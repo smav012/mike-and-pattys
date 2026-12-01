@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block description %}Mike & Patty's catering: breakfast sandwiches for the office, pickup or delivery. Order 48 hours ahead.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap two-col">
+    <div>
+      <h1>Catering</h1>
+      <p class="lead">Breakfast for the office, picked up or delivered. Tell us what you need and we'll confirm by email.</p>
+      <p class="muted">We need catering orders 48 hours in advance.</p>
+
+      {# Netlify Forms: submissions are emailed to {{ site.contact.catering_email }} (set in Netlify → Forms → Notifications). #}
+      <form class="form" name="catering" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_url">
+        <input type="hidden" name="form-name" value="catering">
+        <p class="hp"><label>Leave empty <input name="company_url"></label></p>
+        <div class="row">
+          <label>Name <input name="name" autocomplete="name" required></label>
+          <label>Company <input name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Email <input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <input type="time" name="time" required></label>
+        </div>
+        <fieldset>
+          <legend>Pickup or delivery</legend>
+          <label><input type="radio" name="fulfillment" value="Pickup" checked> Pickup</label>
+          <label><input type="radio" name="fulfillment" value="Delivery"> Delivery</label>
+        </fieldset>
+        <div class="row">
+          <label>Location
+            <select name="location" required>
+              {% for l in locations if l.order_url %}<option>{{ l.name }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
+        </div>
+        <label>Delivery address <input name="address" autocomplete="street-address" placeholder="If delivering"></label>
+        <label>Order details <textarea name="details" placeholder="Sandos, sides, coffee, dietary needs"></textarea></label>
+        <div><button class="btn btn-primary" type="submit">Send request</button></div>
+      </form>
+    </div>
+    <aside>
+      <img src="/brand/eggy-coffee.svg" alt="" width="200" height="200" style="width:176px;margin-bottom:24px">
+      <figure class="quote"><p>Delicious breakfast sandwiches and great options for different dietary preferences. The order arrived on time and still hot.</p><cite class="small">KS, Boston</cite></figure>
+      <figure class="quote"><p>They were right on time and the office loved everything we ordered.</p><cite class="small">Jacob, Boston</cite></figure>
+    </aside>
+  </div>
+</section>
+{% endblock %}

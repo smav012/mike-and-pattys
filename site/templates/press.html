@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Press &amp; collabs</h1>
+    <p class="lead">Who we cook with, and who has written about us</p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Brand collabs</h2></div>
+    <ul class="tags">
+      {% for c in site.collabs %}<li><a href="{{ c.url }}" rel="noopener">{{ c.name }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>Press</h2></div>
+    <ul class="rows">
+      {% for p in site.press %}
+      <li><p class="label">{{ p.outlet }}</p>{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <p class="label draft">Article links still needed</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+# High Street Place menu as shown on Toast online ordering
+# (order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp), copied 2026-12-01.
+# Toast blocks automated reads, so this is refreshed by hand: open the page,
+# copy from the "Sandwiches" heading to the end of "Kids Menu", paste below,
+# then run: python site/hsp_menu.py
+Sandwiches
+Classic
+Vital Farms pasture-raised fried egg and American cheese on our Flourhouse English muffin
+$6.50
+Fancy
+Vital Farms pasture-raised fried eggs, bacon, cheddar cheese, avocado, red onions and house mayo on our toasted Flourhouse multigrain
+$12.00
+Ruby
+Vital Farms pasture-raised fried egg, griddled beef pastrami, melted cheddar, Gruyère and Monterey cheese, Oh No Sauce on our Flourhouse English muffin
+$12.00
+Ruby Melt
+Griddled beef pastrami, sauerkraut and melted American, cheddar, Monterey and Gruyère cheeses on buttered Flourhouse sourdough. Served with a side of Oh No Sauce.
+$17.00
+BLT
+Bacon, lettuce, tomato and house mayo on our griddled Flourhouse sourdough bread
+$12.00
+Patz Turkey Jr.
+4 ounces piled high roasted turkey, lettuce, honey mustard, house mayo, on toasted Flourhouse multigrain
+$12.50
+Breakfast Grilled Crack
+2 Vital Farms pasture-raised fried eggs, extra bacon, American, cheddar, Monterey and Gruyère cheeses on our buttered Flourhouse sourdough
+$12.50
+Carolina Caviar
+Vital Farms pasture-raised fried egg, sausage and pimento cheese on our Flourhouse English muffin
+$9.50
+McLustin
+Vital Farms pasture-raised fried egg, bacon, American cheese, golden hash brown and sriracha ketchup on our Flourhouse English muffin
+$10.00
+Mission Breakfast Burrito
+Vital Farms pasture-raised scrambled eggs, sharp cheddar cheese, golden hash brown, smashed avocado, pico de gallo, salsa verde, salsa roja and crema on a supersized local flour tortilla
+$14.00
+Vegan Breakfast Burrito
+Vegan scrambled eggs, vegan Gouda, golden hash brown, avocado, pico de gallo, salsa verde and salsa roja on a supersized flour tortilla
+$15.00
+Baller
+Acorn-fed Ibérico de Bellota bacon imported from Spain, Vital Farms pasture-raised fried egg and Vermont cheddar aged 24 months on our house-made English muffin
+$11.00
+Patz Turkey
+Roasted turkey piled high with lettuce, honey mustard and house mayo on toasted Flourhouse multigrain.
+$18.00
+Grilled Cheese
+Griddled Flourhouse Sourdough bread with American and a shredded mix of Cheddar, Monterey & Gruyère cheese
+$9.00
+Vegan Classic
+Our Classic breakfast sandwich served with vegan scrambled eggs and vegan cheddar cheese.
+$11.50
+Sides
+Hash Brown
+$3.00
+Loaded Hash Brown
+Crispy golden hash brown topped with melted cheddar, Monterey and Gruyère cheeses, sour cream, crispy chopped bacon and fresh scallions.
+$6.00
+Blueberry Muffin
+local milled flour, vermont butter, maine blueberries baked with a blueberry sugar crumble topping
+$4.00
+Side House Mayo Sauce
+$1.00
+Side Sriracha Ketchup
+2 oz side Sriracha Ketchup sauce
+$1.00
+English Muffin
+$2.00
+Chocolate Chunk Cookie
+$4.00
+Oh No sauce side
+$1.00
+Drinks
+Hot Coffee
+locally roasted by Speedwell Roasters
+$4.00
+Iced Coffee 16 Oz
+$3.50
+Hot Tea
+choose a flavor when you come in!
+$3.00
+Cold Brew
+speedwell's famous Coldbrew
+$5.00
+Orange Juice
+12 OZ orange juice
+$4.50
+Apple Strawberry Juice
+$4.50
+San Pellegrino Orange
+$3.50
+San Pellegrino Lemon
+$3.50
+Bottled Water
+$2.50
+Sparkling Water
+Saratoga Sparkling Water
+$3.00
+Mexican Coke
+$3.50
+Diet Coke Can
+$3.00
+Lemonade
+$3.50
+Strawberry Lemonade
+$3.50
+Peach Iced Tea
+$4.00
+Green Tea
+$4.00
+Coffee Milk
+Our Family Farms Coffee Milk
+$5.00
+Chocolate Milk
+Our Family Farms Chocolate Milk
+$5.00
+Strawberry Milk
+Our Family Farms Strawberry Milk
+$5.00
+Boston Cream Pie
+Slow-dripped Speedwell dark roast topped with sweet egg foam flavored with Tahitian vanilla bean. Rich, silky, and slow to blend. Stir as you sip. Contains egg and dairy.
+$7.00
+Salted Caramel
+Slow-dripped Speedwell dark roast topped with sweet egg foam, finished with caramel and a touch of sea salt for the perfect balance of sweet and savory. Contains egg and dairy.
+$7.00
+Basic Spice
+Bold iced coffee topped with a rich and creamy pumpkin cold foam, made with pumpkin spice and real pumpkin powder, finished with a dusting of cinnamon.
+$7.25
+Kids Menu
+Kids Grilled Cheese
+$6.00
+Kids Happy Meal
+a Sandwich, drink & Mike and Patty's Adventure Kids Book is included in the Kids Happy Meal
+$13.00

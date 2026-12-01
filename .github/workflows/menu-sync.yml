@@ -1,0 +1,42 @@
+# Keeps the new mikeandpattys.com menu in step with online ordering.
+# Every night it reads the live Square Online menu (site/sync_menu.py) and, if
+# anything changed, commits site/data/menu.json. That commit is what makes
+# Netlify rebuild the site. Nobody edits the menu by hand.
+# Run it on demand from the Actions tab ("Run workflow").
+name: Sync menu from Square
+
+on:
+  schedule:
+    - cron: "15 9 * * *"     # 4:15 AM Boston (EST), before the shops open
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: menu-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the live menu
+        run: python site/sync_menu.py
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- site/data/menu.json; then
+            echo "Menu unchanged"; exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/menu.json
+          git commit -m "menu: nightly sync from Square"
+          git push

@@ -1,0 +1,174 @@
+{
+  "_comment": "Site-wide facts and copy for mikeandpattys.com. Locations come from ../locations/_menu/menu-locations.json (one source for both sites). Copy marked DRAFT needs Seena's sign-off.",
+  "name": "Mike & Patty's",
+  "tagline": "Breakfast sandwiches in Boston since 2008",
+  "ga_id": "G-8YPWVHZ04H",
+  "links": {
+    "order": "https://www.mikeandpattys.com/s/order",
+    "rewards": "https://profile.squareup.com/merchantportal/MLFN6KEBSCFV2/loyalty",
+    "shop": "https://www.mikeandpattys.com/s/order",
+    "careers": "https://gotlanded.com/jobs/c/jdam-llc-m-a-brands",
+    "instagram": "https://www.instagram.com/mikeandpattys",
+    "locations_qr": "https://locations.mikeandpattys.com/",
+    "rewards_check": "https://profile.squareup.com/signin?variant=LOYALTY"
+  },
+  "contact": {
+    "phone": "(617) 423-3447",
+    "email": "team@mikeandpattys.com",
+    "catering_email": "catering@mikeandpattys.com"
+  },
+  "about": {
+    "lead": "Mention “breakfast sandwiches” in Boston, and a hungry sandwich seeker will likely be pointed in the direction of one of our Mike & Patty’s locations.",
+    "paragraphs": [
+      "The original Mike & Patty’s location in Bay Village was started in 2008 by two friends that worked together at South End Formaggio, Patty & Mike. Ania Zaroda and Michael Gurevich became the new owners on New Year’s Eve of 2012, which marked the beginning of what is now a growing hospitality management group with multiple craft-casual brands.",
+      "The original location is only 175 square feet. We believe it's the smallest eatery in the City of Boston. We specialize in breakfast sandwiches, and love to serve quality and satisfying food to anyone with an appetite."
+    ],
+    "sisters": [
+      {
+        "name": "Mike & Patty's",
+        "line": "Awarded Boston Magazine's Best of 2022"
+      },
+      {
+        "name": "Hotbox Pizza",
+        "line": "South Shore bar pizza and North Shore roast beef"
+      },
+      {
+        "name": "Flourhouse Bakery",
+        "line": "Breads and pastries made daily"
+      }
+    ]
+  },
+  "collabs": [
+    {
+      "name": "Speedwell Coffee",
+      "url": "https://speedwellcoffee.com/"
+    },
+    {
+      "name": "Vital Farms",
+      "url": "https://vitalfarms.com/"
+    },
+    {
+      "name": "Eat New School",
+      "url": "https://eatnewschool.com/"
+    },
+    {
+      "name": "Zab's Hot Sauce",
+      "url": "https://zabssauce.com/"
+    },
+    {
+      "name": "Ground Up Grain",
+      "url": "https://groundupgrain.com/"
+    },
+    {
+      "name": "Isigny Ste Mère",
+      "url": "https://www.isigny-ste-mere.com/en/"
+    },
+    {
+      "name": "Fermín Ibérico",
+      "url": "https://www.ferminiberico.us/"
+    }
+  ],
+  "press": [
+    {
+      "outlet": "Eater Boston",
+      "title": "Once a Tiny Sandwich Shop, Mike & Patty’s Expands Again With a Newton Bakery"
+    },
+    {
+      "outlet": "Boston.com",
+      "title": "Mike & Patty's brings its breakfast sandwiches to Somerville"
+    },
+    {
+      "outlet": "Eater Boston",
+      "title": "Outstanding Breakfast Sandwiches Around Boston"
+    },
+    {
+      "outlet": "Food Network",
+      "title": "50 States of Breakfast Sandwiches"
+    },
+    {
+      "outlet": "Time Out Boston",
+      "title": "Best Sandwich Shops in Boston 2022"
+    },
+    {
+      "outlet": "Eater Boston",
+      "title": "Sandwich Spot Mike & Patty’s Plans Big Jamaica Plain Expansion"
+    },
+    {
+      "outlet": "Boston Magazine",
+      "title": "The 17 Best Sandwiches in Boston Right Now"
+    },
+    {
+      "outlet": "Yelp",
+      "title": "Top 50 Restaurants in Boston",
+      "url": "https://www.yelp.com/collection/o_x7rS3j9gBTmPDqycu4TQ/Top-Places-to-Eat-in-Boston-according-to-Yelp-Elites"
+    }
+  ],
+  "faq_draft": true,
+  "faq": [
+    {
+      "q": "Can I order ahead?",
+      "a": "Yes: order online for pickup at every location except Logan Airport. High Street Place orders go through Toast; the rest through our online ordering."
+    },
+    {
+      "q": "How do Rewards work?",
+      "a": "You earn 1 point for every $1 you spend. Rewards start at 50 points, with a hash brown or a chocolate chunk cookie, and go up to a full sandwich."
+    },
+    {
+      "q": "Do you have vegan options?",
+      "a": "Yes: the Classic and the Mission Bfast Burrito both come in a vegan version."
+    },
+    {
+      "q": "How far ahead do I need to book catering?",
+      "a": "We need catering orders 48 hours in advance. Send us the details on the catering page and we'll confirm."
+    },
+    {
+      "q": "What are your hours?",
+      "a": "Hours vary by location — every location's hours are on the Locations page."
+    }
+  ],
+  "rewards": {
+    "_source": "mikeandpattys.com/loyalty-program, 2026-12-01",
+    "title": "Join the Mike & Patty's family",
+    "lead": "Become a member of our loyalty program and enjoy exclusive perks and rewards.",
+    "perks": [
+      [
+        "Earn as you go",
+        "1 point for every $1 you spend."
+      ],
+      [
+        "Redeem from 50 points",
+        "Start with a hash brown or a chocolate chunk cookie, and work up to a full sandwich: Classic, Carolina Caviar, Fancy, Ruby Melt and more."
+      ],
+      [
+        "Exclusive offers",
+        "Get early access to special deals and promotions."
+      ],
+      [
+        "Birthday rewards",
+        "Enjoy a special treat on your birthday."
+      ]
+    ],
+    "fine": "Takes a minute. You'll finish signing up on Square, our rewards partner."
+  },
+  "reviews": {
+    "_source": "Google reviews widget on mikeandpattys.com/about, 2026-12-01. Quotes trimmed, not reworded.",
+    "items": [
+      {
+        "name": "Claire V.",
+        "quote": "Burrito is incredible, just incredible. Other sandwiches excellent as well. Rich, full of flavor and totally reasonably priced for this quality of food."
+      },
+      {
+        "name": "Berkley W.",
+        "quote": "The Fancy was hands down the best breakfast sandwich I've ever had. Worth every penny, great and friendly service, and such a fun vibe."
+      },
+      {
+        "name": "Karla M.",
+        "quote": "The food was excellent, the burrito and the fancy were delicious. The cashier was super attentive and friendly, she recommended me the burrito and I loved it."
+      },
+      {
+        "name": "Vatsal K.",
+        "quote": "Best vegetarian breakfast burrito. Very flavorful, great taste and you will want to keep on going back for the taste and quality."
+      }
+    ]
+  }
+}
