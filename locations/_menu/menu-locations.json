@@ -147,40 +147,40 @@
       "name": "Bow Market",
       "addr1": "5 Bow Market Way",
       "addr2": "Somerville, MA 02143",
-      "hours_text": "Sun–Thu 8 AM – 9 PM · Fri–Sat 8 AM – 11 PM",
+      "hours_text": "8 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
         [
           480,
-          1260
+          840
         ],
         [
           480,
-          1260
+          840
         ],
         [
           480,
-          1260
+          840
         ],
         [
           480,
-          1260
+          840
         ],
         [
           480,
-          1260
+          840
         ],
         [
           480,
-          1380
+          840
         ],
         [
           480,
-          1380
+          840
         ]
       ],
-      "order_url": "https://www.mikeandpattys.com/s/order?location=L53XBTN4HEKNC",
-      "todo": "Hotbox has no ordering link yet; add a Hotbox button when it does. (Ordering moved 2026-12-01 from the separate bow-market.square.site, which showed Newton's pickup address, to the main M&P Square site, which shows 5 Bow Market Way.)",
+      "order_url": "https://mike-pattys-bow-market.square.site/s/order?location=L53XBTN4HEKNC",
+      "todo": "Order link MUST stay on BOW's own Square site (mike-pattys-bow-market.square.site): its Sandwiches category is limited to 8 AM–1:45 PM. The main mikeandpattys.com Square site has no such limit, so linking there (as on 2026-12-01) let customers order breakfast for Hot Box's evening hours. ?location=L53XBTN4HEKNC opens it on Bow Market instead of the site's default (Newton). Hours are M&P's (8–2); Hot Box evenings are a separate site. Hotbox has no ordering link yet; add a Hotbox button when it does.",
       "lockup_partner": {
         "file": "icons/hotbox.svg",
         "label": "Hotbox"
@@ -318,7 +318,8 @@
       "order_url": null,
       "icon": null,
       "todo": "No online ordering at Logan (not in the Square location picker), so no Menu & Order button. No A-frame or icon. Close time is 'last flight'; the open-now check treats it as midnight. Confirm Rewards works at the airport. Faves hidden (\"faves\": false) until the airport menu and prices are confirmed.",
-      "faves": false
+      "faves": false,
+      "qr_icon": "icons/logan.svg"
     }
   ],
   "openings": [

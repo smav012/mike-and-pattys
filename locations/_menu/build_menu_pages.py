@@ -24,7 +24,11 @@ def clean_svg(path, cls, label=None):
     s = (HERE / path).read_text(encoding="utf-8")
     s = re.sub(r'<rect width="[\d.]+" height="[\d.]+" fill="#E5E5E5"/>\s*', "", s)
     s = re.sub(r'<rect width="3083\.64" height="4594"[^>]*/>\s*', "", s)   # A-frame background
-    s = s.replace(GREEN, "@@INK@@").replace(MINT_FIGMA, GREEN).replace("@@INK@@", "currentColor")
+    if GREEN in s:
+        s = s.replace(GREEN, "@@INK@@").replace(MINT_FIGMA, GREEN).replace("@@INK@@", "currentColor")
+    else:
+        # Mint-only artwork (JP) is already drawn for a green ground: keep it mint.
+        s = s.replace(MINT_FIGMA, "currentColor")
     s = s.replace('fill="white"', 'fill="currentColor"')            # one-colour partner logos (Hotbox)
     s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'

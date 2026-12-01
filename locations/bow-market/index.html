@@ -7,7 +7,7 @@
      Edit the template or menu-locations.json, then re-run the script.
      Served at locations.mikeandpattys.com/bow-market/ -- the path on the printed
      A-frame QR. Never rename it. -->
-<!-- TODO: Hotbox has no ordering link yet; add a Hotbox button when it does. (Ordering moved 2026-12-01 from the separate bow-market.square.site, which showed Newton's pickup address, to the main M&amp;P Square site, which shows 5 Bow Market Way.) -->
+<!-- TODO: Order link MUST stay on BOW's own Square site (mike-pattys-bow-market.square.site): its Sandwiches category is limited to 8 AM–1:45 PM. The main mikeandpattys.com Square site has no such limit, so linking there (as on 2026-12-01) let customers order breakfast for Hot Box's evening hours. ?location=L53XBTN4HEKNC opens it on Bow Market instead of the site's default (Newton). Hours are M&amp;P's (8–2); Hot Box evenings are a separate site. Hotbox has no ordering link yet; add a Hotbox button when it does. -->
 <title>Mike &amp; Patty's Bow Market — Menu &amp; Rewards</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/photos/favicon.png">
@@ -160,12 +160,12 @@ body::before {
   <h1 class="place">Bow Market</h1>
   <p class="where">
     <span class="open" id="open-now">Every day</span>
-    <span class="hours">Sun–Thu 8 AM – 9 PM · Fri–Sat 8 AM – 11 PM</span>
+    <span class="hours">8 AM – 2 PM</span>
     <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=5+Bow+Market+Way+Somerville+MA+02143" data-mp-link="directions">5 Bow Market Way<br>Somerville, MA 02143</a>
   </p>
 
   <div class="actions">
-    <a class="btn btn-primary" href="https://www.mikeandpattys.com/s/order?location=L53XBTN4HEKNC" data-mp-link="menu">
+    <a class="btn btn-primary" href="https://mike-pattys-bow-market.square.site/s/order?location=L53XBTN4HEKNC" data-mp-link="menu">
       <span>Menu &amp; Order
         <span class="note">Pickup at Bow Market</span>
       </span>
@@ -210,7 +210,7 @@ body::before {
 /* Open / closed label from Boston time. HOURS[0..6] = Sun..Sat, [open, close]
    in minutes after midnight, or null when closed. Static text stays if JS is off. */
 (function () {
-  var HOURS = [[480, 1260], [480, 1260], [480, 1260], [480, 1260], [480, 1260], [480, 1380], [480, 1380]];
+  var HOURS = [[480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840]];
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function fmt(min) {
     var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'PM' : 'AM';
