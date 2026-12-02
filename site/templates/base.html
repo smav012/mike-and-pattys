@@ -32,6 +32,21 @@
 
 {% set nav = [("Menu", "/menu/", "menu"), ("Locations", "/locations/", "locations"), ("Catering", "/catering/", "catering"), ("Rewards", "/rewards/", "rewards"), ("About", "/about/", "about")] %}
 <header class="site-header theme-green">
+  {# Pickup strip sits above the nav row: a slim utility bar. #}
+  <div class="pickup">
+    <div class="wrap">
+      {# The whole "Pickup from …" line opens the shop list too, not just Change. #}
+      <button type="button" class="where" id="pickup-where" aria-controls="pickup-menu"><svg class="icon"><use href="#i-pin"/></svg><span id="pickup-label">Choose a pickup location</span><svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <span class="when" id="pickup-when"></span>
+      <details class="change" id="pickup-menu">
+        {# No visible summary: the "Pickup from" line opens the list. #}
+        <summary class="visually-hidden"><span id="pickup-change">Choose</span></summary>
+        <div class="pickup-list" role="list">
+          {% for p in pickup %}<button type="button" role="listitem" data-pick="{{ p.slug }}"><span class="n">{{ p.name }}</span><span class="a">{{ p.addr1 }}</span></button>{% endfor %}
+        </div>
+      </details>
+    </div>
+  </div>
   <div class="wrap bar">
     <nav class="nav" aria-label="Main">
       {% for label, href, key in nav %}<a href="{{ href }}"{% if page == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
@@ -53,18 +68,6 @@
       <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
     </div>
   </div>
-  <div class="pickup">
-    <div class="wrap">
-      <span class="where"><svg class="icon"><use href="#i-pin"/></svg><span id="pickup-label">Choose a pickup location</span></span>
-      <span class="when" id="pickup-when"></span>
-      <details class="change">
-        <summary id="pickup-change">Choose</summary>
-        <div class="pickup-list" role="list">
-          {% for p in pickup %}<button type="button" role="listitem" data-pick="{{ p.slug }}"><span class="n">{{ p.name }}</span><span class="a">{{ p.addr1 }}</span></button>{% endfor %}
-        </div>
-      </details>
-    </div>
-  </div>
 </header>
 
 <main id="main">
@@ -76,7 +79,7 @@
   {{ stars([("left:calc(var(--gutter) + 12rem);top:22%", 16, 14, "m!"), ("left:calc(var(--gutter) + 10rem);top:58%", 11, -12, "t!")]) }}
   <div class="wrap">
     <div class="footer-brand">
-      <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="160" height="56"></a>
+      <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="436" height="153"></a>
       {# Email list lives in Square Marketing: the button opens Square's own sign-up. #}
       {% if not has_email_band %}<div class="footer-email">
         <p class="footer-email-title">Get the M&amp;P email</p>
@@ -136,7 +139,8 @@
     if (remember) { try { localStorage.setItem(KEY, slug); } catch (e) {} }
     var label = document.getElementById('pickup-label');
     label.textContent = 'Pickup from ';
-    var strong = document.createElement('strong'); strong.textContent = s.name + ', ' + s.addr1; label.appendChild(strong);
+    // Shop name only; addresses show in the list when it's opened.
+    var strong = document.createElement('strong'); strong.textContent = s.name; label.appendChild(strong);
     document.getElementById('pickup-change').textContent = 'Change';
     [].forEach.call(document.querySelectorAll('[data-order]'), function (a) { a.href = s.order_url; });
     var when = document.getElementById('pickup-when'); when.textContent = '';
@@ -177,7 +181,14 @@
   if (initial) choose(initial, false);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]');
-    if (b) { choose(b.getAttribute('data-pick'), true); b.closest('details').open = false; }
+    if (b) { choose(b.getAttribute('data-pick'), true); b.closest('details').open = false; return; }
+    var menu = document.getElementById('pickup-menu');
+    if (e.target.closest('#pickup-where')) { menu.open = !menu.open; document.getElementById('pickup-where').setAttribute('aria-expanded', menu.open); return; }
+    if (menu.open && !e.target.closest('#pickup-menu')) menu.open = false;   // click outside closes it
+  });
+  document.addEventListener('keydown', function (e) {
+    var menu = document.getElementById('pickup-menu');
+    if (e.key === 'Escape' && menu.open) { menu.open = false; document.getElementById('pickup-where').focus(); }
   });
 
   try {

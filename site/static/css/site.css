@@ -103,14 +103,14 @@ p { margin: 12px 0 0; }
 .text-link { font-family: var(--label-font); font-weight: 900; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
 .text-link:hover { text-decoration: underline; }
 
-/* ---- Header: links | centred logo | icons + order -------------------------- */
-.site-header { position: sticky; top: 0; z-index: 10; }
+/* ---- Header: pickup strip on top, then logo + links | icons + order --------- */
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
 .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: var(--header-h); }
 .nav { display: flex; gap: 28px; }
 .nav a { font-family: var(--label-font); font-weight: 900; font-size: 1rem; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--mustard); }
 .logo { display: grid; justify-items: center; text-decoration: none; gap: 6px; }
-.logo img { width: 15rem; }
+.logo img { width: 15rem; height: auto; }
 .logo-sub { display: flex; justify-content: space-between; width: 100%; font-family: var(--label-font); font-weight: 900; font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--mint); }
 .actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--fg); text-decoration: none; }
@@ -122,6 +122,15 @@ p { margin: 12px 0 0; }
 .menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--green); border-top: 1px solid var(--line); padding: 16px var(--gutter) 24px; display: grid; gap: 4px; }
 .menu-panel a:not(.btn) { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 2rem; line-height: 1.25; text-decoration: none; }
 .menu-panel .btn { margin-top: 12px; }
+/* Desktop: logo on the left, links right after it, icons + Order on the right,
+   with a taller row and wider spacing than the old centred layout. */
+@media (min-width: 961px) {
+  :root { --header-h: 6.5rem; }
+  .bar { grid-template-columns: auto 1fr auto; gap: clamp(32px, 4vw, 64px); }
+  .logo { order: -1; justify-items: start; }
+  .logo img { width: 13.5rem; }
+  .nav { gap: clamp(24px, 2.6vw, 40px); }
+}
 @media (max-width: 960px) {
   :root { --header-h: 4.5rem; }
   .bar { grid-template-columns: 44px 1fr 44px; gap: 12px; }
@@ -132,21 +141,32 @@ p { margin: 12px 0 0; }
 }
 
 /* Pickup bar: which shop you're ordering from, its next pickup time (live
-   from Square), and Change. Every [data-order] link follows the choice. */
-.pickup { border-top: 1px solid var(--line); }
-.pickup .wrap { display: flex; align-items: center; gap: 16px; min-height: 56px; }
-.pickup .where { display: flex; align-items: center; gap: 12px; min-width: 0; }
+   from Square). The "Pickup from" line opens the shop list. Every [data-order]
+   link follows the choice. No line above, so it reads as part of the navbar;
+   one hairline under the whole header. */
+.pickup { background: #053c34; }   /* slightly darker than the nav row */
+.pickup .wrap { display: flex; align-items: center; gap: 16px; min-height: 40px; font-size: .875rem; position: relative; }
+.pickup .where { all: unset; display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; }
+.pickup .where:hover #pickup-label, .pickup .where:focus-visible #pickup-label { text-decoration: underline; text-underline-offset: .2em; }
+.pickup .where:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 .pickup .where strong { font-family: var(--label-font); font-weight: 900; }
 .pickup .when { color: var(--muted); font-size: .875rem; white-space: nowrap; }
-.pickup .change { margin-left: auto; position: relative; }
-.pickup .change summary { list-style: none; cursor: pointer; font-family: var(--label-font); font-weight: 900; padding: 8px 0; text-decoration: underline; text-underline-offset: .2em; }
+/* The details element only holds the list; its summary is visually hidden. */
+.pickup .change summary { list-style: none; }
 .pickup .change summary::-webkit-details-marker { display: none; }
-.pickup-list { position: absolute; right: 0; top: calc(100% + 8px); width: min(22rem, 90vw); background: var(--paper); color: var(--green); border: 1px solid rgba(7,78,68,.2); box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 8px; display: grid; z-index: 11; }
-.pickup-list button { all: unset; cursor: pointer; display: grid; gap: 2px; padding: 12px; }
+/* Arrow after the line flips while the list is open. */
+.pickup .where .chev { flex-shrink: 0; transition: transform .15s ease; }
+.pickup:has(.change[open]) .where .chev { transform: rotate(180deg); }
+/* Shop list: hangs left, under the "Pickup from" line; one shop per row, address beside the name (under it on phones). */
+.pickup-list { position: absolute; left: var(--gutter); top: 100%; width: min(34rem, calc(100% - 2 * var(--gutter))); background: var(--paper); color: var(--green); border: 1px solid rgba(7,78,68,.2); box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 8px; display: grid; z-index: 11; }
+.pickup-list button { all: unset; cursor: pointer; display: grid; grid-template-columns: 13rem 1fr; align-items: baseline; gap: 2px 24px; padding: 12px; }
+.pickup-list button + button { border-top: 1px solid rgba(7,78,68,.12); }
+@media (max-width: 600px) { .pickup-list button { grid-template-columns: 1fr; } }
 .pickup-list button:hover, .pickup-list button:focus-visible { background: rgba(7,78,68,.07); }
 .pickup-list .n { font-family: var(--label-font); font-weight: 900; }
 .pickup-list .a { font-size: .875rem; color: #47665F; }
-@media (max-width: 600px) { .pickup .when { display: none; } .pickup .where { font-size: .9375rem; } }
+/* Phones: one line, no pickup time; a long shop name gets an ellipsis. */
+@media (max-width: 600px) { .pickup .when { display: none; } .pickup .where { font-size: .8125rem; max-width: 100%; } #pickup-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 
 /* ---- Sections -------------------------------------------------------------- */
 .section { padding: clamp(64px, 9vw, 128px) 0; }
@@ -391,7 +411,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 /* Pennant on the left edge, link columns on the right edge (in line with the
    header's Order button), legal line on its own row across the full width. */
 .site-footer .wrap { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 24px 64px; align-items: start; }
-.footer-mark { width: 11rem; transform: rotate(-6.9deg); margin-top: 4px; }
+.footer-mark { width: 11rem; height: auto; transform: rotate(-6.9deg); margin-top: 4px; }   /* the pennant */
 /* Pennant, then the email sign-up stacked under it: title, one line, button. */
 .footer-brand { display: grid; gap: 32px; justify-items: start; }
 .footer-email { display: grid; gap: 6px; justify-items: start; width: min(100%, 24rem); }
