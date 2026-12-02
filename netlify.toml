@@ -7,3 +7,8 @@
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+
+# Form emails: site/netlify/functions/submission-created.mjs runs on every
+# verified form submission and sends branded emails through Resend.
+[functions]
+  directory = "netlify/functions"

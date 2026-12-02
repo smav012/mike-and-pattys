@@ -210,9 +210,40 @@ MX, and the `locations` / `openings` CNAMEs, are not touched.
 ### Forms
 
 Square's catering and contact forms can't come along. Netlify Forms (free tier
-covers this volume) emails catering inquiries to catering@ and contact
-messages to team@. Catering keeps the same fields: date,
-time, pickup or delivery, location, headcount, notes.
+covers this volume) collects both; every submission is listed in Netlify →
+Forms. Catering keeps the same fields: date, time, pickup or delivery,
+location, headcount, notes, plus the item quantities.
+
+**Emails (2026-12-02):** `site/netlify/functions/submission-created.mjs` runs on
+every verified (non-spam) submission and sends branded emails through
+[Resend](https://resend.com); the designs are in `site/netlify/functions/lib/emails.mjs`.
+
+- Catering → the team (catering@; replying answers the customer) and a
+  confirmation to the customer (replying reaches catering@).
+- Contact → team@ (replying answers the sender).
+- Emails come *from* catering@ / team@ once the domain is verified in Resend.
+  No one needs to log in to those inboxes for sending; replies land wherever
+  catering@ and team@ deliver today.
+
+Setup, once:
+1. Create a free Resend account. Domains → Add `mikeandpattys.com`. Resend
+   lists DNS records (a DKIM TXT on `resend._domainkey`, and MX + SPF TXT on a
+   `send.` subdomain). Add them at IONOS. They don't touch the Google
+   Workspace MX or SPF on the root, so normal email is unaffected.
+2. Resend → API Keys → create one with "Sending access".
+3. Netlify → Site configuration → Environment variables: `RESEND_API_KEY`.
+   Optional: `CATERING_TO` / `CONTACT_TO` (comma-separated) to send the team
+   emails somewhere other than catering@ / team@.
+4. Redeploy, then send one test catering request with your own email.
+   Netlify → Logs → Functions → `submission-created` shows "Sent … email"
+   or the Resend error.
+5. Turn off Netlify's own form notification emails (Forms → notifications), so
+   the team doesn't get two copies.
+
+Before the domain is verified you can still test: set `MAIL_FROM` to
+`Mike & Patty's <onboarding@resend.dev>` and `CATERING_TO` to the Resend
+account's own address (Resend only sends to that address until a domain is
+verified). Remove both after verification.
 
 ### Analytics
 
