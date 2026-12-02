@@ -359,6 +359,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 600px) { .form .row { grid-template-columns: 1fr; } }
 .form label, .form legend { display: grid; gap: 8px; font-family: var(--label-font); font-weight: 900; font-size: .875rem; }
+.form [hidden] { display: none; }   /* e.g. the delivery address until Delivery is picked */
 .form input, .form select, .form textarea { font-family: var(--body); font-size: 1rem; font-weight: 400; background: var(--field); color: var(--fg); border: 1px solid rgba(7, 78, 68, 0.35); border-radius: 0; padding: 12px; min-height: 48px; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 3px solid var(--mustard); outline-offset: 0; }
 .form textarea { min-height: 8rem; resize: vertical; }
@@ -375,6 +376,14 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .form .qty { justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .form .qty input { width: 5rem; min-height: 40px; padding: 8px; text-align: center; flex-shrink: 0; }
 @media (max-width: 600px) { .qty-group { grid-template-columns: 1fr; } }
+/* Catering form steps: 1 order, 2 pickup or delivery, 3 your details. */
+.form-step { display: grid; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+.form-step:first-of-type { border-top: 0; padding-top: 0; }
+.step-title { display: flex; align-items: center; gap: 12px; font-size: 1.75rem; }
+.step-n { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--green); color: var(--mint); font: 900 1rem/1 var(--label-font); flex-shrink: 0; }
+.order-count { margin: 0; font-size: .9375rem; color: var(--muted); }
+.order-count strong { color: var(--fg); }
+.order-count.is-met strong::after { content: " ✓"; color: var(--og); }
 /* Radios and checkboxes must not inherit the text-field box (48px tall,
    padding, border), which stretched them into tall ovals. */
 .form input[type="radio"], .form input[type="checkbox"] {

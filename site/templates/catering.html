@@ -53,48 +53,64 @@
         <input type="hidden" name="subject" id="cat-subject" value="Catering request">
 
         <p class="hp"><label>Leave empty <input name="company_url"></label></p>
-        <div class="row">
-          <label>Location
-            <select name="location" id="cat-location" required>
-              {% for l in locations if l.order_url %}<option>{{ l.name }}</option>{% endfor %}
-            </select>
-          </label>
-          <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
-        </div>
-        <div class="row">
-          <label>Name <input name="name" autocomplete="name" required></label>
-          <label>Company <input name="company" autocomplete="organization"></label>
-        </div>
-        <div class="row">
-          <label>Email <input type="email" name="email" autocomplete="email" required></label>
-          <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
-        </div>
-        <div class="row">
-          <label>Date needed <input type="date" name="date_needed" id="cat-date" required></label>
-          <label>Ready by <input type="time" name="ready_by" required></label>
-        </div>
-        <fieldset>
-          <legend>Pickup or delivery</legend>
-          <label><input type="radio" name="fulfillment" value="Pickup" checked> Pickup</label>
-          <label><input type="radio" name="fulfillment" value="Delivery"> Delivery</label>
-        </fieldset>
-        <label>Delivery address <input name="address" autocomplete="street-address" placeholder="If delivering"></label>
-        {# One quantity box per item. The boxes have no name, so they aren't sent one by one:
-           on submit the script below writes the filled ones into the single "order" field
-           ("12 × Fancy, 6 × Classic"), which keeps the notification email short. #}
-        <input type="hidden" name="order" id="cat-order">
-        <fieldset class="order-items">
-          <legend>What would you like? <span class="hint">Enter how many of each (10 items minimum)</span></legend>
-          {% for g in site.catering_items.groups %}
-          <div class="qty-group">
-            <p class="label">{{ g.title }}</p>
-            {% for it in g["items"] %}
-            <label class="qty"><span>{{ it }}</span><input type="number" data-item="{{ it }}" min="0" max="500" inputmode="numeric" placeholder="0"></label>
+
+        {# Order first (the team's ask), then when and where, then who. #}
+        <section class="form-step" aria-labelledby="step-1">
+          <h3 class="step-title" id="step-1"><span class="step-n">1</span> Build your order</h3>
+          {# One quantity box per item. The boxes have no name, so they aren't sent one by one:
+             on submit the script below writes the filled ones into the single "order" field
+             ("12 × Fancy, 6 × Classic"), which keeps the email short. #}
+          <input type="hidden" name="order" id="cat-order">
+          <fieldset class="order-items">
+            <legend class="visually-hidden">Items</legend>
+            {% for g in site.catering_items.groups %}
+            <div class="qty-group">
+              <p class="label">{{ g.title }}</p>
+              {% for it in g["items"] %}
+              <label class="qty"><span>{{ it }}</span><input type="number" data-item="{{ it }}" min="0" max="500" inputmode="numeric" placeholder="0"></label>
+              {% endfor %}
+            </div>
             {% endfor %}
+          </fieldset>
+          <p class="order-count" id="cat-count" aria-live="polite"><strong>0 items</strong> · 10 minimum</p>
+          <div class="row">
+            <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
           </div>
-          {% endfor %}
-        </fieldset>
-        <label>Anything else? <textarea name="details" placeholder="Coffee, drinks, dietary needs, add-ons or notes for the team"></textarea></label>
+        </section>
+
+        <section class="form-step" aria-labelledby="step-2">
+          <h3 class="step-title" id="step-2"><span class="step-n">2</span> Pickup or delivery</h3>
+          <div class="row">
+            <label>Shop
+              <select name="location" id="cat-location" required>
+                {% for l in locations if l.order_url %}<option>{{ l.name }}</option>{% endfor %}
+              </select>
+            </label>
+            <fieldset>
+              <legend>Pickup or delivery</legend>
+              <label><input type="radio" name="fulfillment" value="Pickup" checked> Pickup</label>
+              <label><input type="radio" name="fulfillment" value="Delivery"> Delivery</label>
+            </fieldset>
+          </div>
+          <div class="row">
+            <label>Date needed <input type="date" name="date_needed" id="cat-date" required></label>
+            <label>Ready by <input type="time" name="ready_by" required></label>
+          </div>
+          <label id="cat-address-wrap" hidden>Delivery address <input name="address" id="cat-address" autocomplete="street-address"></label>
+        </section>
+
+        <section class="form-step" aria-labelledby="step-3">
+          <h3 class="step-title" id="step-3"><span class="step-n">3</span> Your details</h3>
+          <div class="row">
+            <label>Name <input name="name" autocomplete="name" required></label>
+            <label>Company <input name="company" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label>Email <input type="email" name="email" autocomplete="email" required></label>
+            <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+          <label>Anything else? <textarea name="details" placeholder="Coffee, drinks, dietary needs, add-ons or notes for the team"></textarea></label>
+        </section>
         <div><button class="btn btn-primary" type="submit">Send request</button></div>
       </form>
     </div>
@@ -142,13 +158,33 @@
     b.addEventListener('click', function () {
       mark(b.getAttribute('data-cater'));
       document.getElementById('request').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      setTimeout(function () { var n = document.querySelector('#catering-form [name=headcount]'); if (n) n.focus({ preventScroll: true }); }, 400);
+      setTimeout(function () { var n = document.querySelector('#catering-form [data-item]'); if (n) n.focus({ preventScroll: true }); }, 400);   // step 1: the first item
     });
   });
   sel.addEventListener('change', function () { mark(sel.value); });
   var slug = null; try { slug = localStorage.getItem('mp-pickup'); } catch (e) {}
   var mine = slug && document.querySelector('[data-cater][data-slug="' + slug + '"]');
   mark(mine ? mine.getAttribute('data-cater') : sel.value);
+})();
+// Running item count against the 10-item minimum; the delivery address only
+// shows (and is required) when Delivery is picked.
+(function () {
+  var form = document.getElementById('catering-form'); if (!form) return;
+  var boxes = form.querySelectorAll('[data-item]'), count = document.getElementById('cat-count');
+  function total() { var t = 0; boxes.forEach(function (i) { var n = parseInt(i.value, 10); if (n > 0) t += n; }); return t; }
+  function update() {
+    var t = total();
+    count.innerHTML = '<strong>' + t + (t === 1 ? ' item' : ' items') + '</strong> · 10 minimum';
+    count.classList.toggle('is-met', t >= 10);
+    // 1 to 9 items blocks sending; 0 is allowed (they can describe it in the notes)
+    boxes[0].setCustomValidity(t > 0 && t < 10 ? 'Catering orders need at least 10 items.' : '');
+  }
+  boxes.forEach(function (i) { i.addEventListener('input', update); });
+  update();
+  var wrap = document.getElementById('cat-address-wrap'), addr = document.getElementById('cat-address');
+  function delivery() { var on = form.elements.fulfillment.value === 'Delivery'; wrap.hidden = !on; addr.required = on; }
+  form.querySelectorAll('[name=fulfillment]').forEach(function (r) { r.addEventListener('change', delivery); });
+  delivery();
 })();
 // On submit: one "Order" line from the filled boxes, and a subject the team can
 // scan in the inbox ("Catering request: Jacob, Fri Dec 12, Bay Village").
