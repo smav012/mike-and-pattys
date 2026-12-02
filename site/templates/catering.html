@@ -1,12 +1,50 @@
 {% extends "base.html" %}
-{% block description %}Mike & Patty's catering: breakfast sandwiches for the office, pickup or delivery. Order 48 hours ahead.{% endblock %}
+{% from "_deco.html" import stars %}
+{% block description %}Mike & Patty's catering: breakfast and lunch sandwiches for a crowd, picked up or delivered. Order 48 hours ahead.{% endblock %}
 {% block main %}
-<section class="page-head catering-page">
+{# Hero and shop picker follow the Square "Catering-1" draft:
+   big mint type on green, the Carolina Caviar cut-out running off the edge. #}
+<section class="split-hero theme-green has-stars">
+  {{ stars([("left:2%;top:12%", 18, -12, "m!"), ("left:46%;top:14%", 14, 10, "t!"), ("left:40%;bottom:14%", 22, 16, "m!")]) }}
+  <div class="wrap">
+    <div class="split-hero-text">
+      <p class="label">Catering</p>
+      <h1 class="t-hero">Bring the crew. <span class="accent">We'll bring the food.</span></h1>
+      <p class="lead">Breakfast &amp; Lunch for a crowd, picked up or delivered. Order at least 48 hours ahead.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#pick">Start your order</a>
+        <a class="btn" href="#catering-faq">Catering FAQ</a>
+      </div>
+    </div>
+    <img class="split-hero-sando" src="/img/sandos/carolina-caviar.webp" width="900" height="590" alt="">
+  </div>
+</section>
+
+
+{# Shop picker: choosing a shop fills in the form's Location and jumps to it. #}
+<section class="section tight theme-mint has-stars" id="pick">
+  {{ stars([("left:8%;top:12%", 22, -10, "m!"), ("right:9%;top:16%", 16, 12, "g!"), ("right:16%;top:8%", 12, -20, "m!")]) }}
+  <div class="wrap">
+    <div class="head" style="text-align:center;margin:0 auto 32px">
+      <h2>Pick your location</h2>
+      <p style="margin:8px auto 0">Then tell us what you need and we'll confirm by email.</p>
+    </div>
+    <div class="tiles cater-tiles">
+      {% for l in locations if l.order_url %}
+      <button type="button" class="tile" data-cater="{{ l.name }}" data-slug="{{ l.slug }}">
+        <span class="tile-art">{% if l.icon_svg %}{{ l.icon_svg | safe }}{% else %}<img class="shop-icon" src="/brand/smiley-mint.svg" alt="">{% endif %}</span>
+        <span class="tile-text"><h3>{{ l.name }}</h3>{% if l.town != l.name %}<span class="muted">{{ l.town }}</span>{% endif %}{% set hp = l.hours_line.split(' · ') %}<span class="hours">{{ hp[0] }}{% if hp | length > 1 %}<br>{{ hp[1:] | join(' · ') }}{% endif %}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section catering-page" id="request">
   <div class="wrap two-col">
     <div>
-      <h1>Catering</h1>
-      <p class="lead">Breakfast for the office, picked up or delivered. Tell us what you need and we'll confirm by email.</p>
-      <p class="muted">We need catering orders 48 hours in advance.</p>
+      <h2>Your catering request</h2>
+      <p class="muted" style="margin:12px 0 0">We need catering orders 48 hours in advance.</p>
 
       {# Netlify Forms: submissions are emailed to {{ site.contact.catering_email }} (set in Netlify → Forms → Notifications). #}
       <form class="form" name="catering" id="catering-form" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_url" data-remove-prefix>
@@ -15,6 +53,14 @@
         <input type="hidden" name="subject" id="cat-subject" value="Catering request">
 
         <p class="hp"><label>Leave empty <input name="company_url"></label></p>
+        <div class="row">
+          <label>Location
+            <select name="location" id="cat-location" required>
+              {% for l in locations if l.order_url %}<option>{{ l.name }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
+        </div>
         <div class="row">
           <label>Name <input name="name" autocomplete="name" required></label>
           <label>Company <input name="company" autocomplete="organization"></label>
@@ -32,21 +78,13 @@
           <label><input type="radio" name="fulfillment" value="Pickup" checked> Pickup</label>
           <label><input type="radio" name="fulfillment" value="Delivery"> Delivery</label>
         </fieldset>
-        <div class="row">
-          <label>Location
-            <select name="location" required>
-              {% for l in locations if l.order_url %}<option>{{ l.name }}</option>{% endfor %}
-            </select>
-          </label>
-          <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
-        </div>
         <label>Delivery address <input name="address" autocomplete="street-address" placeholder="If delivering"></label>
         {# One quantity box per item. The boxes have no name, so they aren't sent one by one:
            on submit the script below writes the filled ones into the single "order" field
            ("12 × Fancy, 6 × Classic"), which keeps the notification email short. #}
         <input type="hidden" name="order" id="cat-order">
         <fieldset class="order-items">
-          <legend>What would you like? <span class="hint">Enter how many of each</span></legend>
+          <legend>What would you like? <span class="hint">Enter how many of each (10 items minimum)</span></legend>
           {% for g in site.catering_items.groups %}
           <div class="qty-group">
             <p class="label">{{ g.title }}</p>
@@ -66,34 +104,71 @@
       <figure class="review" style="margin-top:16px"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>They were right on time and the office loved everything we ordered.</blockquote><figcaption>Jacob, Boston</figcaption></figure>
     </aside>
   </div>
-  <script>
-  // Catering needs 48 hours' notice: the earliest pickable date is two days out.
-  (function () {
-    var d = document.getElementById('cat-date'); if (!d) return;
-    var t = new Date(); t.setDate(t.getDate() + 2);
-    d.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-  })();
-  // On submit: one "Order" line from the filled boxes, and a subject the team can
-  // scan in the inbox ("Catering request: Jacob, Fri Dec 12, Bay Village").
-  (function () {
-    var form = document.getElementById('catering-form'); if (!form) return;
-    form.addEventListener('submit', function () {
-      var parts = [];
-      form.querySelectorAll('[data-item]').forEach(function (i) {
-        var n = parseInt(i.value, 10);
-        if (n > 0) parts.push(n + ' × ' + i.getAttribute('data-item'));
-      });
-      document.getElementById('cat-order').value = parts.length ? parts.join(', ') : 'No items chosen (see notes)';
-      var name = (form.elements.name.value || '').trim();
-      var day = form.elements.date_needed.value;
-      if (day) {
-        var p = day.split('-');
-        day = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-      }
-      document.getElementById('cat-subject').value = 'Catering request: ' + [name, day, form.elements.location.value].filter(Boolean).join(', ');
-    });
-  })();
-  </script>
   <img class="catering-eggy" src="/brand/eggy-coffee.svg" alt="" width="200" height="200">
 </section>
+
+<section class="section theme-mint has-stars" id="catering-faq">
+  {{ stars([("right:10%;top:16%", 28, 12, "m"), ("right:5%;top:30%", 14, -14, "g!")]) }}
+  <div class="wrap">
+    <div class="head" style="margin-bottom:24px">
+      <h2>Got questions?</h2>
+      <p>We've got answers. Everything you need to know about catering.</p>
+    </div>
+    <div class="faq faq-tight">
+      {% for f in site.catering_faq %}
+      <details><summary>{{ f.q }}</summary><p>{{ f.a }}{% if f.email %} <a href="mailto:{{ site.contact.catering_email }}">{{ site.contact.catering_email }}</a>{% endif %}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+// Catering needs 48 hours' notice: the earliest pickable date is two days out.
+(function () {
+  var d = document.getElementById('cat-date'); if (!d) return;
+  var t = new Date(); t.setDate(t.getDate() + 2);
+  d.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+})();
+// Shop picker: fill in Location, mark the tile, then jump to the form.
+// The shop chosen in the pickup bar (or the last one picked here) starts selected.
+(function () {
+  var sel = document.getElementById('cat-location'); if (!sel) return;
+  var tiles = document.querySelectorAll('[data-cater]');
+  function mark(name) {
+    sel.value = name;
+    [].forEach.call(tiles, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cater') === name ? 'true' : 'false'); });
+  }
+  [].forEach.call(tiles, function (b) {
+    b.addEventListener('click', function () {
+      mark(b.getAttribute('data-cater'));
+      document.getElementById('request').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      setTimeout(function () { var n = document.querySelector('#catering-form [name=headcount]'); if (n) n.focus({ preventScroll: true }); }, 400);
+    });
+  });
+  sel.addEventListener('change', function () { mark(sel.value); });
+  var slug = null; try { slug = localStorage.getItem('mp-pickup'); } catch (e) {}
+  var mine = slug && document.querySelector('[data-cater][data-slug="' + slug + '"]');
+  mark(mine ? mine.getAttribute('data-cater') : sel.value);
+})();
+// On submit: one "Order" line from the filled boxes, and a subject the team can
+// scan in the inbox ("Catering request: Jacob, Fri Dec 12, Bay Village").
+(function () {
+  var form = document.getElementById('catering-form'); if (!form) return;
+  form.addEventListener('submit', function () {
+    var parts = [];
+    form.querySelectorAll('[data-item]').forEach(function (i) {
+      var n = parseInt(i.value, 10);
+      if (n > 0) parts.push(n + ' × ' + i.getAttribute('data-item'));
+    });
+    document.getElementById('cat-order').value = parts.length ? parts.join(', ') : 'No items chosen (see notes)';
+    var name = (form.elements.name.value || '').trim();
+    var day = form.elements.date_needed.value;
+    if (day) {
+      var p = day.split('-');
+      day = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    document.getElementById('cat-subject').value = 'Catering request: ' + [name, day, form.elements.location.value].filter(Boolean).join(', ');
+  });
+})();
+</script>
 {% endblock %}

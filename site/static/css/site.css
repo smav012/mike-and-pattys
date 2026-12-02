@@ -154,31 +154,17 @@ p { margin: 12px 0 0; }
 .section.tight { padding: clamp(40px, 5vw, 64px) 0; }
 .page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(32px, 4vw, 56px); }
 
-/* Hero: the window-sign composition. Headline centred at the top, actions
-   under it, the sandwich cut-out large and centred, running off the bottom
-   edge; small corner labels like the sign's "Breakfast & lunch / Since 2008". */
-.hero { position: relative; overflow: hidden; text-align: center; padding: clamp(32px, 4vw, 48px) 0 0; }
-.hero .t-hero { font-size: clamp(3.25rem, 6.4vw, 6.25rem); }
-/* Background marks behind the hero, low opacity: a big star on the left and
-   the smiley at the bottom right, sitting behind the sandwich. */
+/* Background marks behind the home hero, low opacity: a big star on the left
+   and the smiley at the bottom right, behind the sandwich. */
 .hero-bg { position: absolute; pointer-events: none; opacity: .09; z-index: 0; height: auto; }
 .hero-bg-star { width: clamp(220px, 30vw, 460px); left: -6%; top: 14%; transform: rotate(-12deg); }
-.hero-bg-smiley { width: clamp(200px, 26vw, 400px); right: -4%; bottom: -10%; }
-.hero > .wrap, .hero-art { position: relative; z-index: 1; }
-.hero .corners { display: flex; justify-content: space-between; }
-.hero .corners .label { color: var(--mint); }
-.hero h1 { margin: 16px auto 0; max-width: 16ch; }
-.hero h1 .accent { color: var(--mustard); }
-.hero .btn-row { justify-content: center; margin-top: 28px; }
-.hero-art { margin: 32px auto 0; width: min(820px, 84vw); height: clamp(220px, 27vw, 380px); }
-.hero-art .sando { position: absolute; left: 50%; top: 0; width: 100%; max-width: none; transform: translateX(-50%); }
-.sticker { position: absolute; width: 8.5rem; height: 8.5rem; display: grid; place-items: center; text-align: center; background: var(--mustard); color: var(--green); font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .95; font-size: 1.375rem; clip-path: polygon(50% 0, 61% 12%, 76% 6%, 80% 22%, 96% 24%, 91% 39%, 100% 50%, 91% 61%, 96% 76%, 80% 78%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 20% 78%, 4% 76%, 9% 61%, 0 50%, 9% 39%, 4% 24%, 20% 22%, 24% 6%, 39% 12%); transform: rotate(-10deg); z-index: 1; }
-.hero-art .sticker { right: 6%; top: -4%; }
-@media (max-width: 760px) {
-  .hero .corners { display: none; }
-  .hero-art { width: 120vw; margin-left: -10vw; height: 62vw; }
-  .hero-art .sticker { width: 6rem; height: 6rem; font-size: 1rem; right: 12%; top: -12%; }
-}
+/* Smiley badge on the home hero: Mike's Green with a mint face, at the sandwich's
+   bottom-right corner, half over the hero's edge (home.html: .hero-badge-anchor). */
+.hero-badge-anchor { position: relative; height: 0; z-index: 2; }
+.hero-badge { position: absolute; right: clamp(0px, 4vw, 64px); top: 0; width: clamp(96px, 10vw, 150px); aspect-ratio: 1; height: auto; transform: translateY(-55%) rotate(8deg); pointer-events: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+.hero-badge .b-shape { fill: var(--green); }
+.hero-badge .b-face { fill: var(--mint); }
+@media (max-width: 760px) { .hero-badge { width: 84px; right: 4px; } }
 
 /* Sandwich line-up (cut-outs on paper) */
 .lineup { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px); }
@@ -187,7 +173,15 @@ p { margin: 12px 0 0; }
 .lineup figcaption p { margin-top: 8px; }
 .lineup img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .lineup p { color: var(--muted); margin: 0; }
-@media (max-width: 760px) { .lineup { grid-template-columns: 1fr; } .lineup img { max-width: 22rem; } }
+/* Phones: each sando is a row, photo beside its name and description, with a
+   rule between rows, so it's clear which text goes with which photo. */
+@media (max-width: 760px) {
+  .lineup { grid-template-columns: 1fr; gap: 0; }
+  .lineup figure { grid-template-columns: 7.5rem 1fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+  .lineup figure:first-child { border-top: 0; padding-top: 0; }
+  .lineup img { max-width: none; }
+  .lineup figcaption p { font-size: .875rem; line-height: 1.45; margin-top: 4px; }
+}
 
 /* Cards (faves, perks) */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 16px; }
@@ -215,21 +209,23 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 16px; }
 .tile { display: grid; grid-template-rows: auto 1fr; text-decoration: none; background: var(--card); transition: background-color .12s ease; }
 .tile:hover { border-color: var(--mint); background: rgba(195, 229, 221, 0.1); }
-.tile-art { display: grid; place-items: center; height: 11rem; padding: 28px 24px 12px; color: var(--mint); }
+.tile-art { display: grid; place-items: center; padding: 28px 20px 4px; color: var(--mint); }
 .tile-art { overflow: hidden; }
 /* Every icon fits the same 8 x 6.5rem box (aspect kept), so tall marks (Bay's
    lamppost) and wide ones (Logan's plane) read at a similar weight. */
-.tile-art .shop-icon { display: block; width: 8rem; height: 6.5rem; max-width: 100%; object-fit: contain; }
-.tile-text { display: grid; gap: 6px; padding: 20px 20px 24px; align-content: start; }
-.tile-text h3 { font-size: 1.75rem; }
-.tile-text .status { margin-top: 8px; }
+.tile-art .shop-icon { display: block; width: 6.5rem; height: 5.25rem; max-width: 100%; object-fit: contain; }
+/* Column so the open/closed line (or hours) sits on the card's bottom edge,
+   level across a row even when names wrap to two lines. */
+.tile-text { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 20px 24px; text-align: center; }
+.tile-text h3 { font-size: 2rem; line-height: 1; }
+.tile-text .status, .tile-text .hours { margin-top: auto; padding-top: 8px; }
 /* Phones: two tiles across, with a smaller icon box and name. */
 @media (max-width: 600px) {
   .tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tile-art { height: 7.5rem; padding: 22px 14px 8px; }
-  .tile-art .shop-icon { width: 5.5rem; height: 4.5rem; }
+  .tile-art { padding: 20px 12px 2px; }
+  .tile-art .shop-icon { width: 4.75rem; height: 3.75rem; }
   .tile-text { padding: 14px 16px 20px; gap: 4px; }
-  .tile-text h3 { font-size: 1.25rem; }
+  .tile-text h3 { font-size: 1.5rem; }
   .tile-text .muted { font-size: .8125rem; }
   .tile::after { inset: 6px; border-radius: 18px; }
 }
@@ -270,7 +266,8 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .catering-page { position: relative; padding-bottom: 0; }
 .catering-eggy { position: sticky; bottom: 0; display: block; margin: -80px var(--gutter) 0 auto; width: clamp(180px, 17vw, 260px); height: auto; pointer-events: none; }
 @media (max-width: 760px) {
-    .catering-eggy { position: static; width: 150px; }
+    /* Phones: after the reviews, centred, standing on the footer. */
+    .catering-eggy { position: static; width: 140px; margin: 32px auto 0; }
 }
 
 /* Catering + Rewards pair */
@@ -278,36 +275,31 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .panel { padding: clamp(32px, 4vw, 56px); display: grid; gap: 16px; align-content: start; position: relative; overflow: hidden; min-height: 20rem; }
 .panel p { margin: 0; max-width: 28rem; }
 .panel .btn { justify-self: start; margin-top: 8px; }
-.panel .art { position: absolute; right: -2rem; bottom: -2rem; width: 11rem; opacity: 1; }
+.panel .art { position: absolute; right: -.5rem; bottom: -1rem; width: 12rem; opacity: 1; }
 @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } .panel .art { width: 8rem; } }
 
-/* Rewards: one card, after the loyalty panel on the current site. A rounded
-   Mike's Green panel on the mint page, an inset mint hairline, scattered
-   stars, the REWARDS lockup, perks as a list and Eggy. Rounded corners come
-   from that artboard, not the site's square buttons. Text sizes are set for
-   reading: 17-18px intro, 16-17px perks, lines capped near 56 characters. */
-.rw-panel { position: relative; overflow: hidden; border-radius: 36px; padding: clamp(40px, 6vw, 72px); max-width: 1100px; margin: 0 auto; }
-.rw-star { position: absolute; height: auto; pointer-events: none; }
-.rw-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .32fr); gap: 48px; align-items: center; }
-.rw-lockup { width: 100%; max-width: 360px; margin-bottom: 28px; }
-.rw-heading { color: #fff; font-size: clamp(1.75rem, 3.2vw, 2.25rem); }
-.rw-intro { font-size: 1.125rem; line-height: 1.5; max-width: 50ch; margin-top: 16px; color: var(--mint); }
-.rw-sub { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; letter-spacing: .01em; color: var(--mustard); margin-top: 28px; }
-.rw-perks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; max-width: 56ch; }
-.rw-perks li { font-size: 1.0625rem; line-height: 1.5; color: var(--mint); padding-left: 24px; position: relative; }
-.rw-perks li::before { content: "★"; position: absolute; left: 0; top: 0; color: var(--mustard); font-size: .9em; }
-.rw-perks strong { color: #fff; font-weight: 400; font-family: var(--label-font); font-weight: 900; }
-.rw-note { font-size: .875rem; color: #A8C4BD; margin-top: 16px; max-width: 50ch; }
-.rw-eggy { width: 100%; max-width: 220px; margin: 0 auto; }
-@media (max-width: 760px) {
-  .rw-panel { border-radius: 26px; padding: 40px 28px 44px; }
-  .rw-panel::after, .panel::after { inset: 12px; border-radius: 16px; }
-  .rw-grid { grid-template-columns: 1fr; gap: 8px; }
-  .rw-lockup { max-width: 240px; }
-  .rw-perks li { font-size: 1rem; }
-  .rw-eggy { max-width: 120px; margin: 8px 0 0 auto; }
-  .rw-star:nth-of-type(1), .rw-star:nth-of-type(2), .rw-star:nth-of-type(3) { display: none; }
+/* Rewards: no card. A full-width green band with the REWARDS lockup and
+   sign-up on the left, Flag Eggy among the stars on the right, then the perks
+   as four starred columns on mint. */
+.rw-hero { position: relative; overflow: hidden; padding: clamp(48px, 6vw, 80px) 0; }
+.rw-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.rw-lockup { width: 100%; max-width: 380px; margin-bottom: 24px; }
+.rw-heading { color: #fff; font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.rw-note { font-size: .875rem; color: var(--muted); margin: 16px 0 0; max-width: 50ch; }
+.rw-eggy { width: clamp(180px, 22vw, 300px); height: auto; margin-right: clamp(0px, 4vw, 64px); }
+.rw-perks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.rw-perks li { padding-top: 4px; }
+.rw-perk-star { fill: currentColor; display: block; width: 34px; height: 33px; color: var(--mustard); margin-bottom: 14px; }
+.rw-perks h3 { font-size: 1.75rem; line-height: 1; }
+.rw-perks p { margin: 10px 0 0; color: var(--muted); }
+@media (max-width: 900px) { .rw-perks { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .rw-hero-grid { grid-template-columns: 1fr; gap: 8px; }
+  .rw-lockup { max-width: 260px; }
+  .rw-eggy { width: 150px; margin: 8px 0 0 auto; }
+  .rw-perks { grid-template-columns: 1fr; gap: 24px; }
 }
+
 
 /* Menu */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -378,8 +370,9 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tags a { display: block; border: 2px solid var(--fg); padding: 8px 12px; font-family: var(--label-font); font-weight: 900; font-size: .875rem; text-decoration: none; }
 .tags a:hover { background: var(--fg); color: var(--bg); }
+.faq { padding-bottom: clamp(56px, 8vw, 104px); }   /* room under "Something else?" before the footer */
 .faq details { border-top: 1px solid var(--line); padding: 20px 0; }
-.faq summary { position: relative; padding-left: 1.5rem; list-style: none; cursor: pointer; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; }
+.faq summary { position: relative; padding-left: 1.5rem; list-style: none; cursor: pointer; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; }
 /* Own marker, so a question that wraps keeps its second line under the first word. */
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before { content: "▶"; position: absolute; left: 0; top: .32em; font-size: .55em; line-height: 1; transition: transform .15s ease; }
@@ -394,21 +387,85 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .draft { border: 2px dashed currentColor; padding: 4px 12px; display: inline-block; margin-top: 16px; }
 
 /* ---- Footer ----------------------------------------------------------------- */
-.site-footer { padding: 64px 0 48px; }
+.site-footer { padding: 40px 0 28px; }
 /* Pennant on the left edge, link columns on the right edge (in line with the
    header's Order button), legal line on its own row across the full width. */
 .site-footer .wrap { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 24px 64px; align-items: start; }
-.footer-mark { width: 10rem; transform: rotate(-6.9deg); margin-top: 4px; }
+.footer-mark { width: 11rem; transform: rotate(-6.9deg); margin-top: 4px; }
+/* Pennant, then the email sign-up stacked under it: title, one line, button. */
+.footer-brand { display: grid; gap: 32px; justify-items: start; }
+.footer-email { display: grid; gap: 6px; justify-items: start; width: min(100%, 24rem); }
+.footer-email p { margin: 0; font-size: .9375rem; color: var(--muted); }
+.footer-email .footer-email-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.5rem; line-height: 1; color: var(--fg); }
+.btn-sm { min-height: 40px; padding: 8px 18px; font-size: .9375rem; }
+/* "Stay in the loop" band (Contact, About) */
+.email-band-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+.email-band h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.email-band p { margin: 8px 0 0; }
+/* Email sign-up form: field + Join, in one row */
+.email-form { display: flex; gap: 8px; width: 100%; max-width: 26rem; margin-top: 10px; }
+.email-form input { flex: 1; min-width: 0; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 1rem; background: var(--field); color: var(--fg); border: 1px solid var(--line); border-radius: 0; }
+.email-form input::placeholder { color: var(--muted); }
+.email-form input:focus { outline: 3px solid var(--mustard); outline-offset: 0; }
+.email-form .btn { min-height: 44px; margin: 0; flex-shrink: 0; }
+.email-band .email-form { margin-top: 0; }
+.theme-green .email-form input { border-color: rgba(195, 229, 221, 0.35); }
 .footer-nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 clamp(48px, 7vw, 112px); }
-.footer-legal { grid-column: 1 / -1; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.footer-legal { grid-column: 1 / -1; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.footer-legal a { text-underline-offset: .2em; }
+.footer-legal a:hover { color: var(--mustard); }
 .footer-nav ul { margin: 0; padding: 0; list-style: none; }
-.footer-nav a { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; }
+.footer-nav a { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; text-decoration: none; display: inline-flex; min-height: 34px; align-items: center; }
 .footer-nav a:hover { color: var(--mustard); }
 @media (max-width: 600px) {
   .site-footer .wrap { grid-template-columns: 1fr; justify-content: stretch; }
   .footer-legal { margin-top: 8px; }
   .footer-nav { grid-template-columns: repeat(3, 1fr); column-gap: 16px; }
 }
+
+/* ---- Star sprinkles (templates/_deco.html) ------------------------------------ */
+.has-stars { position: relative; }
+.has-stars > .wrap { position: relative; z-index: 1; }   /* content stays above the stars */
+.sprinkle { position: absolute; height: auto; aspect-ratio: 46.42 / 44.35; pointer-events: none; z-index: 0; fill: currentColor; }
+.sp-m { color: var(--mustard); }
+.sp-g { color: var(--green); opacity: .5; }
+.sp-t { color: var(--mint); opacity: .55; }
+@media (max-width: 600px) { .sprinkle.sp-wide { display: none; } }
+
+/* ---- Catering ---------------------------------------------------------------- */
+/* Hero: headline left, the Carolina Caviar cut-out running off the right edge. */
+/* Short band like the Square draft: the headline is capped, the sandwich is
+   zoomed in and cropped by the band's top and bottom edges. */
+.split-hero { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 64px) 0; }
+.split-hero .wrap { position: relative; }   /* the sandwich is placed against the text column, so it overlaps at any width */
+.split-hero-text { position: relative; z-index: 1; max-width: 66%; }
+/* The headline runs over the sandwich, as on the Square draft. */
+.split-hero .t-hero { font-size: clamp(3.25rem, 5.6vw, 5.75rem); margin-top: 12px; }
+.split-hero .lead { max-width: 26rem; }   /* only the headline runs over the sandwich */
+/* Home: no lead line, so a taller band and a slightly smaller sandwich show more of it. */
+@media (min-width: 761px) {
+  .home-hero { padding: clamp(56px, 7vw, 104px) 0; }
+  .home-hero .split-hero-sando { width: min(56vw, 840px); transform: translateY(-50%); }
+}
+.split-hero .t-hero .accent { display: block; color: var(--mustard); }
+.split-hero-sando { position: absolute; left: 52%; top: 50%; transform: translateY(-48%); width: min(62vw, 920px); height: auto; pointer-events: none; z-index: 0; }
+@media (max-width: 760px) {
+  .split-hero { padding-bottom: 0; }
+  .split-hero-text { max-width: none; }
+  .split-hero-sando { position: relative; transform: none; display: block; width: 120%; max-width: none; margin: -8px -14% -12% auto; }
+}
+/* Shop picker tiles are buttons: reset them to look like the Locations tiles.
+   Six shops: three across (two on phones). */
+@media (min-width: 601px) { .cater-tiles { grid-template-columns: repeat(3, 1fr); } }
+.cater-tiles .tile { font: inherit; text-align: center; border: 2px solid transparent; cursor: pointer; padding: 0;
+  background: var(--green); color: var(--mint); --muted: #A8C4BD; --line: rgba(195, 229, 221, 0.18); }
+.cater-tiles .tile:hover { background: #0a5f53; }
+.cater-tiles .tile .hours { font-family: var(--label-font); font-weight: 900; font-size: .875rem; line-height: 1.35; color: var(--muted); }
+.cater-tiles .tile[aria-pressed="true"] { border-color: var(--mustard); }
+.cater-tiles .tile[aria-pressed="true"] h3 { color: var(--mustard); }
+/* Catering FAQ sits on mint, so it needs less room under it than the FAQ page. */
+.faq.faq-tight { padding-bottom: 0; max-width: 52rem; }
+.faq.faq-tight details:last-child { border-bottom: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 

@@ -145,6 +145,7 @@
     {
       "slug": "bow-market",
       "name": "Bow Market",
+      "pickup_name": "Bow Market, Somerville",
       "addr1": "5 Bow Market Way",
       "addr2": "Somerville, MA 02143",
       "hours_text": "8 AM – 2 PM",

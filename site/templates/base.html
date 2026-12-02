@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} · Mike &amp; Patty's{% else %}Mike &amp; Patty's · Boston's favorite sandwich spot since 2008{% endif %}</title>
 <meta name="description" content="{% block description %}Breakfast sandwiches on house-made bread at seven Boston-area shops. Order ahead, find a location or book catering.{% endblock %}">
-<meta name="robots" content="noindex">{# preview: remove at launch #}
+{# Preview builds stay out of Google; the live build (build.py: live) gets a canonical link instead. #}
+{% if live %}<link rel="canonical" href="{{ origin }}{{ path }}">{% else %}<meta name="robots" content="noindex">{% endif %}
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
@@ -25,6 +26,8 @@
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  {# The brand star (brand/star.svg), filled with currentColor for the sprinkles #}
+  <symbol id="i-star" viewBox="0 0 46.42 44.35"><path d="M25.17,1.75l1.96,17.16,16.92-3.44c2.3-.47,3.34,2.75,1.21,3.72l-15.71,7.17,8.5,15.03c1.15,2.04-1.58,4.03-3.17,2.3l-11.67-12.73-11.67,12.73c-1.58,1.73-4.32-.26-3.17-2.3l8.5-15.03L1.16,19.19c-2.13-.97-1.09-4.19,1.21-3.72l16.92,3.44,1.96-17.16c.27-2.33,3.65-2.33,3.92,0Z"/></symbol>
 </svg>
 
 {% set nav = [("Menu", "/menu/", "menu"), ("Locations", "/locations/", "locations"), ("Catering", "/catering/", "catering"), ("Rewards", "/rewards/", "rewards"), ("About", "/about/", "about")] %}
@@ -68,9 +71,19 @@
 {% block main %}{% endblock %}
 </main>
 
-<footer class="site-footer theme-green">
+{% from "_deco.html" import stars, email_form %}
+<footer class="site-footer theme-green has-stars">
+  {{ stars([("left:calc(var(--gutter) + 12rem);top:22%", 16, 14, "m!"), ("left:calc(var(--gutter) + 10rem);top:58%", 11, -12, "t!")]) }}
   <div class="wrap">
-    <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="160" height="56"></a>
+    <div class="footer-brand">
+      <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="160" height="56"></a>
+      {# Email list lives in Square Marketing: the button opens Square's own sign-up. #}
+      {% if not has_email_band %}<div class="footer-email">
+        <p class="footer-email-title">Get the M&amp;P email</p>
+        <p>New sandos, openings and deals.</p>
+        {{ email_form(site, "footer") }}
+      </div>{% endif %}
+    </div>
     {# Three short columns: food, things to buy, the company #}
     <div class="footer-nav">
         <ul>
@@ -92,7 +105,7 @@
           <li><a href="{{ site.links.careers }}" data-mp-link="careers">Careers</a></li>
         </ul>
     </div>
-    <p class="small footer-legal">© 2026 Mike &amp; Patty's · Breakfast &amp; lunch since 2008</p>
+    <p class="small footer-legal"><span>© 2026 Mike &amp; Patty's · Breakfast &amp; lunch since 2008</span> <span>Branding &amp; design by <a href="https://seena.design" data-mp-link="credit">Seena</a></span></p>
   </div>
 </footer>
 
@@ -185,6 +198,11 @@
     var a = e.target.closest('a[data-mp-link]');
     if (!a || typeof window.gtag !== 'function') return;
     window.gtag('event', 'site_link_click', { link_name: a.dataset.mpLink, destination_url: a.href, transport_type: 'beacon' });
+  }, false);
+  // Email sign-up forms post to Square: count the submit (not the address).
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest('form[data-mp-form]');
+    if (f && typeof window.gtag === 'function') window.gtag('event', 'email_signup', { form_location: f.dataset.mpForm, transport_type: 'beacon' });
   }, false);
 })();
 </script>

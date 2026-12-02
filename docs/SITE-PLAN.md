@@ -300,6 +300,59 @@ Drafts flagged on-page: Rewards copy, FAQ answers, press article links.
   site/hsp_menu.py` → `site/data/menu-hsp.json`. Refresh by hand when HSP's
   menu changes.
 
+### Switch day (written 2026-12-02)
+
+Order matters: Square must answer on `order.` before the apex moves, or every
+order button breaks for the gap.
+
+**A week before**
+1. Square → Website → Domains: connect `order.mikeandpattys.com` (Square shows
+   the CNAME to add at IONOS). Keep `www`/apex connected to Square for now.
+2. Once `order.mikeandpattys.com/s/order` loads, place a test order there and
+   check Rewards and gift cards.
+3. Netlify → Domain management: add `www.mikeandpattys.com` (primary) and
+   `mikeandpattys.com`. Netlify lists the DNS records; don't change DNS yet.
+4. Lower the TTL on the apex and `www` records at IONOS to 5 minutes, so the
+   switch (and a rollback) takes effect fast.
+
+**Switch**
+5. `python site/switch_order_host.py --write`, commit, push. Order buttons now
+   go straight to `order.` (the old links would redirect anyway).
+6. At IONOS: apex and `www` → Netlify's records. Leave MX and the
+   `locations` / `openings` CNAMEs alone.
+7. In Square, make `order.mikeandpattys.com` the primary domain and remove the
+   apex/`www` from Square.
+8. Netlify re-builds for the real domain on its own: `build.py` sees
+   `URL=https://www.mikeandpattys.com`, drops `noindex`, adds canonical links,
+   opens `robots.txt` and writes `sitemap.xml`. Trigger a deploy if it doesn't.
+
+**Check (old links from Google, Instagram, print)**
+9. Each of these should land on the new page: `/loyalty-program`,
+   `/hours-and-locations`, `/somerville`, `/lex`, `/catering-1`,
+   `/brandcollabsandpress`, `/contact-us`; and these on Square at `order.`:
+   `/s/order?location=…` (location kept), `/shop/sandwiches/51`,
+   `/product/fancy/33`. The full map is `site/static/_redirects`.
+10. Google Search Console: add the property, submit `/sitemap.xml`.
+11. Update Google Business Profiles and the Instagram bio to the new pages /
+    `order.` links.
+
+**Square Online after the switch: ordering only**
+Square can't switch its site to "ordering only", but it can get close. Once
+`order.` is primary, the old content pages (About, FAQ, Catering, catering-1,
+loyalty-program, the location pages, hours-and-locations,
+brandcollabsandpress, contact-us, menu) would still be reachable there and
+compete with the new site in Google. In Square's site editor:
+- delete those pages, or unpublish them if Square allows;
+- cut the navigation down to ordering (and gift cards);
+- reduce the home page to an "Order now" button plus a link back to
+  mikeandpattys.com;
+- if a page's SEO settings offer "hide from search engines", use it on
+  anything left.
+Ordering (`/s/order`), product pages, checkout, gift cards and Rewards keep
+working as they are.
+
+**Rollback:** point the apex and `www` back at Square's records at IONOS.
+
 ### Still open
 
 - Does Square Online accept `order.mikeandpattys.com` as its domain? (Check in

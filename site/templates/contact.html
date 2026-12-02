@@ -1,6 +1,9 @@
 {% extends "base.html" %}
+{% set has_email_band = true %}{# the footer skips its own sign-up #}
+{% from "_deco.html" import stars, email_band %}
 {% block main %}
-<section class="page-head">
+<section class="page-head has-stars">
+  {{ stars([("right:12%;top:30%", 26, 12, "m"), ("right:6%;top:58%", 16, -10, "g!"), ("right:20%;top:66%", 12, 20, "m!")]) }}
   <div class="wrap two-col">
     <div>
       <h1>Contact</h1>
@@ -30,4 +33,5 @@
     </aside>
   </div>
 </section>
+{{ email_band(site) }}
 {% endblock %}

@@ -68,6 +68,10 @@
     {
       "name": "14. LEX screen 2: one type scale (run after 13)",
       "command": "lexScreen2Type"
+    },
+    {
+      "name": "15. LEX register + print: even text sizes (makes copies, originals untouched)",
+      "command": "lexEvenType"
     }
   ]
 }

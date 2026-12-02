@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% from "_deco.html" import stars %}
 {% block description %}Every Mike & Patty's: hours, addresses and online ordering.{% endblock %}
 {% block main %}
-<section class="page-head theme-green">
+<section class="page-head theme-green has-stars">
+  {{ stars([("right:12%;top:30%", 26, 12, "m"), ("right:6%;top:58%", 16, -10, "t!"), ("right:20%;top:66%", 12, 20, "m!")]) }}
   <div class="wrap">
     <h1>Locations</h1>
     <p class="lead">Hours, directions and ordering for every shop</p>

@@ -1,22 +1,29 @@
 {% extends "base.html" %}
+{% from "_deco.html" import stars %}
 {% block main %}
-{# Hero follows the 2026 window signs: big mint type on green, the sandwich
-   cut-out running off the edge, a mustard sticker. Copy from the current site. #}
-<section class="hero theme-green">
+{# Same split hero as Catering: headline left, the Breakfast Grilled Crack
+   cut-out zoomed in and cropped by the band's edges, so it stays apart from
+   the line-up below. A faint star sits behind; the smiley is a badge on the sandwich. #}
+<section class="split-hero home-hero theme-green">
   <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true">
-  <img class="hero-bg hero-bg-smiley" src="/brand/smiley-mint.svg" alt="" aria-hidden="true">
   <div class="wrap">
-    <p class="label" style="margin-top:8px">Meet Mike &amp; Patty's</p>
-    <h1 class="t-hero">Boston's favorite <span class="accent">sandwich spot</span></h1>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order now</a>
-      <a class="btn" href="/locations/">Explore our locations</a>
+    <div class="split-hero-text">
+      <p class="label">Meet Mike &amp; Patty's</p>
+      <h1 class="t-hero">Boston's favorite <span class="accent">sandwich spot</span></h1>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order now</a>
+        <a class="btn" href="/locations/">Explore our locations</a>
+      </div>
     </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <img class="sando" src="/img/sandos/grilled-crack.webp" width="1200" height="715" alt="">
+    <img class="split-hero-sando" src="/img/sandos/grilled-crack.webp" width="1200" height="715" alt="">
   </div>
 </section>
+{# Smiley badge at the sandwich's bottom-right corner, straddling the edge into
+   the next section. It lives outside the hero (which crops the sandwich) in a
+   zero-height anchor on that edge. #}
+<div class="wrap hero-badge-anchor" aria-hidden="true">
+  <svg class="hero-badge" viewBox="0 0 76.03 76.26" aria-hidden="true"><path class="b-shape" d="M47.16,15.61c2.77-1.15,5.23-3.14,7.86-4.64,3.25-1.85,5.73-2.2,7.31-1.17,2.9,1.89,1.68,8.89.88,13.53-.35,2.02-.79,3.69-1.14,4.89,8.01.99,13.69,3.61,13.95,6.68.14,1.66-1.32,3.21-3.37,5.4-2.91,3.1-5.98,4.9-8.08,5.91.7.82,1.65,2.03,2.62,3.59,1.46,2.36,4.72,7.62,3.43,10.21-1.36,2.73-8.03,3.14-16.13.52,1.87,6.68-.18,12.67-3.34,14-3.58,1.5-10.66-2.08-13.31-10.55-3.9,9.15-10.87,13.4-14.11,12.04-3.15-1.33-4.87-8.85-1.78-17.55-6.15,4.47-21.39,7.47-18.76-4.56,1.9-4.25,5.62-7.21,8.45-10.77-3.36-2.5-7.91-3.44-10.5-6.97-4.95-7.82,7.81-10.29,13.35-10.13.12-1.39-1.01-2.78-1.4-4.14-1-3.22-3.34-10.28,1.16-11.61,4.97-.59,10.36.37,14.27,3.64,2.18-3.94,6.54-18.63,12.63-12.36,2.39,4.5,4.03,9.39,6.04,14.07Z"/><path class="b-face" d="M35.49,55.44c-2.01.1-3.95-.69-5.69-1.94-1.5-1.08-2.65-2.49-3.33-4.24-.3-.77-.65-1.52-.79-2.34-.05-.28-.08-.56-.08-.84,0-.27.12-.38.39-.44.06-.01.13-.01.19-.03.58-.16,1,.11,1.38.51.06.06.11.14.16.21.56.84,1.24,1.56,1.93,2.28.47.5,1.02.86,1.65,1.13,1.11.47,2.26.76,3.45.88.13.01.26.01.39.04,1.12.2,2.2.04,3.27-.28,2.24-.65,4.05-1.9,5.51-3.73.98-1.23,1.68-2.57,2.13-4.06.14-.48.29-.95.42-1.43.08-.28.25-.44.55-.47.19-.01.39-.04.58-.08.58-.13,1.05.1,1.48.45.12.1.2.28.25.44.05.16.04.35.03.52-.1.95-.18,1.9-.34,2.84-.1.57-.29,1.13-.5,1.68-.42,1.12-.97,2.17-1.65,3.16-.53.78-1.11,1.49-1.78,2.15-1.53,1.52-3.34,2.53-5.42,3.07-1.13.29-2.87.52-4.18.51Z"/><path class="b-face" d="M36.33,41.23c.64.23,1.24.31,1.84.4.88.13,1.75.3,2.65.29.12,0,.24.07.35.13.16.1.31.22.48.34.1.35.01.69-.14,1-.17.35-.37.68-.57,1.01-.2.33-.5.55-.87.64-.29.07-.6.12-.9.13-1.11.05-2.21-.04-3.31-.16-.5-.05-.99-.17-1.42-.42-.74-.44-1.37-.97-1.65-1.84-.09-.27-.22-.52-.32-.78-.23-.64-.25-1.27.15-1.87.24-.36.45-.74.72-1.08,1.18-1.47,2.07-3.1,2.82-4.81.16-.36.33-.71.5-1.06.1-.19.2-.41.43-.45.29-.05.6-.11.9,0,.28.11.46.33.5.63.05.36.11.73.1,1.1-.05,1.8-.47,3.52-1.3,5.13-.25.48-.55.93-.83,1.4-.04.07-.08.15-.15.28Z"/><path class="b-face" d="M45.98,26.24c.8-.02,1.58.08,2.29.43.99.5,1.94,1.07,2.53,2.07.29.51.63.99.91,1.5.45.82.34,1.63-.13,2.41-.16.28-.31.56-.48.84-.08.13-.18.25-.29.35-.22.18-.42.17-.63-.04-.28-.3-.55-.61-.82-.92-.27-.32-.51-.65-.77-.96-.72-.86-1.68-1.28-2.77-1.42-.41-.05-.82.03-1.22.15-1.17.35-2.27.86-3.28,1.55-.23.16-.43.36-.64.54-.14.11-.28.12-.41,0-.11-.1-.22-.22-.29-.35-.45-.88-.52-1.78-.18-2.71.29-.77.74-1.42,1.37-1.95.91-.76,1.95-1.2,3.13-1.31.56-.05,1.12-.11,1.68-.17Z"/><path class="b-face" d="M24.27,33.98c-.26-.09-.37-.29-.47-.52-.34-.77-.33-1.57-.19-2.36.33-1.93,1.37-3.4,3.06-4.38.79-.46,1.64-.76,2.57-.87.63-.07,1.25-.1,1.88-.12.79-.02,1.5.2,2.15.63.31.2.61.41.92.61,1.01.67,1.67,1.63,2.28,2.63.23.39.2.81.05,1.2-.23.62-.57,1.21-.96,1.75-.27.38-.66.43-1,.09-.59-.58-1.17-1.16-1.77-1.73-.3-.28-.6-.57-.92-.82-.77-.59-1.66-.76-2.59-.53-1.15.28-2.2.78-3.07,1.62-.38.36-.69.77-.92,1.25-.18.37-.36.74-.56,1.1-.09.17-.17.36-.43.44Z"/></svg>
+</div>
 
 <section class="section">
   <div class="wrap">
@@ -41,7 +48,8 @@
   </div>
 </section>
 
-<section class="section theme-green">
+<section class="section theme-green has-stars">
+  {{ stars([("left:2%;top:8%", 18, -12, "m!"), ("right:3%;top:5%", 24, 10, "m"), ("right:9%;top:10%", 12, -6, "t!")]) }}
   <div class="wrap">
     <div class="head-row">
       <div class="head">
@@ -61,7 +69,8 @@
   </div>
 </section>
 
-<section class="section theme-mint">
+<section class="section theme-mint has-stars">
+  {{ stars([("right:6%;top:10%", 22, 14, "m"), ("left:3%;bottom:10%", 14, -10, "g!")]) }}
   <div class="wrap">
     <div class="head">
       <p class="label"><span class="star" aria-hidden="true">★★★★★</span> Google reviews</p>
@@ -82,15 +91,15 @@
 <section class="section">
   <div class="wrap pair">
     <div class="panel theme-green">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="right:16%;top:10%;width:20px">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="right:7%;top:20%;width:14px">
+      {{ stars([("right:9%;top:6%", 20, 10, "m"), ("right:4%;top:14%", 13, -14, "t")]) }}
       <p class="label">Catering</p>
       <h2>Bring Mike &amp; Patty's to the office</h2>
       <p>Breakfast &amp; Lunch for a crowd, picked up or delivered.</p>
       <a class="btn btn-primary" href="/catering/">Plan a catering order</a>
-      <img class="art" src="/brand/eggy-flag-outline.svg" alt="" width="178" height="219">
+      <img class="art" src="/brand/eggy-coffee-outline.svg" alt="" width="198" height="173">
     </div>
     <div class="panel theme-mint">
+      {{ stars([("right:7%;top:7%", 24, 12, "m"), ("right:3%;top:17%", 13, -8, "g")]) }}
       <p class="label"><span class="star" aria-hidden="true">★</span> Rewards</p>
       <h2>Join the Mike &amp; Patty's family</h2>
       <p>1 point for every $1 you spend, with rewards from 50 points and a treat on your birthday.</p>

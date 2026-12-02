@@ -1,37 +1,39 @@
 {% extends "base.html" %}
+{% from "_deco.html" import stars %}
 {% block description %}Mike & Patty's Rewards: 1 point for every $1. Rewards from 50 points, birthday treats and early access to deals.{% endblock %}
 {% block main %}
 {% set r = site.rewards %}
-{# One card, as on the current site (mikeandpattys.com/loyalty-program): a Mike's
-   Green panel on a mint page, inset mint hairline, scattered stars, the REWARDS
-   lockup, perks as a list, Eggy pointing at the sign-up. #}
-<section class="section theme-mint">
-  <div class="wrap">
-    <div class="rw-panel theme-green">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="left:4%;top:9%;width:26px">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="left:47%;top:6%;width:16px">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="right:5%;top:12%;width:20px">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="left:4%;bottom:7%;width:18px">
-      <img class="rw-star" src="/brand/star.svg" alt="" style="right:7%;bottom:6%;width:28px">
-      <div class="rw-grid">
-        <div class="rw-copy">
-          <h1 class="visually-hidden">Rewards</h1>
-          <img class="rw-lockup" src="/brand/rewards-title.svg" alt="Mike &amp; Patty's Rewards" width="402" height="122">
-          <h2 class="rw-heading">{{ r.title }}</h2>
-          <p class="rw-intro">{{ r.lead }}</p>
-          <p class="rw-sub">Why join?</p>
-          <ul class="rw-perks">
-            {% for t, body in r.perks %}<li><strong>{{ t }}:</strong> {{ body[:1] | lower }}{{ body[1:] }}</li>{% endfor %}
-          </ul>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="{{ site.links.rewards }}" data-mp-link="loyalty">Sign up now</a>
-            <a class="btn" href="{{ site.links.rewards_check }}" data-mp-link="loyalty_check">Check your points</a>
-          </div>
-          <p class="rw-note">{{ r.fine }}</p>
-        </div>
-        <img class="rw-eggy" src="/brand/eggy-point.svg" alt="" width="147" height="158">
+{# No card: a full-width green band (like the catering hero) with the REWARDS
+   lockup and sign-up on the left and Flag Eggy among the stars on the right,
+   then the perks as four starred columns on mint. #}
+<section class="rw-hero theme-green has-stars">
+  {{ stars([("left:2%;bottom:12%", 20, -12, "m!"), ("left:44%;top:10%", 14, 8, "t!"), ("right:30%;top:16%", 26, 14, "m!"), ("right:4%;top:10%", 18, -6, "t"),
+            ("right:34%;bottom:18%", 16, -20, "t!"), ("right:6%;bottom:16%", 30, 10, "m"), ("left:40%;bottom:12%", 18, 18, "m!")]) }}
+  <div class="wrap rw-hero-grid">
+    <div class="rw-copy">
+      <h1 class="visually-hidden">Rewards</h1>
+      <img class="rw-lockup" src="/brand/rewards-title.svg" alt="Mike &amp; Patty's Rewards" width="402" height="122">
+      <h2 class="rw-heading">{{ r.title }}</h2>
+      <p class="lead">{{ r.lead }}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.links.rewards }}" data-mp-link="loyalty">Sign up now</a>
+        <a class="btn" href="{{ site.links.rewards_check }}" data-mp-link="loyalty_check">Check your points</a>
       </div>
+      <p class="rw-note">{{ r.fine }}</p>
     </div>
+    <img class="rw-eggy" src="/brand/eggy-flag-outline.svg" alt="" width="178" height="219">
+  </div>
+</section>
+
+<section class="section theme-mint has-stars">
+  {{ stars([("right:5%;top:18%", 20, 12, "g!"), ("left:3%;bottom:14%", 16, -10, "g!")]) }}
+  <div class="wrap">
+    <div class="head" style="margin-bottom:32px"><p class="label">Why join?</p><h2>Perks for regulars</h2></div>
+    <ul class="rw-perks">
+      {% for t, body in r.perks %}
+      <li><svg class="rw-perk-star" aria-hidden="true"><use href="#i-star"/></svg><h3>{{ t }}</h3><p>{{ body }}</p></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 {% endblock %}

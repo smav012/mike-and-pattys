@@ -11,7 +11,9 @@
     "careers": "https://gotlanded.com/jobs/c/jdam-llc-m-a-brands",
     "instagram": "https://www.instagram.com/mikeandpattys",
     "locations_qr": "https://locations.mikeandpattys.com/",
-    "rewards_check": "https://profile.squareup.com/signin?variant=LOYALTY"
+    "rewards_check": "https://profile.squareup.com/signin?variant=LOYALTY",
+    "email_signup": "https://squareup.com/outreach/ng8WhH/subscribe",
+    "_email_signup": "Square's embedded sign-up form (Customers > Settings > Email Collection). Posts email_address + embed=true; Square shows its own confirmation in a new tab. Subscribers land in Collected Emails."
   },
   "contact": {
     "phone": "(617) 423-3447",
@@ -165,6 +167,35 @@
         "Plan a catering order",
         "/catering/"
       ]
+    }
+  ],
+  "catering_faq_source": "Square draft page mikeandpattys.com/catering-1, 2026-12-02. Copied as written except the dietary answer (points to the request notes, not the Square catering menu) and the email answers (address goes last as a link).",
+  "catering_faq": [
+    {
+      "q": "How far in advance should I place my catering order?",
+      "a": "All catering orders must be placed at least 48 hours in advance."
+    },
+    {
+      "q": "Do you offer catering pickup and delivery?",
+      "a": "Yes! We offer both pickup and delivery. Delivery availability and fees may vary depending on your location."
+    },
+    {
+      "q": "Is there a minimum order for catering?",
+      "a": "Yes! Catering orders require a minimum of 10 items."
+    },
+    {
+      "q": "Do you accommodate dietary restrictions?",
+      "a": "Absolutely! We offer vegetarian, vegan, and gluten-free options. Let us know what you need in the notes on your request."
+    },
+    {
+      "q": "Can I modify or cancel my catering order?",
+      "a": "Yes! Changes or cancellations must be requested at least 48 hours before your scheduled event. Please email us for assistance at",
+      "email": true
+    },
+    {
+      "q": "How can I contact your catering team?",
+      "a": "Have questions or need a hand? Our team will get back to you as soon as possible. Email us at",
+      "email": true
     }
   ],
   "rewards": {

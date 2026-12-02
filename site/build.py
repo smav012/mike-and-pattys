@@ -15,6 +15,7 @@ Facts live in data files, layout in templates:
 Netlify runs this same script (netlify.toml) and publishes dist/.
 """
 import hashlib
+import os
 import json
 import pathlib
 import shutil
@@ -85,6 +86,10 @@ def prep_locations(raw):
     return out
 
 
+ORIGIN = "https://www.mikeandpattys.com"
+LIVE_URLS = {"https://www.mikeandpattys.com", "https://mikeandpattys.com"}
+
+
 def main():
     site = load(HERE / "data" / "site.json")
     full_menu = load(HERE / "data" / "menu.json")
@@ -126,6 +131,7 @@ def main():
     # breakfast cut-off; the main site's BOW location would show Hot Box
     # evening slots, so it must not be used for BOW.
     sites = {"www.mikeandpattys.com": rules["square"]["base"],
+             "order.mikeandpattys.com": rules["square"]["base"],   # same Square site after the switch
              "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816"),
              "www.flourhousebakery.com": rules["square"]["base"].replace("260465419236602008", "998357157350776096")}
     pickup = []
@@ -134,12 +140,17 @@ def main():
             continue
         host = urllib.parse.urlparse(l["order_url"]).netloc
         base = sites.get(host)
-        pickup.append({"slug": l["slug"], "name": l["name"], "addr1": l["addr1"], "order_url": l["order_url"],
+        # pickup_name: a clearer label where the shop name alone is ambiguous (Bow Market, Somerville)
+        pickup.append({"slug": l["slug"], "name": l.get("pickup_name") or l["name"], "addr1": l["addr1"], "order_url": l["order_url"],
                        "sq": sq.get(l["slug"]) if base else None, "base": base,
                        "toast": "toasttab.com" in host})
+    # Live only once Netlify builds for the real domain (Netlify sets URL to the
+    # site's primary domain). The preview keeps noindex; the live site drops it,
+    # gets canonical links and a sitemap, with nothing to remember on switch day.
+    live = os.environ.get("URL", "").rstrip("/") in LIVE_URLS
     common = dict(site=site, locations=locations, openings=raw.get("openings", []),
                   menu=menu, faves=faves, css_v=css_v, pickup=pickup,
-                  square_base=rules["square"]["base"])
+                  square_base=rules["square"]["base"], live=live, origin=ORIGIN)
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -168,11 +179,21 @@ def main():
                       {"page": "locations", "title": loc["name"], "loc": loc, "loc_menu": loc_menu}))
 
     for dest, tpl, ctx in pages:
-        html = env.get_template(tpl).render(**{**common, **ctx})
+        path = "/" + dest.removesuffix("index.html")
+        html = env.get_template(tpl).render(**{**common, **ctx, "path": path})
         out = DIST / dest
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         print("wrote", dest)
+
+    # Sitemap + robots. The preview disallows crawling; the live site lists every page.
+    urls = ["/" + d.removesuffix("index.html") for d, _, _ in pages if d not in ("404.html", "thanks/index.html")]
+    sitemap = "".join(f"  <url><loc>{ORIGIN}{u}</loc></url>\n" for u in urls)
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + sitemap + "</urlset>\n", encoding="utf-8")
+    robots = f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n" if live else "User-agent: *\nDisallow: /\n"
+    (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    print("live build" if live else "preview build (noindex)")
 
 
 if __name__ == "__main__":

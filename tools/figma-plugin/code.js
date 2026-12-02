@@ -1146,6 +1146,75 @@ async function lexScreen2Type() {
   figma.closePlugin(`LEX screen 2: ${counts.title} names · ${counts.price} prices · ${counts.sub} subtitles` + (over.length ? ` — check bottom edge: ${over.join(', ')}` : '') + (report.errors.length ? ` — ${report.errors.length} error(s)` : ''));
 }
 
+// LEX register + print: even text sizes, on COPIES of the three frames.
+// Only font sizes change: nothing is rescaled, detached or linked. The sando
+// items are already even (one scale per menu) and are left alone; this evens
+// out everything else (coffee & tea, drinks, sides, pastries, headings) to one
+// size per role. The copies go 2500px below the originals, named "– TYPE CHECK",
+// so the real menus are untouched until the copies are approved.
+const LEX_EVEN = {
+  '4198:375': { header: 40, minHeader: 38, sizes: { 'BentonSans Cond Bold': 24.6, 'BentonSans Bold': 19.68, 'BentonSans Cond Medium': 19.68,
+                'BentonSans Cond Regular': 15.6, 'BentonSans Comp Bold': 15.6, 'BentonSans Comp Medium': 24.6 }, colHead: 19.68 },
+  '1893:333': { header: 36, minHeader: 28, sizes: { 'BentonSans Cond Bold': 17, 'BentonSans Bold': 14, 'BentonSans Cond Medium': 14,
+                'BentonSans Cond Regular': 9.73, 'BentonSans Comp Bold': 9.73, 'BentonSans Comp Medium': 17 }, colHead: 14 },
+};
+LEX_EVEN['1893:448'] = LEX_EVEN['1893:333'];
+function inInstance(n, stop) { for (let p = n.parent; p && p !== stop; p = p.parent) if (p.type === 'INSTANCE') return p; return null; }
+async function lexEvenType() {
+  try { await figma.saveVersionHistoryAsync('Before LEX even text sizes (copies)'); } catch (e) { report.errors.push('version save: ' + e.message); }
+  const counts = { changed: 0, same: 0, skipped: [] };
+  const over = [];
+  for (const [id, cfg] of Object.entries(LEX_EVEN)) {
+    const orig = await figma.getNodeByIdAsync(id);
+    if (!orig) { report.errors.push('missing ' + id); continue; }
+    const f = orig.clone();
+    orig.parent.appendChild(f);
+    f.x = orig.x; f.y = orig.y + 2500; f.name = orig.name + ' – TYPE CHECK';
+    // Text inside items is collected from each item as well, so none is missed.
+    const seen = new Set(), texts = [];
+    for (const t of [...f.findAll(n => n.type === 'TEXT'), ...f.findAll(n => n.type === 'INSTANCE').flatMap(i => i.findAll(n => n.type === 'TEXT'))])
+      if (t.visible && !seen.has(t.id)) { seen.add(t.id); texts.push(t); }
+    const masterName = new Map();
+    for (const t of texts) {
+      const chars = t.characters.trim();
+      const inst = inInstance(t, f);
+      // The plugin runs with dynamic page access, where only the async lookup is allowed.
+      let master = '';
+      if (inst) { if (!masterName.has(inst.id)) { const m = await inst.getMainComponentAsync(); masterName.set(inst.id, m ? m.name : ''); } master = masterName.get(inst.id); }
+      if (inst && !/^(DRINK|SIDE|PASTRY)/.test(master)) continue;       // sando items: already even
+      if (/^\*?Eggs can/.test(chars) || /proud to be/i.test(chars)) continue;
+      const fs = t.fontSize;
+      if (fs === figma.mixed) { counts.skipped.push(`${f.name.slice(0, 12)} "${chars.slice(0, 18)}" (mixed sizes)`); continue; }
+      // Mixed fonts with one size ("COFFEE & TEA", the specialty coffee list): size only.
+      const fam = t.fontName === figma.mixed ? 'BentonSans Cond Medium' : t.fontName.family;
+      let target = null;
+      if (!inst && fs >= cfg.minHeader && chars === chars.toUpperCase() && /[A-Z]/.test(chars)) {
+        if (chars === 'SANDOS' && id === '4198:375') continue;            // the big register SANDOS stays
+        target = cfg.header;
+      } else if (/^(MD|LG)$/.test(chars)) target = cfg.colHead;
+      else if (fam === 'BentonSans Cond Bold' && fs < cfg.sizes[fam] * 0.7) { counts.skipped.push(`${f.name.slice(0, 12)} "${chars.slice(0, 18)}" ${fs}`); continue; }
+      else target = cfg.sizes[fam] || null;
+      if (!target) { counts.skipped.push(`${f.name.slice(0, 12)} "${chars.slice(0, 18)}" ${fam} ${fs}`); continue; }
+      if (Math.abs(fs - target) < 0.05) { counts.same++; continue; }
+      try { await loadFonts(t); t.fontSize = target; counts.changed++; }
+      catch (e) { report.errors.push(`"${chars.slice(0, 18)}": ${e.message}`); }
+    }
+    // re-fit text boxes and let items hug their text again
+    for (const t of f.findAll(n => n.type === 'TEXT')) { try { await loadFonts(t); const ar = t.textAutoResize; t.textAutoResize = 'NONE'; t.textAutoResize = ar; } catch (e) {} }
+    for (const i of f.findAll(n => n.type === 'INSTANCE' && n.layoutMode && n.layoutMode !== 'NONE')) { try { i.layoutSizingVertical = 'HUG'; } catch (e) {} }
+    const fb = f.absoluteBoundingBox;
+    for (const n of f.findAll(n => n.visible && (n.type === 'TEXT' || n.type === 'INSTANCE') && !inInstance(n, f))) {
+      const b = n.absoluteBoundingBox;
+      if (b && b.y + b.height > fb.y + fb.height - 9) over.push(`${f.name.slice(0, 14)}: ${n.name.slice(0, 22)}`);
+    }
+  }
+  console.log('M&P LEX even type', JSON.stringify({ counts, over, errors: report.errors }, null, 2));
+  figma.closePlugin(`Copies made below the originals: ${counts.changed} text sizes evened (${counts.same} already right)`
+    + (over.length ? ` — check bottom edge: ${over.join(', ')}` : '')
+    + (counts.skipped.length ? ` — ${counts.skipped.length} left as is (console)` : '')
+    + (report.errors.length ? ` — ${report.errors.length} error(s), see console` : ''));
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));

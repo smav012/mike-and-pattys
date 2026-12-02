@@ -1,0 +1,34 @@
+{# Scattered stars, the brand's sprinkle. Each spot is
+   (position css, size in px, turn in degrees, colour class) where the colour
+   is "m" mustard, "g" green or "t" mint. Spots ending in "!" hide on phones.
+   The parent needs position: relative (sections with .has-stars get it). #}
+{% macro stars(spots) -%}
+{% for pos, size, turn, col in spots %}<svg class="sprinkle sp-{{ col | replace('!', '') }}{% if col.endswith('!') %} sp-wide{% endif %}" style="{{ pos }};width:{{ size }}px;transform:rotate({{ turn }}deg)" aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}
+{%- endmacro %}
+
+{# Square Marketing's embedded sign-up form, in the site's own styling. It posts
+   to Square (site.links.email_signup); Square confirms in a new tab and the
+   address lands in Customers > Collected Emails. Netlify never sees it. #}
+{% macro email_form(site, where) -%}
+<form class="email-form" action="{{ site.links.email_signup }}" method="POST" target="_blank" data-mp-form="email_signup_{{ where }}">
+  <label class="visually-hidden" for="email-{{ where }}">Email address</label>
+  <input id="email-{{ where }}" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
+  <input type="hidden" name="embed" value="true">
+  <button class="btn btn-primary" type="submit">Join</button>
+</form>
+{%- endmacro %}
+
+{# "Stay in the loop" band: the email list lives in Square Marketing, so the
+   button opens Square's own sign-up (site.links.email_signup). #}
+{% macro email_band(site) -%}
+<section class="section tight theme-mint has-stars email-band">
+  {{ stars([("right:26%;top:14%", 20, -12, "m!"), ("right:5%;bottom:18%", 16, 14, "g!")]) }}
+  <div class="wrap email-band-row">
+    <div>
+      <h2>Stay in the loop</h2>
+      <p>New sandos, shop openings and deals, straight to your inbox.</p>
+    </div>
+    {{ email_form(site, "band") }}
+  </div>
+</section>
+{%- endmacro %}
