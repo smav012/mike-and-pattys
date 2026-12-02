@@ -9,8 +9,11 @@
       <p class="muted">We need catering orders 48 hours in advance.</p>
 
       {# Netlify Forms: submissions are emailed to {{ site.contact.catering_email }} (set in Netlify → Forms → Notifications). #}
-      <form class="form" name="catering" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_url">
+      <form class="form" name="catering" id="catering-form" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_url" data-remove-prefix>
         <input type="hidden" name="form-name" value="catering">
+        {# Netlify uses a field named "subject" as the email subject; filled in on submit. #}
+        <input type="hidden" name="subject" id="cat-subject" value="Catering request">
+
         <p class="hp"><label>Leave empty <input name="company_url"></label></p>
         <div class="row">
           <label>Name <input name="name" autocomplete="name" required></label>
@@ -21,8 +24,8 @@
           <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
         </div>
         <div class="row">
-          <label>Date <input type="date" name="date" required></label>
-          <label>Time <input type="time" name="time" required></label>
+          <label>Date needed <input type="date" name="date_needed" id="cat-date" required></label>
+          <label>Ready by <input type="time" name="ready_by" required></label>
         </div>
         <fieldset>
           <legend>Pickup or delivery</legend>
@@ -38,7 +41,22 @@
           <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
         </div>
         <label>Delivery address <input name="address" autocomplete="street-address" placeholder="If delivering"></label>
-        <label>Order details <textarea name="details" placeholder="Sandos, sides, coffee, dietary needs"></textarea></label>
+        {# One quantity box per item. The boxes have no name, so they aren't sent one by one:
+           on submit the script below writes the filled ones into the single "order" field
+           ("12 × Fancy, 6 × Classic"), which keeps the notification email short. #}
+        <input type="hidden" name="order" id="cat-order">
+        <fieldset class="order-items">
+          <legend>What would you like? <span class="hint">Enter how many of each</span></legend>
+          {% for g in site.catering_items.groups %}
+          <div class="qty-group">
+            <p class="label">{{ g.title }}</p>
+            {% for it in g["items"] %}
+            <label class="qty"><span>{{ it }}</span><input type="number" data-item="{{ it }}" min="0" max="500" inputmode="numeric" placeholder="0"></label>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </fieldset>
+        <label>Anything else? <textarea name="details" placeholder="Coffee, drinks, dietary needs, add-ons or notes for the team"></textarea></label>
         <div><button class="btn btn-primary" type="submit">Send request</button></div>
       </form>
     </div>
@@ -48,6 +66,34 @@
       <figure class="review" style="margin-top:16px"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>They were right on time and the office loved everything we ordered.</blockquote><figcaption>Jacob, Boston</figcaption></figure>
     </aside>
   </div>
+  <script>
+  // Catering needs 48 hours' notice: the earliest pickable date is two days out.
+  (function () {
+    var d = document.getElementById('cat-date'); if (!d) return;
+    var t = new Date(); t.setDate(t.getDate() + 2);
+    d.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  })();
+  // On submit: one "Order" line from the filled boxes, and a subject the team can
+  // scan in the inbox ("Catering request: Jacob, Fri Dec 12, Bay Village").
+  (function () {
+    var form = document.getElementById('catering-form'); if (!form) return;
+    form.addEventListener('submit', function () {
+      var parts = [];
+      form.querySelectorAll('[data-item]').forEach(function (i) {
+        var n = parseInt(i.value, 10);
+        if (n > 0) parts.push(n + ' × ' + i.getAttribute('data-item'));
+      });
+      document.getElementById('cat-order').value = parts.length ? parts.join(', ') : 'No items chosen (see notes)';
+      var name = (form.elements.name.value || '').trim();
+      var day = form.elements.date_needed.value;
+      if (day) {
+        var p = day.split('-');
+        day = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+      document.getElementById('cat-subject').value = 'Catering request: ' + [name, day, form.elements.location.value].filter(Boolean).join(', ');
+    });
+  })();
+  </script>
   <img class="catering-eggy" src="/brand/eggy-coffee.svg" alt="" width="200" height="200">
 </section>
 {% endblock %}

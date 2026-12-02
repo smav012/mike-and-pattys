@@ -354,6 +354,15 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .form legend { margin-bottom: 8px; width: 100%; }
 .form fieldset label { display: flex; gap: 8px; align-items: center; font-family: var(--body); font-weight: 400; font-size: 1rem; }
 .form .hp { display: none; }
+/* Catering items: a short quantity box per item, grouped like the menu. */
+.form .order-items { display: grid; gap: 20px; }
+.form .order-items legend { display: block; margin-bottom: 16px; }
+.form .order-items .hint { display: block; margin-top: 4px; font-family: var(--body); font-weight: 400; color: var(--muted); }
+.qty-group { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.qty-group .label { grid-column: 1 / -1; margin-bottom: 4px; }
+.form .qty { justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.form .qty input { width: 5rem; min-height: 40px; padding: 8px; text-align: center; flex-shrink: 0; }
+@media (max-width: 600px) { .qty-group { grid-template-columns: 1fr; } }
 /* Radios and checkboxes must not inherit the text-field box (48px tall,
    padding, border), which stretched them into tall ovals. */
 .form input[type="radio"], .form input[type="checkbox"] {
@@ -386,14 +395,18 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 
 /* ---- Footer ----------------------------------------------------------------- */
 .site-footer { padding: 64px 0 48px; }
-.site-footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 24px 64px; align-items: start; }
+/* Pennant on the left edge, link columns on the right edge (in line with the
+   header's Order button), legal line on its own row across the full width. */
+.site-footer .wrap { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 24px 64px; align-items: start; }
 .footer-mark { width: 10rem; transform: rotate(-6.9deg); margin-top: 4px; }
-.footer-nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 clamp(32px, 6vw, 80px); margin-bottom: 24px; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 clamp(48px, 7vw, 112px); }
+.footer-legal { grid-column: 1 / -1; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .footer-nav ul { margin: 0; padding: 0; list-style: none; }
 .footer-nav a { font-family: var(--label-font); font-weight: 900; font-size: .9375rem; text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; }
 .footer-nav a:hover { color: var(--mustard); }
 @media (max-width: 600px) {
-  .site-footer .wrap { grid-template-columns: 1fr; }
+  .site-footer .wrap { grid-template-columns: 1fr; justify-content: stretch; }
+  .footer-legal { margin-top: 8px; }
   .footer-nav { grid-template-columns: repeat(3, 1fr); column-gap: 16px; }
 }
 

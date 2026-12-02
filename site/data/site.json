@@ -212,5 +212,36 @@
       }
     ]
   },
-  "faq_source": "mikeandpattys.com/faq and the home page FAQ, 2026-12-01. Copied as written except: Lexington and Logan added to the locations answer, 'click here' made a link, 'Your Tiny Sandwich Shop' dropped from the history answer. Rewards and catering answers come from those pages."
+  "faq_source": "mikeandpattys.com/faq and the home page FAQ, 2026-12-01. Copied as written except: Lexington and Logan added to the locations answer, 'click here' made a link, 'Your Tiny Sandwich Shop' dropped from the history answer. Rewards and catering answers come from those pages.",
+  "catering_items": {
+    "_comment": "Items offered on the catering form, from Square's Catering-1 page. Each becomes a quantity box; the name is what shows in the request email.",
+    "groups": [
+      {
+        "title": "Sandos",
+        "items": [
+          "Fancy",
+          "Breakfast Grilled Crack",
+          "Mission Breakfast Burrito",
+          "Classic",
+          "Carolina Caviar",
+          "Baller",
+          "McLustin"
+        ]
+      },
+      {
+        "title": "Vegan",
+        "items": [
+          "Vegan Breakfast Burrito",
+          "Vegan Classic"
+        ]
+      },
+      {
+        "title": "Sides",
+        "items": [
+          "Hash Brown",
+          "Loaded Hash Brown"
+        ]
+      }
+    ]
+  }
 }
