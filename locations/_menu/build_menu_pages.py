@@ -158,7 +158,7 @@ def build(loc, template):
 
 def build_index(data):
     """locations/index.html: every location, then the openings."""
-    t = (HERE / "index-template.html").read_text(encoding="utf-8")
+    t = stamp_footer((HERE / "index-template.html").read_text(encoding="utf-8"))
     def li(slug, name, town, status, link, hours=None):
         data_hours = f" data-hours='{json.dumps(hours)}'" if hours else ""
         town_html = f'<span class="town">{esc(town)}</span>' if town and town != name else ""
@@ -176,12 +176,37 @@ def build_index(data):
     out = t.replace("{{LOCATIONS}}", locs).replace("{{OPENINGS}}", opens)
     dest = HERE.parent / "index.html"
     dest.write_text(out, encoding="utf-8")
+    # 404.html (GitHub Pages serves it for any missing path): the same list of
+    # shops under a "Page not found" heading, so a bad link still gets you there.
+    nf = (out.replace("<title>Mike &amp; Patty's — Locations</title>", "<title>Page not found · Mike &amp; Patty's</title>", 1)
+             .replace("<h1>Locations</h1>", "<h1>Page not found</h1>", 1)
+             .replace('<p class="sub">Hours, menus &amp; rewards</p>',
+                      '<p class="sub">That page isn\'t here. Pick your shop:</p>', 1))
+    assert nf.count("Page not found") == 2, "404 replacements missed"
+    (HERE.parent / "404.html").write_text(nf, encoding="utf-8")
     return dest
 
 
+FOOTER_MARKS = re.compile(r"<!-- footer:start.*?<!-- footer:end -->", re.S)
+
+
+def stamp_footer(html):
+    """Put the shared footer (footer.html) between the footer:start/end markers."""
+    footer = (HERE / "footer.html").read_text(encoding="utf-8").strip()
+    out, n = FOOTER_MARKS.subn(lambda m: footer, html, count=1)
+    assert n == 1, "footer markers not found"
+    return out
+
+
 def main():
-    template = (HERE / "menu-template.html").read_text(encoding="utf-8")
+    # Templates carry the shared footer too, so pages built from them get it.
+    template = stamp_footer((HERE / "menu-template.html").read_text(encoding="utf-8"))
     data = json.loads((HERE / "menu-locations.json").read_text(encoding="utf-8"))
+    # Hand-made opening pages and their template: refresh the footer in place.
+    for page in [HERE.parent / "_template" / "index.html"] + [HERE.parent / o["slug"] / "index.html" for o in data.get("openings", [])]:
+        if page.exists():
+            page.write_text(stamp_footer(page.read_text(encoding="utf-8")), encoding="utf-8", newline="")
+            print("footer", page.relative_to(HERE.parent.parent))
     for loc in data["locations"]:
         print("wrote", build(loc, template).relative_to(HERE.parent.parent))
     print("wrote", build_index(data).relative_to(HERE.parent.parent))

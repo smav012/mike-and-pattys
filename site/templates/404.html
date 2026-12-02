@@ -1,10 +1,23 @@
 {% extends "base.html" %}
+{% from "_deco.html" import stars %}
+{# Netlify serves this for any missing page. Old Square paths are redirected in
+   static/_redirects, so this is mostly typos and very old links. #}
 {% block main %}
-<section class="page-head">
-  <div class="wrap">
-    <h1>Page not found</h1>
-    <p class="lead">That page isn't here. Try the menu or find a location.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/menu/">Menu</a><a class="btn" href="/locations/">Locations</a></div>
+<section class="section thanks has-stars">
+  {{ stars([("right:12%;top:18%", 26, 12, "m"), ("right:6%;top:46%", 16, -10, "g!"), ("left:4%;bottom:14%", 14, 18, "m!")]) }}
+  <div class="wrap thanks-grid">
+    <div>
+      <p class="label">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">That page isn't here. It may have moved when we rebuilt the site.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
+        <a class="btn" href="/menu/">Menu</a>
+        <a class="btn" href="/locations/">Locations</a>
+      </div>
+      <p class="muted" style="margin-top:24px">Or try <a href="/catering/">Catering</a>, <a href="/rewards/">Rewards</a>, the <a href="/faq/">FAQ</a> or <a href="/contact/">Contact</a>.</p>
+    </div>
+    <img class="thanks-art" src="/brand/eggy-point.svg" alt="" width="147" height="158">
   </div>
 </section>
 {% endblock %}

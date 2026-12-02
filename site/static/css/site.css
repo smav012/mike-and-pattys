@@ -415,6 +415,14 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .quote cite { display: block; margin-top: 8px; font-style: normal; }
 .draft { border: 2px dashed currentColor; padding: 4px 12px; display: inline-block; margin-top: 16px; }
 
+/* ---- Thank-you and 404 pages ---------------------------------------------- */
+.thanks { padding: clamp(64px, 9vw, 128px) 0; }
+.thanks-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+.thanks h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-top: 12px; }
+.thanks .muted a { color: inherit; }
+.thanks-art { width: clamp(140px, 16vw, 220px); height: auto; }
+@media (max-width: 700px) { .thanks-grid { grid-template-columns: 1fr; gap: 24px; } .thanks-art { width: 130px; justify-self: end; } }
+
 /* ---- Footer ----------------------------------------------------------------- */
 .site-footer { padding: 40px 0 28px; }
 /* Pennant on the left edge, link columns on the right edge (in line with the
@@ -481,7 +489,8 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 @media (max-width: 760px) {
   .split-hero { padding-bottom: 0; }
   .split-hero-text { max-width: none; }
-  .split-hero-sando { position: relative; transform: none; display: block; width: 120%; max-width: none; margin: -8px -14% -12% auto; }
+  /* Phones: centred under the text, bleeding a little past both edges. */
+  .split-hero-sando { position: relative; left: auto; transform: none; display: block; width: 112%; max-width: none; margin: 4px 0 -10% -6%; }
 }
 /* Shop picker tiles are buttons: reset them to look like the Locations tiles.
    Six shops: three across (two on phones). */

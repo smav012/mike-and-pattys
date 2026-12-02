@@ -11,7 +11,7 @@
 </section>
 <div class="wrap faq">
   {% for f in site.faq %}
-  <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p>{% if f.link %}<p><a class="text-link" href="{{ site.links.order if f.link[1] == 'order' else f.link[1] }}"{% if f.link[1] == 'order' %} data-order data-mp-link="order"{% endif %}>{{ f.link[0] }} <svg class="icon"><use href="#i-arrow"/></svg></a></p>{% endif %}</details>
+  <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p>{% if f.link %}<p><a class="text-link" href="{{ site.links.order if f.link[1] == 'order' else f.link[1] }}"{% if f.link[1] == 'order' %} data-order data-mp-link="order" target="_blank" rel="noopener"{% endif %}>{{ f.link[0] }} <svg class="icon"><use href="#i-arrow"/></svg></a></p>{% endif %}</details>
   {% endfor %}
   <p class="muted" style="margin-top:32px">Something else? <a href="/contact/">Get in touch</a></p>
 </div>

@@ -383,6 +383,30 @@ compete with the new site in Google. In Square's site editor:
 Ordering (`/s/order`), product pages, checkout, gift cards and Rewards keep
 working as they are.
 
+**Send everything else on `order.` back to the new site.** Paste this into
+Square Online's site-wide header code (the same field the old header bar
+script used). On `order.mikeandpattys.com` it sends any page that isn't part
+of ordering (`/s/…`, `/product/…`, `/shop/…`) to the same path on
+www.mikeandpattys.com, where `_redirects` maps it to the right new page; the
+home page and the logo link go to the new home page. It checks the hostname,
+so it does nothing while the Square site is still on www: it's safe to add
+before switch day.
+
+```html
+<script>
+(function () {
+  if (location.hostname !== 'order.mikeandpattys.com') return;
+  var p = location.pathname;
+  if (/^\/(s|product|shop)(\/|$)/.test(p)) return;   // ordering, products, cart, checkout, gift cards, rewards
+  location.replace('https://www.mikeandpattys.com' + p + location.search);
+})();
+</script>
+```
+
+Then trim the header to the logo, cart and account icons (no page links), so
+the ordering pages read as part of the new site. Toast (High Street Place) has
+no equivalent: its ordering page stays Toast's.
+
 **Rollback:** point the apex and `www` back at Square's records at IONOS.
 
 ### Still open

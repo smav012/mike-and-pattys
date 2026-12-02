@@ -48,22 +48,22 @@
    Re-declared here because nothing on this host provides them.          */
 @font-face {
   font-family: "BentonSans ExtraComp";
-  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Bold_1723575496.otf") format("opentype");
+  src: url("https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Bold_1723575496.otf") format("opentype");
   font-weight: 700; font-display: swap;
 }
 @font-face {
   font-family: "BentonSans ExtraComp";
-  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf") format("opentype");
+  src: url("https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf") format("opentype");
   font-weight: 900; font-display: swap;
 }
 @font-face {
   font-family: "BentonSans Cond";
-  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20Cond%20Black_1723575496.otf") format("opentype");
+  src: url("https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20Cond%20Black_1723575496.otf") format("opentype");
   font-weight: 900; font-display: swap;
 }
 @font-face {
   font-family: "BentonSans";
-  src: url("https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf") format("opentype");
+  src: url("https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf") format("opentype");
   font-weight: 400; font-display: swap;
 }
 
@@ -398,17 +398,63 @@ h1.sr-only {
 
   </div>
 
-  <footer class="site-footer">
-    <ul class="footer-nav">
+<!-- footer:start · locations/_menu/footer.html, stamped into every page by build_menu_pages.py. Same content as the main site's footer (site/templates/base.html). Links work on today's Square site and, through its redirects, on the new site. -->
+<style>
+.mp-footer { margin-top: 3rem; padding: 2rem 0 1.5rem; border-top: 1px solid rgba(195,229,221,0.18); text-align: left; color: #C3E5DD; font-family: "BentonSans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.mp-footer a { color: inherit; }
+.mp-footer-mark { display: inline-block; }
+.mp-footer-mark img { display: block; width: 9.5rem; height: auto; transform: rotate(-6.9deg); }
+.mp-footer-email { margin: 1.75rem 0 0; }
+.mp-footer-email .t { margin: 0; font-family: "BentonSans ExtraComp", "Arial Black", sans-serif; font-weight: 900; text-transform: uppercase; font-size: 1.375rem; line-height: 1; }
+.mp-footer-email p { margin: .375rem 0 0; font-size: .9375rem; color: #A8C4BD; }
+.mp-footer-email .row { display: flex; gap: 8px; margin-top: .75rem; max-width: 24rem; }
+.mp-footer-email input[type=email] { flex: 1; min-width: 0; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; color: #C3E5DD; background: #053c34; border: 1px solid rgba(195,229,221,0.35); border-radius: 0; }
+.mp-footer-email input::placeholder { color: #A8C4BD; }
+.mp-footer-email button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 0; background: #C3E5DD; color: #074E44; font-family: "BentonSans Cond", "Arial Narrow", sans-serif; font-weight: 900; font-size: .9375rem; cursor: pointer; }
+.mp-footer-email button:hover, .mp-footer-email button:focus-visible { background: #E3B23A; }
+.mp-footer-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1rem; margin-top: 1.75rem; }
+.mp-footer-nav ul { margin: 0; padding: 0; list-style: none; }
+.mp-footer-nav a { display: inline-flex; align-items: center; min-height: 2.25rem; font-family: "BentonSans Cond", "Arial Narrow", sans-serif; font-weight: 900; font-size: .9375rem; text-decoration: none; }
+.mp-footer-nav a:hover { color: #E3B23A; }
+.mp-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(195,229,221,0.18); font-size: .8125rem; color: #A8C4BD; }
+.mp-footer-legal a:hover { color: #E3B23A; }
+.mp-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<footer class="mp-footer">
+  <a class="mp-footer-mark" href="https://www.mikeandpattys.com/" aria-label="Mike &amp; Patty's home" data-mp-link="footer_home"><img src="/assets/branding/M%26P%20Flag_Mint.svg" alt="" width="160" height="56"></a>
+  <form class="mp-footer-email" action="https://squareup.com/outreach/ng8WhH/subscribe" method="POST" target="_blank">
+    <p class="t">Get the M&amp;P email</p>
+    <p>New sandos, openings and deals.</p>
+    <div class="row">
+      <label class="mp-vh" for="mp-footer-email">Email address</label>
+      <input id="mp-footer-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
+      <input type="hidden" name="embed" value="true">
+      <button type="submit">Join</button>
+    </div>
+  </form>
+  <nav class="mp-footer-nav" aria-label="Footer">
+    <ul>
       <li><a href="https://www.mikeandpattys.com/s/order" data-mp-link="footer_menu">Menu</a></li>
       <li><a href="/" data-mp-link="footer_locations">Locations</a></li>
-      <li><a href="https://www.mikeandpattys.com/about" data-mp-link="footer_about">About</a></li>
-      <li><a href="https://www.mikeandpattys.com/contact-us" data-mp-link="footer_contact">Contact Us</a></li>
-      <li><a href="https://gotlanded.com/jobs/c/jdam-llc-m-a-brands/FeBo?random_seed=0.9416227488663256&keywords=&location=&keywords_responsive=&utm_medium=qr_code" data-mp-link="footer_careers">Careers</a></li>
-      <li><a href="https://www.mikeandpattys.com/faq" data-mp-link="footer_faq">FAQ</a></li>
-      <li><a href="https://www.instagram.com/mikeandpattys" data-mp-link="instagram">Instagram</a></li>
+      <li><a href="https://www.mikeandpattys.com/catering" data-mp-link="footer_catering">Catering</a></li>
+      <li><a href="https://www.mikeandpattys.com/loyalty-program" data-mp-link="footer_rewards">Rewards</a></li>
     </ul>
-  </footer>
+    <ul>
+      <li><a href="https://squareup.com/gift/MLFN6KEBSCFV2/order" data-mp-link="footer_gift_cards">Gift cards</a></li>
+      <li><a href="https://www.mikeandpattys.com/shop/merch/57" data-mp-link="footer_merch">Merch</a></li>
+      <li><a href="https://www.instagram.com/mikeandpattys" data-mp-link="footer_instagram">Instagram</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://www.mikeandpattys.com/about" data-mp-link="footer_about">About</a></li>
+      <li><a href="https://www.mikeandpattys.com/brandcollabsandpress" data-mp-link="footer_press">Press</a></li>
+      <li><a href="https://www.mikeandpattys.com/faq" data-mp-link="footer_faq">FAQ</a></li>
+      <li><a href="https://www.mikeandpattys.com/contact-us" data-mp-link="footer_contact">Contact</a></li>
+      <li><a href="https://gotlanded.com/jobs/c/jdam-llc-m-a-brands" data-mp-link="footer_careers">Careers</a></li>
+    </ul>
+  </nav>
+  <p class="mp-footer-legal"><span>© 2026 Mike &amp; Patty's · Breakfast &amp; lunch since 2008</span> <span>Branding &amp; design by <a href="https://seena.design">Seena</a></span></p>
+</footer>
+<!-- footer:end -->
 
 </main>
 

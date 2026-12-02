@@ -216,6 +216,8 @@ def main():
         ("faq/index.html", "faq.html", {"page": "faq", "title": "FAQ"}),
         ("contact/index.html", "contact.html", {"page": "contact", "title": "Contact"}),
         ("thanks/index.html", "thanks.html", {"page": "thanks", "title": "Thanks"}),
+        ("thanks/catering/index.html", "thanks.html", {"page": "thanks", "title": "Request sent", "kind": "catering"}),
+        ("thanks/contact/index.html", "thanks.html", {"page": "thanks", "title": "Message sent", "kind": "contact"}),
         ("404.html", "404.html", {"page": "404", "title": "Not found"}),
     ]
     for loc in locations:
@@ -236,7 +238,7 @@ def main():
         print("wrote", dest)
 
     # Sitemap + robots. The preview disallows crawling; the live site lists every page.
-    urls = ["/" + d.removesuffix("index.html") for d, _, _ in pages if d not in ("404.html", "thanks/index.html")]
+    urls = ["/" + d.removesuffix("index.html") for d, _, _ in pages if d != "404.html" and not d.startswith("thanks/")]
     sitemap = "".join(f"  <url><loc>{ORIGIN}{u}</loc></url>\n" for u in urls)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + sitemap + "</urlset>\n", encoding="utf-8")

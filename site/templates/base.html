@@ -74,7 +74,7 @@
       <summary class="icon-btn" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></summary>
       <div class="menu-panel">
         {% for label, href, key in nav %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
-        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
+        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
       </div>
     </details>
     <a class="logo" href="/">
@@ -83,8 +83,8 @@
     <div class="actions">
       <a class="icon-btn hide-sm" href="/locations/" aria-label="Locations"><svg class="icon"><use href="#i-pin"/></svg></a>
       <a class="icon-btn hide-sm" href="{{ site.links.rewards_check }}" aria-label="Rewards account" data-mp-link="loyalty_check"><svg class="icon"><use href="#i-user"/></svg></a>
-      <a class="icon-btn" href="{{ site.links.order }}" aria-label="Order online" data-order data-mp-link="order"><svg class="icon"><use href="#i-bag"/></svg></a>
-      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
+      <a class="icon-btn" href="{{ site.links.order }}" aria-label="Order online" data-order data-mp-link="order" target="_blank" rel="noopener"><svg class="icon"><use href="#i-bag"/></svg></a>
+      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
     </div>
   </div>
 </header>
@@ -95,7 +95,7 @@
 
 {% from "_deco.html" import stars, email_form %}
 <footer class="site-footer theme-green has-stars">
-  {{ stars([("left:calc(var(--gutter) + 12rem);top:22%", 16, 14, "m!"), ("left:calc(var(--gutter) + 10rem);top:58%", 11, -12, "t!")]) }}
+  {{ stars([("left:calc(var(--gutter) + 11.75rem);top:30px", 16, 14, "m!")]) }}{# one star by the pennant tip, clear of the email box #}
   <div class="wrap">
     <div class="footer-brand">
       <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="436" height="153"></a>
