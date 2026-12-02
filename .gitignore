@@ -19,3 +19,7 @@ node_modules/
 __pycache__/
 brand/qr/**/*-check.png
 site/dist/
+M&P_Smiley.png
+M&P_Smiley.svg
+site/static/og/favicon_dark.ico
+site/static/og/icon.png
