@@ -213,7 +213,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .tile-art { overflow: hidden; }
 /* Every icon fits the same 8 x 6.5rem box (aspect kept), so tall marks (Bay's
    lamppost) and wide ones (Logan's plane) read at a similar weight. */
-.tile-art .shop-icon { display: block; width: 6.5rem; height: 5.25rem; max-width: 100%; object-fit: contain; }
+.tile-art .shop-icon { display: block; width: 6.5rem; height: 5.25rem; max-width: 100%; object-fit: contain; overflow: visible; }   /* HSP's disc runs a hair past its artboard */
 /* Column so the open/closed line (or hours) sits on the card's bottom edge,
    level across a row even when names wrap to two lines. */
 .tile-text { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 20px 24px; text-align: center; }
@@ -444,8 +444,8 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .split-hero .lead { max-width: 26rem; }   /* only the headline runs over the sandwich */
 /* Home: no lead line, so a taller band and a slightly smaller sandwich show more of it. */
 @media (min-width: 761px) {
-  .home-hero { padding: clamp(56px, 7vw, 104px) 0; }
-  .home-hero .split-hero-sando { width: min(56vw, 840px); transform: translateY(-50%); }
+  .home-hero { padding: clamp(80px, 9vw, 140px) 0; }
+  .home-hero .split-hero-sando { width: min(60vw, 920px); transform: translateY(-50%); }
 }
 .split-hero .t-hero .accent { display: block; color: var(--mustard); }
 .split-hero-sando { position: absolute; left: 52%; top: 50%; transform: translateY(-48%); width: min(62vw, 920px); height: auto; pointer-events: none; z-index: 0; }

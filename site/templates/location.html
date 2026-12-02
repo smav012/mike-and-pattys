@@ -17,7 +17,7 @@
       <div class="btn-row">
         {% if loc.order_url %}<a class="btn btn-primary" href="{{ loc.order_url }}" data-mp-link="order">Order from {{ loc.name }}</a>{% endif %}
         {% if loc.partner_order %}<a class="btn" href="{{ loc.partner_order.url }}" data-mp-link="partner_menu">{{ loc.partner_order.label }}</a>{% endif %}
-        <a class="btn btn-star" href="{{ site.links.rewards }}" data-mp-link="loyalty"><span class="star" aria-hidden="true">★</span> Join Rewards</a>
+        {% if loc.rewards != false %}<a class="btn btn-star" href="{{ site.links.rewards }}" data-mp-link="loyalty"><span class="star" aria-hidden="true">★</span> Join Rewards</a>{% endif %}{# HSP: Toast, no Square Rewards #}
       </div>
     </div>
     {% if loc.photo %}<img src="{{ loc.photo }}" width="720" height="540" alt="Mike &amp; Patty's {{ loc.name }} storefront">{% endif %}

@@ -132,6 +132,8 @@
         ]
       ],
       "order_url": "https://order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp",
+      "rewards": false,
+      "_rewards": "No Rewards button: HSP orders on Toast, which doesn't take Square Rewards (confirmed with the team 2026-12-02).",
       "icon": {
         "file": "icons/high-street.svg",
         "box": [
@@ -139,8 +141,7 @@
           284,
           345
         ]
-      },
-      "todo": "Ordering is on Toast — confirm Square Rewards points apply to Toast orders."
+      }
     },
     {
       "slug": "bow-market",

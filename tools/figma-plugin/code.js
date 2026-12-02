@@ -1215,6 +1215,46 @@ async function lexEvenType() {
     + (report.errors.length ? ` — ${report.errors.length} error(s), see console` : ''));
 }
 
+// FHB print menu (back): the catering panel's text. The panel, QR tile and QR
+// code were placed by hand-run script; this only ADDS text layers inside the
+// "Catering QR panel" group. Copy matches the website's catering hero.
+async function fhbCateringText() {
+  const page = figma.root.children.find(p => p.name === 'FHB');
+  await figma.setCurrentPageAsync(page);   // new text is created on the current page
+  const back = page.findOne(n => n.type === 'FRAME' && n.name === 'FHB PRINT MENU_BACK');
+  const grp = back && back.findOne(n => n.name === 'Catering QR panel');
+  if (!grp) return figma.closePlugin('Catering QR panel not found on FHB PRINT MENU_BACK');
+  if (grp.findOne(n => n.type === 'TEXT')) return figma.closePlugin('The catering panel already has text: nothing added');
+  const MINT = { r: 195 / 255, g: 229 / 255, b: 221 / 255 }, MUSTARD = { r: 227 / 255, g: 178 / 255, b: 58 / 255 };
+  const fonts = { head: { family: 'BentonSans ExtraComp Black', style: 'Regular' }, label: { family: 'BentonSans Cond Bold', style: 'Regular' }, body: { family: 'BentonSans Cond Regular', style: 'Regular' } };
+  for (const f of Object.values(fonts)) await figma.loadFontAsync(f);
+  const X = grp.x + 34, W = 318, tile = grp.findOne(n => n.name === 'QR tile');
+  function text(chars, font, size, color, x, y, w, align) {
+    const t = figma.createText(); t.fontName = font; t.fontSize = size; t.characters = chars;
+    t.fills = [{ type: 'SOLID', color }];
+    if (w) { t.textAutoResize = 'HEIGHT'; t.resize(w, t.height); } else t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    if (align) t.textAlignHorizontal = align;
+    t.x = x; t.y = y; grp.appendChild(t); return t;
+  }
+  let y = grp.y + 34;
+  const label = text('CATERING', fonts.label, 11, MUSTARD, X, y); label.letterSpacing = { unit: 'PERCENT', value: 4 }; label.name = 'Label';
+  y += label.height + 8;
+  const head = text("BRING THE CREW.\nWE'LL BRING THE FOOD.", fonts.head, 36, MINT, X, y, W);
+  head.lineHeight = { unit: 'PERCENT', value: 92 }; head.name = 'Headline';
+  head.setRangeFills(16, head.characters.length, [{ type: 'SOLID', color: MUSTARD }]);   // second line in mustard, as on the site
+  y += head.height + 12;
+  const lead = text('Breakfast & Lunch for a crowd, picked up or delivered. Order at least 48 hours ahead.', fonts.body, 12, MINT, X, y, 290);
+  lead.lineHeight = { unit: 'PERCENT', value: 130 }; lead.name = 'Lead';
+  // under the QR tile
+  const tx = grp.x + tile.x, ty = grp.y + tile.y + tile.height + 12, tw = tile.width;
+  const scan = text('SCAN TO START YOUR ORDER', fonts.label, 10, MINT, tx - 10, ty, tw + 20, 'CENTER'); scan.name = 'Scan';
+  const url = text('mikeandpattys.com/catering', fonts.body, 10, MINT, tx - 10, ty + scan.height + 2, tw + 20, 'CENTER'); url.name = 'URL';
+  url.opacity = 0.8;
+  const bottom = Math.max(lead.y + lead.height, url.y + url.height);
+  const over = bottom > grp.y + grp.height - 16;
+  figma.closePlugin('Catering panel text added' + (over ? ' — text runs close to the panel bottom, check spacing' : ''));
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));

@@ -72,6 +72,10 @@
     {
       "name": "15. LEX register + print: even text sizes (makes copies, originals untouched)",
       "command": "lexEvenType"
+    },
+    {
+      "name": "16. FHB print back: add catering panel text (adds text only)",
+      "command": "fhbCateringText"
     }
   ]
 }

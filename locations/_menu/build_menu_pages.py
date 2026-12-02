@@ -32,7 +32,9 @@ def clean_svg(path, cls, label=None):
     s = s.replace('fill="white"', 'fill="currentColor"')            # one-colour partner logos (Hotbox)
     s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
-    s = s.replace("<svg ", f'<svg class="{cls}" {aria} ', 1)
+    # Some exports draw a hair past their artboard (HSP's disc reaches -1.4 and 136.1
+    # on a 0-136 box); let them show instead of being shaved flat at the edges.
+    s = s.replace("<svg ", f'<svg class="{cls}" {aria} overflow="visible" ', 1)
     return s.strip()
 
 
@@ -114,6 +116,10 @@ def build(loc, template):
     out = template
     out = out.replace("{{ORDER_BLOCK}}", order_block(loc))
     out = out.replace("{{SITE_PAGE}}", site_page_block(loc))
+    if loc.get("rewards") is False:  # e.g. High Street Place: orders on Toast, no Square Rewards
+        out, n = re.subn(r'\n    <a class="btn btn-rewards".*?</a>\n', "\n", out, count=1, flags=re.S)
+        assert n == 1, "rewards button not found"
+        out = out.replace("Menu &amp; Rewards</title>", "Menu</title>")
     if loc.get("faves") is False:   # e.g. Logan: airport menu/prices unconfirmed
         out, n = re.subn(r'\n  <section class="faves".*?</section>\n', "\n", out, count=1, flags=re.S)
         assert n == 1, "faves section not found"
