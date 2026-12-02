@@ -1,0 +1,62 @@
+{
+  "faq": [
+    {
+      "question": "How far in advance should I place my catering order?",
+      "answer": "All catering orders must be placed at least 48 hours in advance.",
+      "add_catering_email": false
+    },
+    {
+      "question": "Do you offer catering pickup and delivery?",
+      "answer": "Yes! We offer both pickup and delivery. Delivery availability and fees may vary depending on your location.",
+      "add_catering_email": false
+    },
+    {
+      "question": "Is there a minimum order for catering?",
+      "answer": "Yes! Catering orders require a minimum of 10 items.",
+      "add_catering_email": false
+    },
+    {
+      "question": "Do you accommodate dietary restrictions?",
+      "answer": "Absolutely! We offer vegetarian, vegan, and gluten-free options. Let us know what you need in the notes on your request.",
+      "add_catering_email": false
+    },
+    {
+      "question": "Can I modify or cancel my catering order?",
+      "answer": "Yes! Changes or cancellations must be requested at least 48 hours before your scheduled event. Please email us for assistance at",
+      "add_catering_email": true
+    },
+    {
+      "question": "How can I contact your catering team?",
+      "answer": "Have questions or need a hand? Our team will get back to you as soon as possible. Email us at",
+      "add_catering_email": true
+    }
+  ],
+  "item_groups": [
+    {
+      "title": "Sandos",
+      "items": [
+        "Fancy",
+        "Breakfast Grilled Crack",
+        "Mission Breakfast Burrito",
+        "Classic",
+        "Carolina Caviar",
+        "Baller",
+        "McLustin"
+      ]
+    },
+    {
+      "title": "Vegan",
+      "items": [
+        "Vegan Breakfast Burrito",
+        "Vegan Classic"
+      ]
+    },
+    {
+      "title": "Sides",
+      "items": [
+        "Hash Brown",
+        "Loaded Hash Brown"
+      ]
+    }
+  ]
+}

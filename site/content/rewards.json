@@ -1,0 +1,23 @@
+{
+  "title": "Join the Mike & Patty's family",
+  "lead": "Become a member of our loyalty program and enjoy exclusive perks and rewards.",
+  "perks": [
+    {
+      "title": "Earn as you go",
+      "text": "1 point for every $1 you spend."
+    },
+    {
+      "title": "Redeem from 50 points",
+      "text": "Start with a hash brown or a chocolate chunk cookie, and work up to a full sandwich: Classic, Carolina Caviar, Fancy and more."
+    },
+    {
+      "title": "Exclusive offers",
+      "text": "Get early access to special deals and promotions."
+    },
+    {
+      "title": "Birthday rewards",
+      "text": "Enjoy a special treat on your birthday."
+    }
+  ],
+  "fine_print": "Takes a minute. You'll finish signing up on Square, our rewards partner."
+}

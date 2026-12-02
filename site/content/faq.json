@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "question": "What are the hours and locations of Mike & Patty's?",
+      "answer": "Mike & Patty's has several locations including Bay Village, High Street, Jamaica Plain, Lexington, Logan Airport, Newton at Flourhouse Bakery and Somerville. Each location may have different operating hours.",
+      "link_text": "See every location's hours",
+      "link_url": "/locations/"
+    },
+    {
+      "question": "What type of food does Mike & Patty's serve?",
+      "answer": "We specialize in All Day sandwiches. Our menu features items like the “Fancy” (Vital Farms pasture-raised fried eggs, bacon, cheddar cheese, avocado, red onions and house mayo on our toasted Flourhouse multigrain), and various other unique sandwich options.",
+      "link_text": "See the menu",
+      "link_url": "/menu/"
+    },
+    {
+      "question": "Can I order online from Mike & Patty's?",
+      "answer": "Yes, you can order online. We have a convenient online ordering system for each of our locations.",
+      "link_text": "Order online",
+      "link_url": "order"
+    },
+    {
+      "question": "Does Mike & Patty's offer a kids menu?",
+      "answer": "Yes, we have a kids menu which includes options like a Kids Grilled Cheese and a Kids Happy Meal that comes with a sandwich, drink, and an adventure book.",
+      "link_text": "",
+      "link_url": ""
+    },
+    {
+      "question": "Are there vegan options available at Mike & Patty's?",
+      "answer": "Yes, we have two vegan options available. We have our Vegan Breakfast Burrito that features vegan scrambled eggs, vegan Gouda, golden hash brown, avocado, pico de gallo, roasted poblano, salsa verde and salsa roja on a supersized flour tortilla. We also have our Classic that can be made vegan when ordering online or in-store. We can accommodate vegans with our Classic sandwich by substituting the eggs and cheese with our vegan alternatives.",
+      "link_text": "",
+      "link_url": ""
+    },
+    {
+      "question": "What is the history behind Mike & Patty's?",
+      "answer": "The original location in Bay Village was started in 2008, and it has since grown into a well-known breakfast and sandwich shop in Boston.",
+      "link_text": "Our story",
+      "link_url": "/about/"
+    },
+    {
+      "question": "How do Rewards work?",
+      "answer": "You earn 1 point for every $1 you spend. Rewards start at 50 points, with a hash brown or a chocolate chunk cookie, and go up to a full sandwich.",
+      "link_text": "Join Rewards",
+      "link_url": "/rewards/"
+    },
+    {
+      "question": "How far ahead do I need to order catering?",
+      "answer": "We require catering orders to be placed 48 hours in advance.",
+      "link_text": "Plan a catering order",
+      "link_url": "/catering/"
+    }
+  ]
+}

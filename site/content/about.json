@@ -1,0 +1,27 @@
+{
+  "lead": "Mention “breakfast sandwiches” in Boston, and a hungry sandwich seeker will likely be pointed in the direction of one of our Mike & Patty’s locations.",
+  "paragraphs": [
+    "The original Mike & Patty’s location in Bay Village was started in 2008 by two friends that worked together at South End Formaggio, Patty & Mike. Ania Zaroda and Michael Gurevich became the new owners on New Year’s Eve of 2012, which marked the beginning of what is now a growing hospitality management group with multiple craft-casual brands.",
+    "The original location is only 175 square feet. We believe it's the smallest eatery in the City of Boston. We specialize in breakfast sandwiches, and love to serve quality and satisfying food to anyone with an appetite."
+  ],
+  "sisters": [
+    {
+      "name": "Mike & Patty's",
+      "line": "Awarded Boston Magazine's Best of 2022",
+      "url": "",
+      "link_text": ""
+    },
+    {
+      "name": "Hot Box",
+      "line": "South Shore bar pizza and North Shore roast beef",
+      "url": "https://www.eathotbox.com/",
+      "link_text": "Order from Hot Box"
+    },
+    {
+      "name": "Flourhouse Bakery",
+      "line": "Breads and pastries made daily",
+      "url": "https://www.flourhousebakery.com/#38",
+      "link_text": "See the Flourhouse menu"
+    }
+  ]
+}

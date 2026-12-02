@@ -1,0 +1,74 @@
+{
+  "press": [
+    {
+      "outlet": "Eater Boston",
+      "title": "Once a Tiny Sandwich Shop, Mike & Patty’s Expands Again With a Newton Bakery",
+      "url": ""
+    },
+    {
+      "outlet": "Boston.com",
+      "title": "Mike & Patty's brings its breakfast sandwiches to Somerville",
+      "url": ""
+    },
+    {
+      "outlet": "Eater Boston",
+      "title": "Outstanding Breakfast Sandwiches Around Boston",
+      "url": ""
+    },
+    {
+      "outlet": "Food Network",
+      "title": "50 States of Breakfast Sandwiches",
+      "url": ""
+    },
+    {
+      "outlet": "Time Out Boston",
+      "title": "Best Sandwich Shops in Boston 2022",
+      "url": ""
+    },
+    {
+      "outlet": "Eater Boston",
+      "title": "Sandwich Spot Mike & Patty’s Plans Big Jamaica Plain Expansion",
+      "url": ""
+    },
+    {
+      "outlet": "Boston Magazine",
+      "title": "The 17 Best Sandwiches in Boston Right Now",
+      "url": ""
+    },
+    {
+      "outlet": "Yelp",
+      "title": "Top 50 Restaurants in Boston",
+      "url": "https://www.yelp.com/collection/o_x7rS3j9gBTmPDqycu4TQ/Top-Places-to-Eat-in-Boston-according-to-Yelp-Elites"
+    }
+  ],
+  "collabs": [
+    {
+      "name": "Speedwell Coffee",
+      "url": "https://speedwellcoffee.com/"
+    },
+    {
+      "name": "Vital Farms",
+      "url": "https://vitalfarms.com/"
+    },
+    {
+      "name": "Eat New School",
+      "url": "https://eatnewschool.com/"
+    },
+    {
+      "name": "Zab's Hot Sauce",
+      "url": "https://zabssauce.com/"
+    },
+    {
+      "name": "Ground Up Grain",
+      "url": "https://groundupgrain.com/"
+    },
+    {
+      "name": "Isigny Ste Mère",
+      "url": "https://www.isigny-ste-mere.com/en/"
+    },
+    {
+      "name": "Fermín Ibérico",
+      "url": "https://www.ferminiberico.us/"
+    }
+  ]
+}

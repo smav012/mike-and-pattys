@@ -1,0 +1,123 @@
+# Pages CMS (https://pagescms.org): copy editing for mikeandpattys.com.
+# Each entry is one JSON file in site/content/. Saving commits to the repo;
+# Netlify rebuilds and the change is live in about a minute.
+# Settings that aren't copy (analytics, Square links, contact addresses) stay in
+# site/data/site.json, outside the CMS. Locations and the menu are not here:
+# locations come from locations/_menu/menu-locations.json (shared with the QR
+# pages) and the menu syncs nightly from Square.
+
+content:
+  - name: faq
+    label: FAQ page
+    type: file
+    path: site/content/faq.json
+    format: json
+    fields:
+      - name: items
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+          - { name: link_text, label: Link text (optional), type: string }
+          - name: link_url
+            label: Link (optional)
+            type: string
+            description: 'A page like /menu/ or a full https:// address. Type "order" for the online ordering page.'
+
+  - name: catering
+    label: Catering page
+    type: file
+    path: site/content/catering.json
+    format: json
+    fields:
+      - name: item_groups
+        label: Items on the request form
+        description: Each item gets a quantity box. The name is what the team sees in the request email.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Group, type: string, required: true }
+          - { name: items, label: Items, type: string, list: true }
+      - name: faq
+        label: Catering FAQ
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+          - name: add_catering_email
+            label: End the answer with the catering email address
+            type: boolean
+
+  - name: rewards
+    label: Rewards page
+    type: file
+    path: site/content/rewards.json
+    format: json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: lead, label: Intro, type: text }
+      - name: perks
+        label: Perks
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Perk, type: string, required: true }
+          - { name: text, label: Description, type: text }
+      - { name: fine_print, label: Small print under the buttons, type: text }
+
+  - name: reviews
+    label: Home page reviews
+    type: file
+    path: site/content/reviews.json
+    format: json
+    fields:
+      - name: reviews
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: quote, label: Quote, type: text, required: true }
+
+  - name: press
+    label: Press & collabs page
+    type: file
+    path: site/content/press.json
+    format: json
+    fields:
+      - name: press
+        label: Press
+        type: object
+        list: true
+        fields:
+          - { name: outlet, label: Outlet, type: string, required: true }
+          - { name: title, label: Headline, type: string, required: true }
+          - { name: url, label: Link to the article (optional), type: string }
+      - name: collabs
+        label: Collabs
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: url, label: Website, type: string }
+
+  - name: about
+    label: About page
+    type: file
+    path: site/content/about.json
+    format: json
+    fields:
+      - { name: lead, label: Intro, type: text }
+      - { name: paragraphs, label: Story paragraphs, type: text, list: true }
+      - name: sisters
+        label: Sister concepts
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: line, label: One-liner, type: string }
+          - { name: url, label: Link (optional), type: string }
+          - { name: link_text, label: Link text, type: string }

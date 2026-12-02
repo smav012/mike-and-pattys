@@ -90,8 +90,36 @@ ORIGIN = "https://www.mikeandpattys.com"
 LIVE_URLS = {"https://www.mikeandpattys.com", "https://mikeandpattys.com"}
 
 
+def load_content(site):
+    """Page copy edited in Pages CMS (site/content/*.json, fields in .pages.yml at
+    the repo root), reshaped into what the templates expect."""
+    c = {p.stem: load(p) for p in (HERE / "content").glob("*.json")}
+    blank = lambda v: not str(v or "").strip()
+    faq = c.get("faq", {}).get("items", [])
+    site["faq"] = [{"q": f["question"], "a": f["answer"],
+                    **({} if blank(f.get("link_text")) or blank(f.get("link_url")) else {"link": [f["link_text"], f["link_url"]]})}
+                   for f in faq]
+    cat = c.get("catering", {})
+    site["catering_faq"] = [{"q": f["question"], "a": f["answer"], "email": bool(f.get("add_catering_email"))} for f in cat.get("faq", [])]
+    site["catering_items"] = {"groups": [{"title": g["title"], "items": [i for i in g.get("items", []) if not blank(i)]}
+                                         for g in cat.get("item_groups", [])]}
+    r = c.get("rewards", {})
+    site["rewards"] = {"title": r.get("title", ""), "lead": r.get("lead", ""), "fine": r.get("fine_print", ""),
+                       "perks": [[p["title"], p["text"]] for p in r.get("perks", [])]}
+    site["reviews"] = {"items": c.get("reviews", {}).get("reviews", [])}
+    pr = c.get("press", {})
+    site["press"] = [{k: v for k, v in p.items() if not (k == "url" and blank(v))} for p in pr.get("press", [])]
+    site["collabs"] = pr.get("collabs", [])
+    a = c.get("about", {})
+    site["about"] = {"lead": a.get("lead", ""), "paragraphs": [p for p in a.get("paragraphs", []) if not blank(p)],
+                     "sisters": [{"name": s["name"], "line": s["line"],
+                                  **({} if blank(s.get("url")) else {"url": s["url"], "link": s.get("link_text") or s["url"]})}
+                                 for s in a.get("sisters", [])]}
+    return site
+
+
 def main():
-    site = load(HERE / "data" / "site.json")
+    site = load_content(load(HERE / "data" / "site.json"))
     full_menu = load(HERE / "data" / "menu.json")
     core_min = load(HERE / "data" / "menu-rules.json").get("core_min_shops", 3)
 
