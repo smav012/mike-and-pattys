@@ -14,6 +14,8 @@
 //                   only send to the Resend account's own address)
 //   CATERING_TO     optional. Default: catering@mikeandpattys.com (commas for several)
 //   CONTACT_TO      optional. Default: team@mikeandpattys.com
+//   BCC             optional. Blind-copied on every email the site sends (for
+//                   testing/QA; commas for several). Remove when done.
 //
 // A failed email is logged (Netlify -> Logs -> Functions) but never blocks the
 // submission: it is still saved in Netlify -> Forms either way.
@@ -22,6 +24,8 @@ import { cateringTeam, cateringCustomer, contactTeam } from './lib/emails.mjs';
 const list = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 
 async function send(msg) {
+  const bcc = list(process.env.BCC);
+  if (bcc.length) msg = { ...msg, bcc };
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

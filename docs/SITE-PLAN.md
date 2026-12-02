@@ -233,7 +233,8 @@ Setup, once:
 2. Resend → API Keys → create one with "Sending access".
 3. Netlify → Site configuration → Environment variables: `RESEND_API_KEY`.
    Optional: `CATERING_TO` / `CONTACT_TO` (comma-separated) to send the team
-   emails somewhere other than catering@ / team@.
+   emails somewhere other than catering@ / team@. `BCC` blind-copies an
+   address on every email the site sends, for testing; remove it after QA.
 4. Redeploy, then send one test catering request with your own email.
    Netlify → Logs → Functions → `submission-created` shows "Sent … email"
    or the Resend error.
