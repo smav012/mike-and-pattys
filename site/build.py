@@ -148,13 +148,34 @@ def main():
     # site's primary domain). The preview keeps noindex; the live site drops it,
     # gets canonical links and a sitemap, with nothing to remember on switch day.
     live = os.environ.get("URL", "").rstrip("/") in LIVE_URLS
+    # Link previews need absolute URLs: the domain this build is for (the
+    # Netlify preview, or the real domain once it's live).
+    site_url = ORIGIN if live else (os.environ.get("URL") or ORIGIN).rstrip("/")
+    # Icons and the share image: a head tag is added only when its file exists
+    # in static/, so designs can be dropped in one at a time. The share image's
+    # value is a content hash, so a new design isn't served from old caches.
+    st = HERE / "static"
+    def has(p): return (st / p).exists()
+    icons = {"ico": has("favicon.ico"), "svg": has("icon.svg"), "apple": has("apple-touch-icon.png"),
+             "manifest": has("icon-192.png") and has("icon-512.png"),
+             "share": hashlib.sha1((st / "og/share.png").read_bytes()).hexdigest()[:8] if has("og/share.png") else None}
     common = dict(site=site, locations=locations, openings=raw.get("openings", []),
                   menu=menu, faves=faves, css_v=css_v, pickup=pickup,
-                  square_base=rules["square"]["base"], live=live, origin=ORIGIN)
+                  square_base=rules["square"]["base"], live=live, origin=ORIGIN,
+                  site_url=site_url, icons=icons)
 
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(HERE / "static", DIST)
+    if icons["manifest"]:
+        # Android home-screen icon + name; uses the 192 and 512 PNGs (and a
+        # maskable 512 if one is added).
+        ims = [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+               {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]
+        if has("icon-maskable-512.png"):
+            ims.append({"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"})
+        (DIST / "site.webmanifest").write_text(json.dumps({"name": "Mike & Patty's", "short_name": "Mike & Patty's",
+            "icons": ims, "theme_color": "#074E44", "background_color": "#074E44", "display": "browser", "start_url": "/"}, indent=2), encoding="utf-8")
 
     pages = [
         ("index.html", "home.html", {"page": "home", "title": None}),

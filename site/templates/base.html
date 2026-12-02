@@ -3,11 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title %}{{ title }} · Mike &amp; Patty's{% else %}Mike &amp; Patty's · Boston's favorite sandwich spot since 2008{% endif %}</title>
+{% set page_title %}{% if title %}{{ title }} · Mike &amp; Patty's{% else %}Mike &amp; Patty's · Boston's favorite sandwich spot since 2008{% endif %}{% endset %}
+<title>{{ page_title }}</title>
 <meta name="description" content="{% block description %}Breakfast sandwiches on house-made bread at seven Boston-area shops. Order ahead, find a location or book catering.{% endblock %}">
+{# Link previews (Facebook, Instagram DMs, iMessage, Slack, LinkedIn, X). Every page
+   shares one image, static/og/share.png (1200 x 630); site_url is the domain the
+   build is for (preview or live), since these need absolute URLs. #}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mike &amp; Patty's">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ site_url }}{{ path }}">
+{% if icons.share %}<meta property="og:image" content="{{ site_url }}/og/share.png?v={{ icons.share }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mike &amp; Patty's breakfast sandwiches">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+{# Icons: each tag is added only once its file is in static/ (build.py: icons). #}
+{% if icons.ico %}<link rel="icon" href="/favicon.ico" sizes="32x32">{% else %}<link rel="icon" type="image/png" href="/favicon.png">{% endif %}
+{% if icons.svg %}<link rel="icon" href="/icon.svg" type="image/svg+xml">{% endif %}
+{% if icons.apple %}<link rel="apple-touch-icon" href="/apple-touch-icon.png">{% endif %}
+{% if icons.manifest %}<link rel="manifest" href="/site.webmanifest">{% endif %}
+<meta name="theme-color" content="#074E44">
 {# Preview builds stay out of Google; the live build (build.py: live) gets a canonical link instead. #}
 {% if live %}<link rel="canonical" href="{{ origin }}{{ path }}">{% else %}<meta name="robots" content="noindex">{% endif %}
-<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
 <script>
