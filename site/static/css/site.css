@@ -317,7 +317,50 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .panel p { margin: 0; max-width: 28rem; }
 .panel .btn { justify-self: start; margin-top: 8px; }
 .panel .art { position: absolute; right: -.5rem; bottom: -1rem; width: 12rem; opacity: 1; }
-@media (max-width: 760px) { .pair { grid-template-columns: 1fr; } .panel .art { width: 8rem; } }
+.panel .art.art-flag { width: 7rem; right: .5rem; }   /* Rewards: the flag Eggy, taller than he is wide */
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr; } .panel .art { width: 8rem; } .panel .art.art-flag { width: 6.5rem; } }
+
+/* Gift cards, the third panel on the home page: three across on desktop; in
+   between it takes the whole row under the other two, cards on the right;
+   on phones the cards sit under the button. The cards are two <img>s, the
+   front one in a span so its shine can be clipped to the card. */
+.pair.trio .gift-panel { grid-column: 1 / -1; padding-right: calc(clamp(12rem, 24vw, 16rem) + 6rem); }
+.gift-art { position: absolute; right: clamp(24px, 5vw, 72px); top: 50%; translate: 0 -46%; width: clamp(12rem, 24vw, 16rem); aspect-ratio: 8 / 5; display: block; transform-origin: 50% 100%; }
+.gift-card { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 4.375% / 7%; box-shadow: 0 10px 24px rgba(2, 38, 32, .5); }
+.gift-card img { display: block; width: 100%; height: 100%; }
+.gift-back { transform: translate(-30%, -14%) rotate(-12deg); }
+/* The front card is green on green: a thin mint rim keeps its edge. */
+.gift-front { transform: rotate(5deg); overflow: hidden; box-shadow: 0 0 0 1px rgba(195, 229, 221, .45), 0 10px 24px rgba(2, 38, 32, .5); }
+.gift-front::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, 0) 62%) no-repeat;
+  background-size: 260% 100%; background-position: 130% 0;
+}
+@media (min-width: 1141px) {
+  .pair.trio { grid-template-columns: repeat(3, 1fr); }
+  .pair.trio .gift-panel { grid-column: auto; padding-right: clamp(32px, 4vw, 56px); }
+  /* Room under the button for the art (the Catering Eggy and the cards). */
+  .pair.trio .panel:has(.art), .pair.trio .gift-panel { padding-bottom: 11.5rem; }
+  .pair.trio .panel .art { width: 10.5rem; }
+  .pair.trio .panel .art-flag { width: 8.5rem; }
+  .gift-art { top: auto; bottom: 44px; translate: none; width: 12.5rem; right: 36px; }
+}
+@media (max-width: 760px) {
+  .pair.trio .gift-panel { padding-right: clamp(32px, 4vw, 56px); padding-bottom: 12rem; }
+  .gift-art { top: auto; bottom: 36px; translate: none; width: 11.5rem; right: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-card { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s ease; }
+  @keyframes mp-shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+  /* Phones: one shine when the cards come into view (with the mascots' bob). */
+  @media (hover: none) { .gift-art.bob .gift-front::after { animation: mp-shine 1.1s ease .5s 1 both; } }
+  /* Desktop: hovering anywhere on the panel fans the cards and runs the shine. */
+  @media (hover: hover) {
+    .gift-panel:hover .gift-front, .gift-panel:focus-within .gift-front { transform: translateY(-6px) rotate(1deg) scale(1.04); box-shadow: 0 0 0 1px rgba(195, 229, 221, .45), 0 18px 32px rgba(2, 38, 32, .55); }
+    .gift-panel:hover .gift-back, .gift-panel:focus-within .gift-back { transform: translate(-40%, -24%) rotate(-19deg); }
+    .gift-panel:hover .gift-front::after, .gift-panel:focus-within .gift-front::after { animation: mp-shine .9s ease .05s 1 both; }
+  }
+}
 
 /* Rewards: no card. A full-width green band with the REWARDS lockup and
    sign-up on the left, Flag Eggy among the stars on the right, then the perks

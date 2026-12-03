@@ -307,7 +307,7 @@
         if (e.isIntersecting) { e.target.classList.add('bob'); bob.unobserve(e.target); }
       });
     }, { threshold: 0.6 });
-    [].forEach.call(document.querySelectorAll('.panel .art, .rw-eggy, .thanks-art'), function (el) { bob.observe(el); });
+    [].forEach.call(document.querySelectorAll('.panel .art, .gift-art, .rw-eggy, .thanks-art'), function (el) { bob.observe(el); });
   }
 
   /* Hero drift: the sandwich slides at 90% of scroll speed, the faint star at 70%. */

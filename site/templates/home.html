@@ -90,7 +90,7 @@
 </section>
 
 <section class="section">
-  <div class="wrap pair">
+  <div class="wrap pair trio">
     <div class="panel theme-green">
       {{ stars([("right:9%;top:6%", 20, 10, "m"), ("right:4%;top:14%", 13, -14, "t")]) }}
       <p class="label">Catering</p>
@@ -105,6 +105,22 @@
       <h2>Join the Mike &amp; Patty's family</h2>
       <p>1 point for every $1 you spend, with rewards from 50 points and a treat on your birthday.</p>
       <a class="btn btn-primary" href="/rewards/" data-burst>Join Rewards</a>
+      <img class="art art-flag" src="/brand/eggy-flag-outline.svg" alt="" width="149" height="183" loading="lazy">
+    </div>
+    {# The two cards copy the real Square eGift designs ("M&P Star", "M&P Egg
+       Man"), drawn from the brand files by site/gift_card_art.py. The Star card
+       is in front so the flag Eggy isn't twice in a row (Rewards has him).
+       Hovering the panel fans them out and runs a shine across the front one. #}
+    <div class="panel theme-green gift-panel">
+      {{ stars([("right:8%;top:7%", 18, -10, "m"), ("right:4%;top:15%", 12, 16, "t")]) }}
+      <p class="label">Gift cards</p>
+      <h2>Give the gift of Mike &amp; Patty's</h2>
+      <p>Good eats ahead: send one to a friend or a stack to the team. Good at every Mike &amp; Patty's.</p>
+      <a class="btn btn-primary" href="/gift-cards/">Buy a gift card</a>
+      <a class="gift-art" href="/gift-cards/" tabindex="-1" aria-hidden="true">
+        <img class="gift-card gift-back" src="/brand/gift-card-eggy.svg" alt="" width="320" height="200" loading="lazy">
+        <span class="gift-card gift-front"><img src="/brand/gift-card-star.svg" alt="" width="320" height="200" loading="lazy"></span>
+      </a>
     </div>
   </div>
 </section>
