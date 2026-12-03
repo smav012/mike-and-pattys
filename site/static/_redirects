@@ -20,6 +20,7 @@
 
 # Ordering, products and checkout stay on Square at order.mikeandpattys.com
 # (set up in Square before the switch; until then these targets don't exist)
+/s/order                https://order.mikeandpattys.com/                 301
 /s/*                    https://order.mikeandpattys.com/s/:splat         301
 /product/*              https://order.mikeandpattys.com/product/:splat   301
 /shop/*                 https://order.mikeandpattys.com/shop/:splat      301

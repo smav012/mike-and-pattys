@@ -89,12 +89,12 @@ The domain is live (2026-12-01). Scan a proof on a real phone before printing.
 
 | Location | Address | Hours | Order link |
 |---|---|---|---|
-| Bay Village | 12 Church Street, Boston, MA 02116 | Every day 7:30 AM – 2 PM | `mikeandpattys.com/s/order?location=LFX8SKYCCVBZT` |
-| Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `mikeandpattys.com/s/order?location=L90YWXKZSV29C` |
-| Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `mikeandpattys.com/s/order?location=L53XBTN4HEKNC` |
+| Bay Village | 12 Church Street, Boston, MA 02116 | Every day 7:30 AM – 2 PM | `order.mikeandpattys.com/?location=LFX8SKYCCVBZT` |
+| Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `order.mikeandpattys.com/?location=L90YWXKZSV29C` |
+| Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `order.mikeandpattys.com/?location=L53XBTN4HEKNC` |
 | High Street Place | 100 High Street, Boston, MA 02110 | Mon–Fri 7 AM – 2 PM, Sat 9 AM – 3 PM, Sun closed | `order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp` (Toast) |
-| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y` |
-| Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `mikeandpattys.com/s/order?location=L7YN27ECN5BZ7` |
+| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `order.mikeandpattys.com/?location=LCTZGX9FFMH5Y` |
+| Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `order.mikeandpattys.com/?location=L7YN27ECN5BZ7` |
 
 Open questions (also as TODO comments in the generated pages):
 
@@ -193,7 +193,7 @@ to company email.)
 ### Domain
 
 Today the apex `mikeandpattys.com` is Square Online (A `199.34.228.171`) and
-ordering lives at `mikeandpattys.com/s/order?location=…`.
+ordering lives at `order.mikeandpattys.com/?location=…`.
 
 1. In Square Online, connect **`order.mikeandpattys.com`** as the site's domain
    (confirm Square supports a subdomain as primary before planning around it).
