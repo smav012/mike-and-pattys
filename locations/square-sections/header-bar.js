@@ -18,8 +18,12 @@
  * Square cannot change what this bar shows.
  *
  * Differences from the site's header, all because this is the ordering site:
- *  - the pickup strip shows Square's own pickup/delivery choice, and its
- *    button opens Square's picker;
+ *  - the pickup strip shows Square's own pickup/delivery choice. Its shop
+ *    name opens our own list of shops (like the site's), which switches shop
+ *    with Square's ?location=<id>; the pickup time, and "Delivery or a later
+ *    time" at the foot of the list, open Square's own picker (restyled).
+ *    On a first visit Square forces its "Select location" popup; we hide it
+ *    and open our list instead (PICKER below);
  *  - the bag icon is the cart (/s/cart);
  *  - Order online goes to / (on both Square sites the homepage is the
  *    ordering page);
@@ -107,6 +111,9 @@
 
   var SQ_STICKY = '.w-block-background.bg-sticky';
   function squareSticky() { return document.querySelector(SQ_STICKY); }
+  // Square's pickup/delivery popup: the location view or the time view.
+  // Neither stays in the page once closed (checked live 2026-12-03).
+  var SQ_DLG = '[role=dialog]:has(.select-location-modal,.modal__fixed-height,.fulfillment-modal__header)';
 
   // Fonts: the same files the site loads (Square's CDN), declared under names
   // of our own. Square registers these faces under longer names, and asking
@@ -143,6 +150,19 @@
     [/388 Centre/i, 'Jamaica Plain'], [/12 Church/i, 'Bay Village'], [/100 High/i, 'High Street Place'],
     [/Bow Market/i, 'Bow Market'], [/Woburn/i, 'Lexington'], [/Adams/i, 'Newton']
   ];
+  // Our shop list (PICKER below), per Square site, same order and wording as
+  // the site's pickup list (site/data). Square only loads its own list of
+  // shops when its popup opens, so ours is written out here: a new shop, or
+  // one that closes, needs a line here too. [Square location id, name, street]
+  var PICK_SHOPS = {
+    'order.mikeandpattys.com': [
+      ['L90YWXKZSV29C', 'Jamaica Plain', '388 Centre Street'],
+      ['LFX8SKYCCVBZT', 'Bay Village', '12 Church Street'],
+      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
+      ['L7YN27ECN5BZ7', 'Lexington', '317 Woburn Street'],
+      ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
+    ]
+  }[location.hostname] || null;
   var STRIP_H = 40;
   var CHEV = '<svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">' +
     '<path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -233,10 +253,58 @@
       '#mp-nav .strip .where:hover .lbl,#mp-nav .strip .where:focus-visible .lbl{text-decoration:underline;text-underline-offset:.2em}',
       '#mp-nav .strip .where:focus-visible{outline:3px solid #E3B23A;outline-offset:3px}',
       '#mp-nav .strip strong{font:900 14px/1.4 ' + COND + '}',
-      '#mp-nav .strip .when{color:#A8C4BD;white-space:nowrap}',
-      '#mp-nav .strip .chev{flex-shrink:0}',
+      '#mp-nav .strip .when{all:unset;color:#A8C4BD;white-space:nowrap;cursor:pointer;font:inherit}',
+      '#mp-nav .strip .when:hover,#mp-nav .strip .when:focus-visible{color:#C3E5DD;text-decoration:underline;text-underline-offset:.2em}',
+      '#mp-nav .strip .when:focus-visible{outline:3px solid #E3B23A;outline-offset:3px}',
+      '#mp-nav .strip .chev{flex-shrink:0;transition:transform .15s ease}',
+      '#mp-nav .strip .where[aria-expanded=true] .chev{transform:rotate(180deg)}',
       '#mp-nav .strip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '@media(max-width:600px){#mp-nav .strip .when{display:none}#mp-nav .strip .where{font-size:13px;max-width:100%}}',
+      // Our shop list: the site's .pickup-list (site.css), under the strip.
+      '#mp-nav .strip .wrap{position:relative}',
+      '#mp-nav .picks{display:none;position:absolute;left:clamp(24px,5vw,64px);top:100%;z-index:2;',
+        'width:min(544px,calc(100% - 2 * clamp(24px,5vw,64px)));padding:8px;margin:0;text-align:left;',
+        'background:#E1F2ED;color:#074E44;border:1px solid rgba(7,78,68,.2);box-shadow:0 12px 32px rgba(0,0,0,.18);',
+        'max-height:calc(100vh - ' + (STRIP_H + 24) + 'px);overflow-y:auto}',
+      '#mp-nav .picks.open{display:grid}',
+      '#mp-nav .picks .hd{display:none;margin:0;padding:10px 12px 6px;font:700 28px/1 ' + DISPLAY + ';',
+        'letter-spacing:.02em;text-transform:uppercase;color:#074E44}',
+      'html.mp-choose #mp-nav .picks .hd{display:block}',
+      '#mp-nav .picks .pick{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:208px 1fr;',
+        'align-items:baseline;gap:2px 24px;padding:12px}',
+      '#mp-nav .picks .pick+.pick{border-top:1px solid rgba(7,78,68,.12)}',
+      '#mp-nav .picks .pick:hover,#mp-nav .picks .pick:focus-visible,#mp-nav .picks .pick[aria-current=true]{background:rgba(7,78,68,.07)}',
+      '#mp-nav .picks .pick:focus-visible{outline:3px solid #E3B23A;outline-offset:-3px}',
+      '#mp-nav .picks .n{font:900 16px/1.3 ' + COND + ';color:#074E44}',
+      '#mp-nav .picks .pick[aria-current=true] .n:after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;',
+        'border-radius:50%;background:#E3B23A;vertical-align:2px}',
+      '#mp-nav .picks .a{font:400 14px/1.4 "BentonSans","BentonSans-Regular",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#47665F}',
+      '#mp-nav .picks .more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:4px;padding:12px;',
+        'border-top:1px solid rgba(7,78,68,.2);font:900 14px/1.3 ' + COND + ';color:#074E44;text-decoration:underline;text-underline-offset:.2em}',
+      '#mp-nav .picks .more:hover,#mp-nav .picks .more:focus-visible{background:rgba(7,78,68,.07)}',
+      '@media(max-width:600px){#mp-nav .picks{left:16px;width:calc(100% - 32px)}#mp-nav .picks .pick{grid-template-columns:1fr}}',
+      // First visit: Square's forced popup is hidden and our list stands in,
+      // over a veil, until a shop is picked.
+      '#mp-veil{display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.32)}',
+      'html.mp-choose #mp-veil{display:block}',
+      'html.mp-sqhide div:has(> div > [role=dialog] .select-location-modal),',
+      'html.mp-sqhide div:has(+ div > div > [role=dialog] .select-location-modal){display:none!important}',
+      'html.mp-sqhide body{overflow:auto!important}',
+
+      // Square's own picker (pickup time, delivery), in the site's colours:
+      // light paper, green type, square corners, no faint logo up top.
+      // Its selected date/time keep Square's teal: those colours are baked
+      // into generated class names with nothing stable to hook.
+      SQ_DLG + ' .fulfillment-modal__header{display:none!important}',
+      SQ_DLG + ' :is(.modal__max-height,.modal__fixed-height,.select-location-modal,.w-block-background,section,.carousel__arrow-icon){background-color:#E1F2ED!important}',
+      SQ_DLG + '{background:#E1F2ED!important;border-radius:0!important}',
+      SQ_DLG + ' :is(h1,h2,h3,h4,p,label,.location-finder__label):not(button *){color:#074E44!important}',
+      SQ_DLG + ' :is(h1,h2,.location-info__title){font-family:' + DISPLAY + '!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.02em}',
+      SQ_DLG + ' .location-details__left-col p:first-child{font-family:' + COND + '!important;font-weight:900!important}',
+      SQ_DLG + ' :is(button,label,input,.select-location-tile,.segmented-control){border-radius:0!important}',
+      SQ_DLG + ' button{--color-main:#074E44!important;--color-contrast:#C3E5DD!important;--color-hover:#E3B23A!important;',
+        '--color-active:#E3B23A!important;--color-focus:#E3B23A80!important}',
+      SQ_DLG + ' input[type=radio]{accent-color:#074E44}',
       // The footer waits for Square's page, or it shows up alone while
       // Square's loading screen is still up.
       'html:not(.mp-ready) #mp-foot{display:none}',
@@ -289,8 +357,9 @@
     bar.id = 'mp-nav';
     bar.innerHTML =
       '<div class="strip"><div class="wrap">' +
-        '<button type="button" class="where">' + icon('pin') + '<span class="lbl"></span>' + CHEV + '</button>' +
-        '<span class="when"></span>' +
+        '<button type="button" class="where" aria-controls="mp-picks" aria-expanded="false">' + icon('pin') + '<span class="lbl"></span>' + CHEV + '</button>' +
+        '<button type="button" class="when"></button>' +
+        '<div class="picks" id="mp-picks" role="group" aria-label="Pickup location"></div>' +
       '</div></div>' +
       '<div class="wrap bar">' +
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
@@ -313,6 +382,9 @@
         '<a class="btn" href="' + ORDER + '">Order online</a>' +
       '</nav>';
     doc.body.appendChild(bar);
+    var veil = doc.createElement('div');
+    veil.id = 'mp-veil';
+    doc.body.appendChild(veil);
 
     // --- phone menu --------------------------------------------------------
     var menuBtn = bar.querySelector('.menu-btn');
@@ -436,6 +508,7 @@
   // Is one of Square's popups open? Their dialogs stay in the DOM when
   // closed, so check for a visible one; .cko is the slide-in cart.
   function syncDialogs() {
+    syncPicker();
     // Only the slide-in cart: on /s/cart the .cko is the page itself.
     var open = false, ds = document.querySelectorAll('[role=dialog], .cko--flyover:not(.cko--close)');
     for (var i = 0; i < ds.length && !open; i++) {
@@ -455,11 +528,87 @@
     if (a) a.setAttribute('aria-label', n > 0 ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart');
   }
 
+  // ---------------------------------------------------------------------
+  // PICKER: our shop list in place of Square's location popup.
+  // Square's popup is a Vue dialog whose class names are regenerated on
+  // every Square release, so we don't restyle it into shape: the strip's shop
+  // name opens our list (the site's), and picking a shop reloads the page
+  // with ?location=<id>, Square's own switch (no popup, remembered, checked
+  // live 2026-12-03 from a first visit). Square's popup is still used for
+  // the pickup time and for delivery: the strip's time and the list's last
+  // line open it on purpose (sqAllowed). Any time Square opens its location
+  // view by itself (the forced "Select location" on a first visit), we hide
+  // it and show our list instead, held open over a veil until a shop is
+  // picked. Sites without a list in PICK_SHOPS (Bow Market, Flourhouse)
+  // skip all this and the strip opens Square's popup as before.
+  // ---------------------------------------------------------------------
+  var sqAllowed = false, choosing = false;
+  function currentId() {
+    var id = (location.search.match(/[?&]location=(L[A-Z0-9]+)/) || [])[1];
+    if (!id) { try { id = JSON.parse(localStorage.getItem('order-online:selected-location')).locationID; } catch (e) {} }
+    return id || '';
+  }
+  function shopList() {
+    return PICK_SHOPS && PICK_SHOPS.map(function (s) { return { id: s[0], name: s[1], street: s[2] }; });
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function picksOpen() { return !!bar && bar.querySelector('.picks').classList.contains('open'); }
+  // Open (fills it fresh from Square's store) or close our list. Returns
+  // false when there is no list to show.
+  function setPicks(open) {
+    if (!bar) return false;
+    var p = bar.querySelector('.picks');
+    if (open) {
+      var list = shopList();
+      if (!list) return false;
+      var cur = choosing ? '' : currentId();
+      p.innerHTML = '<p class="hd">Choose a pickup location</p>' + list.map(function (s) {
+        return '<button type="button" class="pick" data-id="' + s.id + '"' + (s.id === cur ? ' aria-current="true"' : '') + '>' +
+          '<span class="n">' + esc(s.name) + '</span><span class="a">' + esc(s.street) + '</span></button>';
+      }).join('') + '<button type="button" class="more">Delivery, or a later pickup time</button>';
+    }
+    p.classList.toggle('open', open);
+    bar.querySelector('.strip .where').setAttribute('aria-expanded', open ? 'true' : 'false');
+    return true;
+  }
+  function pickShop(id) {
+    if (!choosing && id === currentId()) { setPicks(false); return; }
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (kv) { return kv && !/^location=/.test(kv); });
+    q.push('location=' + id);
+    location.href = location.pathname + '?' + q.join('&');
+  }
+  // Square's popup, on purpose: the pickup time, or delivery.
+  function openSquarePicker() {
+    sqAllowed = true;
+    var wasChoosing = choosing;
+    setChoosing(false);
+    setPicks(false);
+    if (wasChoosing) return;          // Square's popup is already open behind ours
+    var b = document.querySelector('header .site-wide-fulfillment__edit');
+    if (b) b.click();
+  }
+  function setChoosing(on) {
+    choosing = on;
+    var html = document.documentElement;
+    html.classList.toggle('mp-sqhide', on);
+    html.classList.toggle('mp-choose', on);
+    syncStrip();
+  }
+  function syncPicker() {
+    if (!FULL || !bar) return;
+    var sqOpen = document.querySelector('[role=dialog] .select-location-modal, [role=dialog] .modal__fixed-height');
+    if (!sqOpen) sqAllowed = false;   // Square's popup has closed
+    var forced = !sqAllowed && !!document.querySelector('[role=dialog] .select-location-modal');
+    if (forced && !choosing && setPicks(true)) setChoosing(true);
+    else if (!forced && choosing) { setChoosing(false); setPicks(false); }
+  }
+
   // Copy Square's pickup row into our strip ("Pickup from 388 Centre St" /
   // "Tomorrow at 8:15 AM" -> "Pickup from Jamaica Plain"). Full mode only.
   function shopName(street) {
-    var id = (location.search.match(/[?&]location=(L[A-Z0-9]+)/) || [])[1];
-    if (!id) { try { id = JSON.parse(localStorage.getItem('order-online:selected-location')).locationID; } catch (e) {} }
+    var id = currentId();
     if (id && SHOP_NAMES[id]) return SHOP_NAMES[id];
     for (var i = 0; i < STREET_NAMES.length; i++) if (STREET_NAMES[i][0].test(street)) return STREET_NAMES[i][1];
     return street;
@@ -471,14 +620,21 @@
     var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
     var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
     var html = document.documentElement;
-    // No row at all (the cart page): no strip. A row that is momentarily
-    // empty (Square re-renders it while its picker is open): keep what we had.
-    if (!document.querySelector('header .header__fulfillment')) { html.classList.remove('mp-strip'); return; }
-    if (!main) return;
-    var lbl = m ? m[1] + ' <strong>' + (/^pickup/i.test(m[1]) ? shopName(m[2]) : m[2]) + '</strong>' : main;
+    // No row: on the cart page that means no strip. Elsewhere Square drops
+    // the row once the page scrolls (and re-renders it while its picker is
+    // open), so keep what we had.
+    if (!document.querySelector('header .header__fulfillment')) {
+      if (/^\/s\/(cart|checkout)/.test(location.pathname) || !bar.querySelector('.strip .lbl').innerHTML) html.classList.remove('mp-strip');
+      return;
+    }
+    if (!main && !choosing) return;
+    // While our list stands in for Square's first-visit popup, Square's row
+    // already names the shop it preselected; nothing is chosen yet.
+    var lbl = choosing ? 'Choose a pickup location'
+      : m ? m[1] + ' <strong>' + (/^pickup/i.test(m[1]) ? shopName(m[2]) : m[2]) + '</strong>' : main;
     var el = bar.querySelector('.strip .lbl');
     if (el.innerHTML !== lbl) el.innerHTML = lbl;
-    var when = ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
+    var when = choosing ? '' : ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
     html.classList.add('mp-strip');
@@ -495,10 +651,31 @@
     syncStrip();
     syncReady();
     setTimeout(function () { document.documentElement.classList.add('mp-ready'); }, 10000);   // never hide it for good
-    if (bar) bar.querySelector('.strip .where').addEventListener('click', function () {
-      var b = document.querySelector('header .site-wide-fulfillment__edit');
-      if (b) b.click();
-    });
+    syncDialogs();
+    if (bar) {
+      // Shop name: our list (or Square's popup where there is no list).
+      bar.querySelector('.strip .where').addEventListener('click', function () {
+        if (choosing) return;
+        if (setPicks(!picksOpen())) return;
+        var b = document.querySelector('header .site-wide-fulfillment__edit');
+        if (b) b.click();
+      });
+      bar.querySelector('.strip .when').addEventListener('click', openSquarePicker);
+      bar.querySelector('.picks').addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        if (t.classList.contains('more')) openSquarePicker();
+        else if (t.getAttribute('data-id')) pickShop(t.getAttribute('data-id'));
+      });
+      // Outside click or Escape closes it (not while it stands in for
+      // Square's first-visit popup: a shop has to be picked).
+      document.addEventListener('click', function (e) {
+        if (picksOpen() && !choosing && !e.target.closest('#mp-nav .strip')) setPicks(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && picksOpen() && !choosing) setPicks(false);
+      });
+    }
     if (!window.MutationObserver) { document.documentElement.classList.add('mp-ready'); return; }
     var pending = false;
     new MutationObserver(function () {
