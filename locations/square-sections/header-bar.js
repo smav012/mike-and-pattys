@@ -18,7 +18,8 @@
  * Square cannot change what this bar shows.
  *
  * Differences from the site's header, all because this is the ordering site:
- *  - no pickup strip (Square has its own pickup/delivery bar);
+ *  - the pickup strip shows Square's own pickup/delivery choice, and its
+ *    button opens Square's picker;
  *  - the bag icon is the cart (/s/cart);
  *  - Order online goes to / (on both Square sites the homepage is the
  *    ordering page);
@@ -42,6 +43,16 @@
   'use strict';
 
   var SITE = 'https://www.mikeandpattys.com';
+
+  // Gift cards live on the site now. Square's own /s/gift-cards is a bare 404
+  // that runs no header code, so old links to it can only reach this if a
+  // Square page answers at that address (Square -> Website -> SEO -> URL
+  // redirects, pointed at any page). Any gift card page that does load here
+  // goes straight to the site's.
+  if (/^\/(s\/)?(e-?)?gift-?cards?(\/|$)/i.test(location.pathname)) {
+    location.replace(SITE + '/gift-cards/' + location.search);
+    return;
+  }
 
   // FULL-TIME MODE. A site's header code turns it on by adding "mp-full" to
   // <html> (and the early CSS that hides Square's logo/nav row before Square
@@ -460,7 +471,10 @@
     var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
     var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
     var html = document.documentElement;
-    if (!main) { html.classList.remove('mp-strip'); return; }
+    // No row at all (the cart page): no strip. A row that is momentarily
+    // empty (Square re-renders it while its picker is open): keep what we had.
+    if (!document.querySelector('header .header__fulfillment')) { html.classList.remove('mp-strip'); return; }
+    if (!main) return;
     var lbl = m ? m[1] + ' <strong>' + (/^pickup/i.test(m[1]) ? shopName(m[2]) : m[2]) + '</strong>' : main;
     var el = bar.querySelector('.strip .lbl');
     if (el.innerHTML !== lbl) el.innerHTML = lbl;

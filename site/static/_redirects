@@ -18,6 +18,44 @@
 /brandcollabsandpress   /press/                          301
 /contact-us             /contact/                        301
 
+# Gift cards. Old printed/emailed links point at Square's /s/gift-cards, which
+# Square no longer serves, so they come here instead. Must sit above /s/*.
+/s/gift-cards           /gift-cards/                     301
+/s/gift-cards/*         /gift-cards/                     301
+/s/gift-card            /gift-cards/                     301
+/s/giftcards            /gift-cards/                     301
+/gift-card              /gift-cards/                     301
+/giftcards              /gift-cards/                     301
+/giftcard               /gift-cards/                     301
+/egift                  /gift-cards/                     301
+
+# Older addresses still out in the wild (Wayback, old menus and posts)
+/aboutus                /about/                          301
+/our-partnerships       /press/                          301
+/menus                  /menu/                           301
+/menus/*                /menu/                           301
+/breakfast.html         /menu/                           301
+/directions.html        /locations/                      301
+/Map.PDF                /locations/                      301
+/map.pdf                /locations/                      301
+/location/jamaica-plain/*      /locations/jamaica-plain/  301
+/location/newton/*             /locations/newton/         301
+/location/somerville/*         /locations/bow-market/     301
+/location/mike-pattys-boston/* /locations/bay-village/    301
+/location/*             /locations/                      301
+/login                  /rewards/                        301
+/my-account             /rewards/                        301
+/my-account/*           /rewards/                        301
+/mpshop                 https://order.mikeandpattys.com/shop/merch/57    301
+/mpshop-2               https://order.mikeandpattys.com/shop/merch/57    301
+/cart                   https://order.mikeandpattys.com/s/cart           301
+/order                  https://order.mikeandpattys.com/                 301
+/oo/*                   https://order.mikeandpattys.com/                 301
+/bentobox/*             https://order.mikeandpattys.com/                 301
+/pickup-delivery        https://order.mikeandpattys.com/                 301
+/store/*                https://order.mikeandpattys.com/                 301
+/shop                   https://order.mikeandpattys.com/                 301
+
 # Ordering, products and checkout stay on Square at order.mikeandpattys.com
 # (set up in Square before the switch; until then these targets don't exist)
 /s/order                https://order.mikeandpattys.com/                 301
