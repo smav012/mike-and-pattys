@@ -166,13 +166,10 @@
       ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
       ['L7YN27ECN5BZ7', 'Lexington', '317 Woburn Street'],
       ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
-    ],
-    // Bow's Square site also offers Newton (checked live 2026-12-03).
-    // Flourhouse's has Newton only: no list, the strip opens Square's picker.
-    'mike-pattys-bow-market.square.site': [
-      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
-      ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
     ]
+    // Bow's and Flourhouse's Square sites are one shop each, so no list: the
+    // strip opens Square's picker. (Bow's Square site also has Newton turned
+    // on as a pickup location, 2026-12-03; that is a Square setting.)
   }[location.hostname] || null;
   var STRIP_H = 40;
   var CHEV = '<svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">' +
