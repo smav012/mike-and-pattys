@@ -4,6 +4,11 @@
   base    = "site"
   command = "python build.py"
   publish = "dist"
+  # Each production deploy costs Netlify credits, so skip the build when a push
+  # changes nothing the site uses (only the QR pages, docs or the Figma plugin).
+  # The site reads site/ and the shared location data in locations/_menu/.
+  # Runs from the base dir (site/); exit 0 = skip, 1 = build.
+  ignore  = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../locations/_menu/menu-locations.json ../locations/_menu/icons ../netlify.toml"
 
 [build.environment]
   PYTHON_VERSION = "3.12"

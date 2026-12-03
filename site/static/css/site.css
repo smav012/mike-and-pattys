@@ -181,9 +181,9 @@ p { margin: 12px 0 0; }
 /* Smiley badge on the home hero: Mike's Green with a mint face, at the sandwich's
    bottom-right corner, half over the hero's edge (home.html: .hero-badge-anchor). */
 .hero-badge-anchor { position: relative; height: 0; z-index: 2; }
-.hero-badge { position: absolute; right: clamp(0px, 4vw, 64px); top: 0; width: clamp(96px, 10vw, 150px); aspect-ratio: 1; height: auto; transform: translateY(-55%) rotate(8deg); pointer-events: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
-.hero-badge .b-shape { fill: var(--green); }
-.hero-badge .b-face { fill: var(--mint); }
+.hero-badge { position: absolute; right: clamp(0px, 4vw, 64px); top: 0; width: clamp(96px, 10vw, 150px); aspect-ratio: 1; height: auto; transform: translateY(-55%) rotate(8deg); pointer-events: none; filter: drop-shadow(0 4px 8px rgba(2,38,32,.55)); }
+.hero-badge .b-shape { fill: var(--mint); }
+.hero-badge .b-face { fill: var(--green); }
 @media (max-width: 760px) { .hero-badge { width: 84px; right: 4px; } }
 
 /* Sandwich line-up (cut-outs on paper) */
