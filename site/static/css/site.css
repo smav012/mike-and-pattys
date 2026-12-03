@@ -187,13 +187,17 @@ p { margin: 12px 0 0; }
 /* Short list pages (press): sections stacked close, one gap between them. */
 .section.tight { padding: clamp(40px, 5vw, 64px) 0; }
 .page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(32px, 4vw, 56px); }
-/* Gift cards: Square's gift card page in a frame. Tall enough that most of
-   it shows without scrolling inside the frame; longer on phones (stacked). */
-.gc { padding: 0 0 clamp(64px, 9vw, 128px); }
-.gc-note { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
-.gc-frame { background: var(--mint); border: 1px solid rgba(7,78,68,.18); }
-.gc-frame iframe { display: block; width: 100%; height: 1500px; border: 0; }
-@media (max-width: 700px) { .gc-frame iframe { height: 1900px; } }
+/* Gift cards: Square's gift card page, framed. Square's page is see-through
+   but its card picker fades to white at both ends, so the frame sits on a
+   full-width white band with no border: it reads as part of the page. The
+   frame is cross-origin and can't size itself, so it is set taller than
+   Square's longest form (2009px desktop, 2209px phones, measured 2026-12-03)
+   and has no scrollbar of its own in normal use. */
+.gc { padding: 0; }
+.gc-note { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.gc-frame { background: #fff; }
+.gc-frame iframe { display: block; width: 100%; max-width: 1167px; margin: 0 auto; height: 2080px; border: 0; }
+@media (max-width: 700px) { .gc-frame iframe { height: 2300px; } }
 
 /* Background marks behind the home hero, low opacity: a big star on the left
    and the smiley at the bottom right, behind the sandwich. */

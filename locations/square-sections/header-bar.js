@@ -63,6 +63,11 @@
   // draws it). Then the bar is always at the top and replaces Square's header;
   // Square's "Pickup from ... Change" row stays, right under the bar. Without
   // the class the bar is the scroll-up bar it always was.
+  // The three ordering sites are always full-time, snippet or not (the
+  // snippet only saves a blink of Square's header before this runs).
+  if (/^(order\.mikeandpattys\.com|mike-pattys-bow-market\.square\.site|(www\.)?flourhousebakery\.com)$/.test(location.hostname)) {
+    document.documentElement.classList.add('mp-full');
+  }
   var FULL = document.documentElement.classList.contains('mp-full');
   var BAR_H = 104, BAR_H_SM = 72;   // .bar min-height, desktop / phones
   // Partner shops order on their own Square sites, so the bar there shows
@@ -160,6 +165,12 @@
       ['LFX8SKYCCVBZT', 'Bay Village', '12 Church Street'],
       ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
       ['L7YN27ECN5BZ7', 'Lexington', '317 Woburn Street'],
+      ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
+    ],
+    // Bow's Square site also offers Newton (checked live 2026-12-03).
+    // Flourhouse's has Newton only: no list, the strip opens Square's picker.
+    'mike-pattys-bow-market.square.site': [
+      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
       ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
     ]
   }[location.hostname] || null;
@@ -305,6 +316,13 @@
       SQ_DLG + ' button{--color-main:#074E44!important;--color-contrast:#C3E5DD!important;--color-hover:#E3B23A!important;',
         '--color-active:#E3B23A!important;--color-focus:#E3B23A80!important}',
       SQ_DLG + ' input[type=radio]{accent-color:#074E44}',
+      // "Pickup at 388 Centre St" at the top: Square paints its text black, so
+      // it goes outlined on paper instead of a green fill.
+      SQ_DLG + ' .fulfillment-location-button{background:transparent!important;border:1.5px solid #074E44!important}',
+      SQ_DLG + ' .fulfillment-location-button:hover{background:rgba(7,78,68,.07)!important}',
+      SQ_DLG + ' .fulfillment-location-button *{color:#074E44!important}',
+      SQ_DLG + ' .fulfillment-location-button path{fill:#074E44!important}',
+      SQ_DLG + ' .fulfillment-location-button p{font-family:' + COND + '!important;font-weight:900!important}',
       // The footer waits for Square's page, or it shows up alone while
       // Square's loading screen is still up.
       'html:not(.mp-ready) #mp-foot{display:none}',
