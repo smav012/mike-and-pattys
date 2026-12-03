@@ -89,12 +89,12 @@ The domain is live (2026-12-01). Scan a proof on a real phone before printing.
 
 | Location | Address | Hours | Order link |
 |---|---|---|---|
-| Bay Village | 12 Church Street, Boston, MA 02116 | Every day 7:30 AM – 2 PM | `mikeandpattys.com/s/order?location=11ed65df691e3447b88dac1f6bbbcc9c` |
-| Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `mikeandpattys.com/s/order?location=11ebb3595c05a0b4bfbeac1f6bbbcc9c` |
+| Bay Village | 12 Church Street, Boston, MA 02116 | Every day 7:30 AM – 2 PM | `mikeandpattys.com/s/order?location=LFX8SKYCCVBZT` |
+| Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `mikeandpattys.com/s/order?location=L90YWXKZSV29C` |
 | Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `mikeandpattys.com/s/order?location=L53XBTN4HEKNC` |
 | High Street Place | 100 High Street, Boston, MA 02110 | Mon–Fri 7 AM – 2 PM, Sat 9 AM – 3 PM, Sun closed | `order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp` (Toast) |
 | Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `mikeandpattys.com/s/order?location=LCTZGX9FFMH5Y` |
-| Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `mikeandpattys.com/s/order?location=11f045539cb4c7048f6a7cc255b410e8` |
+| Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `mikeandpattys.com/s/order?location=L7YN27ECN5BZ7` |
 
 Open questions (also as TODO comments in the generated pages):
 

@@ -213,6 +213,7 @@ def main():
         ("locations/index.html", "locations.html", {"page": "locations", "title": "Locations"}),
         ("catering/index.html", "catering.html", {"page": "catering", "title": "Catering"}),
         ("rewards/index.html", "rewards.html", {"page": "rewards", "title": "Rewards"}),
+        ("gift-cards/index.html", "gift-cards.html", {"page": "gift-cards", "title": "Gift cards"}),
         ("about/index.html", "about.html", {"page": "about", "title": "About"}),
         ("press/index.html", "press.html", {"page": "press", "title": "Press & Collabs"}),
         ("faq/index.html", "faq.html", {"page": "faq", "title": "FAQ"}),
