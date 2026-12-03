@@ -158,12 +158,15 @@
   // Our shop list (PICKER below), per Square site, same order and wording as
   // the site's pickup list (site/data). Square only loads its own list of
   // shops when its popup opens, so ours is written out here: a new shop, or
-  // one that closes, needs a line here too. [Square location id, name, street]
+  // one that closes, needs a line here too. [Square location id, name, street,
+  // and the ordering page when it is another Square site]
   var PICK_SHOPS = {
     'order.mikeandpattys.com': [
       ['L90YWXKZSV29C', 'Jamaica Plain', '388 Centre Street'],
       ['LFX8SKYCCVBZT', 'Bay Village', '12 Church Street'],
-      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
+      // Bow orders on its own Square site (its 2 PM breakfast cut-off); this
+      // site's Bow location would show Hot Box evening slots (site/build.py).
+      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way', 'https://mike-pattys-bow-market.square.site/?location=L53XBTN4HEKNC'],
       ['L7YN27ECN5BZ7', 'Lexington', '317 Woburn Street'],
       ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
     ]
@@ -564,7 +567,7 @@
     return id || '';
   }
   function shopList() {
-    return PICK_SHOPS && PICK_SHOPS.map(function (s) { return { id: s[0], name: s[1], street: s[2] }; });
+    return PICK_SHOPS && PICK_SHOPS.map(function (s) { return { id: s[0], name: s[1], street: s[2], url: s[3] || '' }; });
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
@@ -580,7 +583,7 @@
       if (!list) return false;
       var cur = choosing ? '' : currentId();
       p.innerHTML = '<p class="hd">Choose a pickup location</p>' + list.map(function (s) {
-        return '<button type="button" class="pick" data-id="' + s.id + '"' + (s.id === cur ? ' aria-current="true"' : '') + '>' +
+        return '<button type="button" class="pick" data-id="' + s.id + '"' + (s.url ? ' data-url="' + esc(s.url) + '"' : '') + (s.id === cur ? ' aria-current="true"' : '') + '>' +
           '<span class="n">' + esc(s.name) + '</span><span class="a">' + esc(s.street) + '</span></button>';
       }).join('') + '<button type="button" class="more">Delivery, or a later pickup time</button>';
     }
@@ -680,6 +683,7 @@
         var t = e.target.closest ? e.target.closest('button') : null;
         if (!t) return;
         if (t.classList.contains('more')) openSquarePicker();
+        else if (t.getAttribute('data-url')) location.href = t.getAttribute('data-url');
         else if (t.getAttribute('data-id')) pickShop(t.getAttribute('data-id'));
       });
       // Outside click or Escape closes it (not while it stands in for
