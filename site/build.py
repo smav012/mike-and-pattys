@@ -69,8 +69,10 @@ def prep_locations(raw):
     out = []
     for loc in raw["locations"]:
         l = dict(loc)
-        q = l.get("maps_q") or f'{l["addr1"]} {l["addr2"]}'.replace(",", "")
-        l["maps_url"] = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
+        q = l.get("maps_q") or "Mike & Patty's " + f'{l["addr1"]} {l["addr2"]}'.replace(",", "")
+        # Business listing share links when we have them; else a name + address search.
+        l["maps_url"] = l.get("maps_google") or "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
+        l["maps_apple"] = l.get("maps_apple") or "https://maps.apple.com/?q=" + urllib.parse.quote_plus(q)
         l["town"] = l.get("town") or l["addr2"].split(",")[0]
         l["photo"] = f'/img/stores/{l["slug"]}.jpg' if (HERE / "static/img/stores" / f'{l["slug"]}.jpg').exists() else None
         l["hours_summary"] = l["hours_text"] if l["hours_lead"] == "Every day" else l["hours_lead"]

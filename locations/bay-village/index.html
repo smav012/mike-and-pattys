@@ -173,7 +173,7 @@ body::before {
   <p class="where">
     <span class="open" id="open-now">Every day</span>
     <span class="hours">7:30 AM – 2 PM</span>
-    <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=12+Church+Street+Boston+MA+02116" data-mp-link="directions">12 Church Street<br>Boston, MA 02116</a><br><a class="tel" href="tel:+18572847294" data-mp-link="phone">(857) 284-7294</a>
+    <a class="addr" href="https://maps.app.goo.gl/j2xzXN1bVgeNLh7m8" data-apple="https://maps.apple/p/W8kFsJGS6CK_pu" data-mp-link="directions">12 Church Street<br>Boston, MA 02116</a><br><a class="tel" href="tel:+18572847294" data-mp-link="phone">(857) 284-7294</a>
   </p>
 
   <div class="actions">
@@ -291,6 +291,23 @@ body::before {
       if (h) { el.textContent = 'Closed · opens ' + (i === 1 ? 'tomorrow' : DAYS[d]) + ' ' + fmt(h[0]); return; }
     }
   } catch (e) {}
+})();
+/* Address links: the Google listing (or a Google Maps search) by default. On
+   phones, open the device's own maps app: Apple Maps on iPhone/iPad, the default
+   app on Android. */
+(function () {
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (!ios && !android) return;
+  [].forEach.call(document.querySelectorAll('a[data-mp-link="directions"]'), function (a) {
+    var q = new URL(a.href).searchParams; q = q.get('query') || q.get('q');
+    var apple = a.getAttribute('data-apple');
+    // iPhone: the Apple Maps listing, else an Apple Maps search. Android: a Google
+    // listing link already opens the app, so only searches become geo: links.
+    if (ios && apple) a.href = apple;
+    else if (q) a.href = ios ? 'https://maps.apple.com/?q=' + encodeURIComponent(q) : 'geo:0,0?q=' + encodeURIComponent(q);
+  });
 })();
 </script>
 <script>

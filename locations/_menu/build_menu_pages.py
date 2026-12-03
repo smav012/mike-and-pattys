@@ -112,7 +112,7 @@ def build(loc, template):
                       f'  <div class="lockup{" lockup--solo" if loc.get("hide_name") else ""}">\n'
                       f'    {flag}{icon_html}\n  </div>')
 
-    maps_q = urllib.parse.quote_plus(loc.get("maps_q") or f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
+    maps_q = urllib.parse.quote_plus(loc.get("maps_q") or "Mike & Patty's " + f'{loc["addr1"]} {loc["addr2"]}'.replace(",", ""))
     out = template
     out = out.replace("{{ORDER_BLOCK}}", order_block(loc))
     out = out.replace("{{SITE_PAGE}}", site_page_block(loc))
@@ -137,7 +137,10 @@ def build(loc, template):
         "HOURS_EXTRA": ("".join(f'<span class="hours-extra">{esc(x)}</span>' for x in loc["hours_extra"])
                         if loc.get("hours_extra") else ""),
         "HOURS_JSON": json.dumps(loc["hours"]),
-        "MAPS_Q": maps_q,
+        # Business listings when we have them (share links from Google/Apple Maps),
+        # else a name + address search. The page script picks Apple Maps on iPhones.
+        "MAPS_HREF": esc(loc.get("maps_google") or "https://www.google.com/maps/search/?api=1&query=" + maps_q),
+        "MAPS_APPLE": esc(loc.get("maps_apple") or "https://maps.apple.com/?q=" + maps_q),
         "ADDR1": esc(loc["addr1"]),
         "ADDR2": esc(loc["addr2"]),
         "ORDER_URL": esc(loc["order_url"] or ""),

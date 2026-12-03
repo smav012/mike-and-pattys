@@ -28,4 +28,9 @@
     <img class="thanks-art" src="/brand/{{ 'eggy-coffee.svg' if kind == 'catering' else 'eggy-walk.svg' }}" alt="" width="200" height="180">
   </div>
 </section>
+{% if kind %}
+{# Forms only land here after Netlify accepts them, so this counts real sends.
+   generate_lead is GA's own event name: mark it as a key event in GA. #}
+<script>if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: '{{ kind }}' });</script>
+{% endif %}
 {% endblock %}

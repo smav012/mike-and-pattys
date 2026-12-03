@@ -6,6 +6,8 @@
       "name": "Jamaica Plain",
       "addr1": "388 Centre Street",
       "addr2": "Jamaica Plain, MA 02130",
+      "maps_google": "https://maps.app.goo.gl/qyTbRTtUQPYPVdNr7",
+      "maps_apple": "https://maps.apple/p/fg31fH9woUEd_n",
       "hours_text": "8 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
@@ -54,6 +56,8 @@
       "name": "Bay Village",
       "addr1": "12 Church Street",
       "addr2": "Boston, MA 02116",
+      "maps_google": "https://maps.app.goo.gl/j2xzXN1bVgeNLh7m8",
+      "maps_apple": "https://maps.apple/p/W8kFsJGS6CK_pu",
       "hours_text": "7:30 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
@@ -102,6 +106,8 @@
       "name": "High Street Place",
       "addr1": "100 High Street",
       "addr2": "Boston, MA 02110",
+      "maps_google": "https://maps.app.goo.gl/JUFeKU7WTp2mGyX48",
+      "maps_apple": "https://maps.apple/p/1hfK5EPbR1dchz",
       "hours_text": "Mon–Fri 7 AM – 2 PM · Sat 9 AM – 3 PM",
       "hours_lead": "Closed Sundays",
       "hours": [
@@ -149,6 +155,8 @@
       "pickup_name": "Bow Market, Somerville",
       "addr1": "5 Bow Market Way",
       "addr2": "Somerville, MA 02143",
+      "maps_google": "https://maps.app.goo.gl/CMDiMfzDwVdcPEob9",
+      "maps_apple": "https://maps.apple/p/gE8irE72qr_aYY",
       "hours_text": "8 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
@@ -196,11 +204,6 @@
         "label": "Hot Box menu",
         "note": "Bar pizza, subs & burgers at Bow Market",
         "url": "https://www.eathotbox.com/s/order?location=L53XBTN4HEKNC"
-      },
-      "site_page": {
-        "url": "https://www.mikeandpattys.com/somerville",
-        "label": "About this location",
-        "note": "Bow Market on mikeandpattys.com"
       }
     },
     {
@@ -208,6 +211,8 @@
       "name": "Lexington",
       "addr1": "317 Woburn Street",
       "addr2": "Lexington, MA 02420",
+      "maps_google": "https://maps.app.goo.gl/GEypGGkfiSa9SW6c7",
+      "maps_apple": "https://maps.apple/p/2XDAgDX1g29oyi",
       "hours_text": "7 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
@@ -250,6 +255,8 @@
       "name": "Newton",
       "addr1": "140R Adams Street",
       "addr2": "Newton, MA 02458",
+      "maps_google": "https://maps.app.goo.gl/CXLqW43cuu4qX229A",
+      "maps_apple": "https://maps.apple/p/BkAQmVA.g6p~UW",
       "hours_text": "8 AM – 1:30 PM",
       "hours_lead": "Every day",
       "hours": [
@@ -297,6 +304,7 @@
       "name": "Logan Airport",
       "addr1": "Terminal C",
       "addr2": "Logan Airport, Boston, MA 02128",
+      "maps_google": "https://maps.app.goo.gl/5jdTdaVccS4LwDRo8",
       "maps_q": "Mike and Patty's Logan Airport Terminal C",
       "town": "Terminal C",
       "hours_text": "5:30 AM – last flight",

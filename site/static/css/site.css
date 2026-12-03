@@ -514,3 +514,19 @@ h3 .star { font-size: .9em; margin-right: 4px; }
   .openings-line { margin-top: 32px; }
   .review, .card { padding: 24px 22px; }
 }
+
+/* The Logan stack photo (img/sandos/stack-mural.webp) on Rewards and About. */
+/* Rewards: photo in the right column, Flag Eggy on its bottom-left corner. */
+.rw-photo-wrap { position: relative; width: clamp(260px, 28vw, 380px); margin-right: clamp(0px, 3vw, 48px); }
+.rw-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: 24px; }
+.rw-photo-wrap .rw-eggy { position: absolute; left: -22%; bottom: -10%; width: 44%; margin: 0; }
+@media (max-width: 760px) {
+  .rw-photo-wrap { width: 100%; margin: 24px 0 24px; }
+  .rw-photo { aspect-ratio: 1; }
+  .rw-photo-wrap .rw-eggy { left: auto; right: -8px; bottom: -28px; width: 110px; }
+}
+/* About: the stack photo overlaps the storefront's bottom-right corner. */
+.about-pair { position: relative; margin: 0 0 clamp(80px, 10vw, 140px); }
+.about-store { display: block; width: 88%; border-radius: 24px; }
+.about-stack { position: absolute; right: 0; bottom: clamp(-120px, -9vw, -60px); width: 38%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 62%; border-radius: 20px; border: 6px solid var(--bg, #fff); transform: rotate(4deg); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.about-pair figcaption { margin-top: 10px; max-width: 55%; }
