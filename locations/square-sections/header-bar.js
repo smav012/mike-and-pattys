@@ -56,8 +56,8 @@
   // locations/assets/branding/.
   var BRAND = 'https://locations.mikeandpattys.com/assets/branding/';
   var FH_LOGOS = {
-    pennant: { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48 },
-    stacked: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, show: 84, showSm: 58 }
+    pennant: { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48, foot: 72 },
+    stacked: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, show: 84, showSm: 58, foot: 120 }
   };
   var FH_LOGO = 'pennant';
   var SHOP = null, host = location.hostname;
@@ -66,7 +66,7 @@
     SHOP.href = SITE + '/locations/newton/';
     SHOP.label = 'Mike &amp; Patty&#39;s @ Flourhouse';
   } else if (host === 'mike-pattys-bow-market.square.site') {
-    SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50,
+    SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50, foot: 92,
       href: SITE + '/locations/bow-market/', label: 'Mike &amp; Patty&#39;s and Hotbox, Bow Market' };
   }
   // Where Order online goes: on both Square sites that load this bar
@@ -400,6 +400,7 @@
         syncDialogs();
         syncCart();
         if (bar && !bar.isConnected) document.body.appendChild(bar);
+        if (foot && !foot.isConnected) placeFooter();
       }, 120);
     }).observe(document.body, { childList: true, subtree: true });
     // Closing the cart only flips a class, which the observer above skips:
@@ -486,11 +487,99 @@
     schedule();
   }
 
+  // ---------------------------------------------------------------------
+  // FOOTER: the site's footer (site/templates/base.html), in place of
+  // Square's. Same on every Square site; only the logo changes (SHOP).
+  // ---------------------------------------------------------------------
+  var foot;
+  var FOOT_LINKS = [
+    [['Menu', SITE + '/menu/'], ['Locations', SITE + '/locations/'], ['Catering', SITE + '/catering/'], ['Rewards', SITE + '/rewards/']],
+    [['Gift cards', SITE + '/gift-cards/'], ['Merch', 'https://order.mikeandpattys.com/shop/merch/57'], ['Instagram', 'https://www.instagram.com/mikeandpattys']],
+    [['About', SITE + '/about/'], ['Press', SITE + '/press/'], ['FAQ', SITE + '/faq/'], ['Contact', SITE + '/contact/'],
+      ['Careers', 'https://gotlanded.com/jobs/c/jdam-llc-m-a-brands']]
+  ];
+  function buildFooter() {
+    var doc = document;
+    if (doc.getElementById('mp-foot')) return;
+    var F = '#mp-foot';
+    var BODY = '"BentonSans","BentonSans Regular",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif';
+    var style = doc.createElement('style');
+    style.textContent = [
+      // Square's own footer goes; the slide-in cart's "Secure checkout" stays.
+      '.main-container>footer,footer.site-footer:not(' + F + '){display:none!important}',
+      F + '{position:relative;z-index:1;background:#074E44;color:#C3E5DD;padding:40px 0 28px;font:400 1rem/1.5 ' + BODY + ';text-align:left}',
+      F + ' *{box-sizing:border-box}',
+      F + ' .wrap{max-width:1344px;margin:0 auto;padding:0 clamp(24px,5vw,64px);display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:24px 64px;align-items:start}',
+      F + ' a{color:inherit}',
+      F + ' .brand{display:grid;gap:32px;justify-items:start}',
+      F + ' .mark{display:block;line-height:0}',
+      F + ' .mark img{display:block;width:auto;height:var(--fh);max-width:100%}',
+      F + ' .mark .flag{width:11rem;height:auto;transform:rotate(-6.9deg);margin-top:4px}',
+      F + ' .email{display:grid;gap:6px;justify-items:start;width:min(100%,24rem);margin:0}',
+      F + ' .email p{margin:0;font-size:.9375rem;color:#A8C4BD}',
+      F + ' .email .t{font:900 1.5rem/1 ' + DISPLAY + ';text-transform:uppercase;color:#C3E5DD}',
+      F + ' .row{display:flex;gap:8px;width:100%;max-width:26rem;margin-top:10px}',
+      F + ' input[type=email]{flex:1;min-width:0;min-height:44px;padding:10px 14px;font:inherit;font-size:1rem;background:#053c34;color:#C3E5DD;border:1px solid rgba(195,229,221,.35);border-radius:0;margin:0}',
+      F + ' input::placeholder{color:#A8C4BD;opacity:1}',
+      F + ' input:focus{outline:3px solid #E3B23A;outline-offset:0}',
+      F + ' button{min-height:44px;padding:0 20px;border:0;border-radius:0;background:#C3E5DD;color:#074E44;font:900 .9375rem/1 ' + COND + ';cursor:pointer;flex-shrink:0}',
+      F + ' button:hover,' + F + ' button:focus-visible{background:#E3B23A}',
+      F + ' .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
+      F + ' nav{display:grid;grid-template-columns:repeat(3,max-content);gap:0 clamp(48px,7vw,112px)}',
+      F + ' ul{margin:0;padding:0;list-style:none}',
+      F + ' nav a{font:900 .9375rem/1.2 ' + COND + ';text-decoration:none;display:inline-flex;min-height:34px;align-items:center}',
+      F + ' nav a:hover,' + F + ' .legal a:hover{color:#E3B23A}',
+      F + ' .legal{grid-column:1/-1;margin:8px 0 0;padding-top:16px;border-top:1px solid rgba(195,229,221,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.875rem;color:#C3E5DD}',
+      F + ' .legal a{text-underline-offset:.2em}',
+      '@media(max-width:600px){' + F + ' .wrap{grid-template-columns:1fr;justify-content:stretch}' +
+        F + ' nav{grid-template-columns:repeat(3,1fr);column-gap:16px}' +
+        F + ' .mark img{height:calc(var(--fh) * .85)}}'
+    ].join('');
+    doc.head.appendChild(style);
+
+    var mark = SHOP
+      ? '<a class="mark" href="' + SHOP.href + '" aria-label="' + SHOP.label + '"><img src="' + SHOP.src +
+          '" alt="" width="' + SHOP.w + '" height="' + SHOP.h + '" loading="lazy" style="--fh:' + SHOP.foot + 'px"></a>'
+      : '<a class="mark" href="' + SITE + '/" aria-label="Mike &amp; Patty&#39;s home"><img class="flag" src="' + BRAND +
+          'M%26P%20Flag_Mint.svg" alt="" width="436" height="153" loading="lazy"></a>';
+    var nav = FOOT_LINKS.map(function (col) {
+      return '<ul>' + col.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join('') + '</ul>';
+    }).join('');
+    foot = doc.createElement('footer');
+    foot.id = 'mp-foot';
+    foot.innerHTML =
+      '<div class="wrap">' +
+        '<div class="brand">' + mark +
+          // The email list lives in Square Marketing: Join opens Square's sign-up.
+          '<form class="email" action="https://squareup.com/outreach/ng8WhH/subscribe" method="POST" target="_blank">' +
+            '<p class="t">Get the M&amp;P email</p><p>New sandos, openings and deals.</p>' +
+            '<div class="row"><label class="vh" for="mp-foot-email">Email address</label>' +
+              '<input id="mp-foot-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>' +
+              '<input type="hidden" name="embed" value="true"><button type="submit">Join</button></div>' +
+          '</form>' +
+        '</div>' +
+        '<nav aria-label="Footer">' + nav + '</nav>' +
+        '<p class="legal"><span>© ' + new Date().getFullYear() + ' Mike &amp; Patty&#39;s · Breakfast &amp; lunch since 2008</span> ' +
+          '<span>Branding &amp; design by <a href="https://seena.design">Seena</a></span></p>' +
+      '</div>';
+    placeFooter();
+  }
+  // After Square's app, so it sits at the bottom of every page. Square's Vue
+  // app re-renders its own tree, never <body>'s direct children.
+  function placeFooter() {
+    if (!foot) return;
+    var app = document.querySelector('body > .app-container, body > #app, body > div');
+    if (foot.parentNode !== document.body || foot.previousElementSibling !== app) {
+      if (app && app.parentNode === document.body) app.insertAdjacentElement('afterend', foot);
+      else if (!foot.isConnected) document.body.appendChild(foot);
+    }
+  }
+
   // The tag is deferred, so <body> normally exists already. The bar doesn't
   // depend on anything Square renders, so it goes in straight away.
   var tries = 0;
   (function start() {
-    if (document.body) { build(); optimiseImages(); return watchBody(); }
+    if (document.body) { build(); buildFooter(); optimiseImages(); return watchBody(); }
     if (tries++ > 60) return;             // ~9s
     setTimeout(start, 150);
   })();
