@@ -20,7 +20,8 @@
  * Differences from the site's header, all because this is the ordering site:
  *  - no pickup strip (Square has its own pickup/delivery bar);
  *  - the bag icon is the cart (/s/cart);
- *  - Order online goes to / (Square's homepage is the ordering page);
+ *  - Order online goes to / on order.mikeandpattys.com (its homepage is the
+ *    ordering page) and to /s/order on the Bow Market Square site;
  *  - the phone menu adds Search, handed to Square's own search. That button
  *    lives in Square's phone header (hidden below); on desktop Square has no
  *    search there, which is why the desktop row has no search icon
@@ -41,6 +42,10 @@
   'use strict';
 
   var SITE = 'https://www.mikeandpattys.com';
+  // Where Order online goes. order.mikeandpattys.com's homepage is the ordering
+  // page; on the Bow Market site (mike-pattys-bow-market.square.site) / is a
+  // landing page, so ordering is /s/order (its header code adds the shop).
+  var ORDER = location.hostname === 'order.mikeandpattys.com' ? '/' : '/s/order';
   // Same links, same order as the site's header (base.html: nav).
   var LINKS = [
     ['Menu', '/menu/'],
@@ -179,12 +184,12 @@
           '<a class="icon-btn hide-sm" href="' + SITE + '/locations/" aria-label="Locations">' + icon('pin') + '</a>' +
           '<a class="icon-btn hide-sm" href="' + REWARDS_ACCOUNT + '" aria-label="Rewards account">' + icon('user') + '</a>' +
           '<a class="icon-btn" href="/s/cart" aria-label="Cart">' + icon('bag') + '</a>' +
-          '<a class="btn" href="/">Order online</a>' +
+          '<a class="btn" href="' + ORDER + '">Order online</a>' +
         '</div>' +
       '</div>' +
       '<nav class="panel" id="mp-nav-panel" aria-label="Menu">' + links +
         '<button type="button" class="p-search">Search</button>' +
-        '<a class="btn" href="/">Order online</a>' +
+        '<a class="btn" href="' + ORDER + '">Order online</a>' +
       '</nav>';
     doc.body.appendChild(bar);
 
@@ -230,13 +235,13 @@
     }
     function openSquareSearch() {
       var sq = squareSticky();
-      if (!sq) { location.href = '/'; return; }   // nothing to hand to
+      if (!sq) { location.href = ORDER; return; }   // nothing to hand to
       doc.documentElement.classList.add('mp-sq-show');
       var btn = null, all = sq.querySelectorAll('button'), k;
       for (k = 0; k < all.length; k++) {
         if (all[k].getAttribute('aria-label') === 'Search') { btn = all[k]; break; }
       }
-      if (!btn) { releaseSquare(); location.href = '/'; return; }
+      if (!btn) { releaseSquare(); location.href = ORDER; return; }
       btn.click();
       // Give Vue a beat to mount the field, then watch for it closing.
       setTimeout(function () {

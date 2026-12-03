@@ -289,7 +289,7 @@
           810
         ]
       ],
-      "order_url": "https://www.flourhousebakery.com/s/order?location=LCTZGX9FFMH5Y",
+      "order_url": "https://www.flourhousebakery.com/?location=LCTZGX9FFMH5Y",
       "todo": "Orders go through Flourhouse's own Square site (flourhousebakery.com = 'Mike & Patty's @ Flourhouse'), which also sells the bakery's breads and pastries. Don't point it at the main mikeandpattys.com site (as on 2026-12-01): that only has M&P's menu. ?location=LCTZGX9FFMH5Y opens it on 140R Adams St.",
       "qr_icon": "icons/flourhouse-f.svg",
       "hide_name": true,
