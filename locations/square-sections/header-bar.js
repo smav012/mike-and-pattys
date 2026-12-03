@@ -201,6 +201,28 @@
       // row; under the bar it is a second header. (The slide-in cart keeps it.)
       'html.mp-full .cko:not(.cko--flyover) .cko__header{display:none}',
 
+      // Cart (the /s/cart page and the slide-in cart): the site's light paper
+      // field with green type, instead of Square's all-green theme. Square's
+      // cart keeps readable class names (cart-item, tip-option, cart-cta...);
+      // its buttons take their colours from --color-* variables.
+      '.cko,.cko .cko-app,.cko .cko__body,.cko .cko__footer{background:#E1F2ED!important;color:#074E44!important}',
+      '.cko .cko-app *:not(svg):not(path):not(img){color:#074E44!important;border-color:rgba(7,78,68,.18)!important}',
+      '.cko button{--color-main:#074E44!important;--color-contrast:#C3E5DD!important;--color-hover:#E3B23A!important;',
+        '--color-active:#E3B23A!important;--color-focus:#E3B23A80!important}',
+      '.cko .cko-app h1{font-family:' + DISPLAY + '!important;text-transform:uppercase;letter-spacing:.01em}',
+      '.cko .checkout-section-header-text{font:900 1.0625rem/1.2 ' + COND + '!important;text-transform:none!important}',
+      '.cko .cart-item__image{background:#F4FAF8!important}',
+      '.cko .tip-option,.cko .cart-add-more-items-button{background:transparent!important;border:1.5px solid #074E44!important;border-radius:0!important}',
+      '.cko .tip-option[aria-pressed=true]{background:#074E44!important}',
+      '.cko .cko-app .tip-option[aria-pressed=true] *{color:#C3E5DD!important}',
+      '.cko .cart-item__actions button{background:transparent!important;border:1.5px solid rgba(7,78,68,.35)!important;border-radius:0!important}',
+      '.cko .cart-item__actions button svg,.cko .cart-item__actions button svg *{fill:#074E44!important;color:#074E44!important}',
+      '.cko .continue-to-checkout-button{background:#074E44!important;border-radius:0!important;font-family:' + COND + '!important}',
+      '.cko .continue-to-checkout-button:hover{background:#E3B23A!important}',
+      '.cko .cko-app .continue-to-checkout-button span:not(svg){color:#C3E5DD!important}',
+      '.cko .cko-app .continue-to-checkout-button:hover span:not(svg){color:#074E44!important}',
+      '.cko .cart--warning,.cko .order-discount-add-input,.cko .order-discount-add-input *{background:#F4FAF8!important}',
+
       '@media(max-width:' + MOBILE_MAX + 'px){',
         '#mp-nav .bar{grid-template-columns:44px 1fr 44px;gap:12px;min-height:72px}',
         '#mp-nav .nav,#mp-nav .actions .btn,#mp-nav .hide-sm{display:none}',
@@ -366,7 +388,8 @@
   // Is one of Square's popups open? Their dialogs stay in the DOM when
   // closed, so check for a visible one; .cko is the slide-in cart.
   function syncDialogs() {
-    var open = false, ds = document.querySelectorAll('[role=dialog], .cko:not(.cko--close)');
+    // Only the slide-in cart: on /s/cart the .cko is the page itself.
+    var open = false, ds = document.querySelectorAll('[role=dialog], .cko--flyover:not(.cko--close)');
     for (var i = 0; i < ds.length && !open; i++) {
       var r = ds[i].getBoundingClientRect();
       if (r.width && r.height && getComputedStyle(ds[i]).visibility !== 'hidden') open = true;
