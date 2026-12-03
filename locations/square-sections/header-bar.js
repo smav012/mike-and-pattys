@@ -55,18 +55,14 @@
   // desktop / phones (the bar is 104 / 72 tall). Files live in
   // locations/assets/branding/.
   var BRAND = 'https://locations.mikeandpattys.com/assets/branding/';
-  var FH_LOGOS = {
-    pennant: { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48, foot: 72 },
-    stacked: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, show: 84, showSm: 58, foot: 120 }
-  };
-  var FH_LOGO = 'pennant';
   var SHOP = null, host = location.hostname;
   if (/(^|\.)flourhousebakery\.com$/.test(host)) {
-    SHOP = FH_LOGOS[FH_LOGO];
-    SHOP.href = SITE + '/locations/newton/';
-    SHOP.label = 'Mike &amp; Patty&#39;s @ Flourhouse';
+    // Pennant lockup in the bar, stacked lockup in the footer.
+    SHOP = { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48,
+      foot: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, h_px: 120 },
+      href: SITE + '/locations/newton/', label: 'Mike &amp; Patty&#39;s @ Flourhouse' };
   } else if (host === 'mike-pattys-bow-market.square.site') {
-    SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50, foot: 92,
+    SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50, foot: { h_px: 92 },
       href: SITE + '/locations/bow-market/', label: 'Mike &amp; Patty&#39;s and Hotbox, Bow Market' };
   }
   // Where Order online goes: on both Square sites that load this bar
@@ -400,7 +396,7 @@
         syncDialogs();
         syncCart();
         if (bar && !bar.isConnected) document.body.appendChild(bar);
-        if (foot && !foot.isConnected) placeFooter();
+        placeFooter();
       }, 120);
     }).observe(document.body, { childList: true, subtree: true });
     // Closing the cart only flips a class, which the observer above skips:
@@ -538,8 +534,9 @@
     doc.head.appendChild(style);
 
     var mark = SHOP
-      ? '<a class="mark" href="' + SHOP.href + '" aria-label="' + SHOP.label + '"><img src="' + SHOP.src +
-          '" alt="" width="' + SHOP.w + '" height="' + SHOP.h + '" loading="lazy" style="--fh:' + SHOP.foot + 'px"></a>'
+      ? '<a class="mark" href="' + SHOP.href + '" aria-label="' + SHOP.label + '"><img src="' + (SHOP.foot.src || SHOP.src) +
+          '" alt="" width="' + (SHOP.foot.w || SHOP.w) + '" height="' + (SHOP.foot.h || SHOP.h) + '" loading="lazy" style="--fh:' +
+          SHOP.foot.h_px + 'px"></a>'
       : '<a class="mark" href="' + SITE + '/" aria-label="Mike &amp; Patty&#39;s home"><img class="flag" src="' + BRAND +
           'M%26P%20Flag_Mint.svg" alt="" width="436" height="153" loading="lazy"></a>';
     var nav = FOOT_LINKS.map(function (col) {
@@ -564,15 +561,15 @@
       '</div>';
     placeFooter();
   }
-  // After Square's app, so it sits at the bottom of every page. Square's Vue
-  // app re-renders its own tree, never <body>'s direct children.
+  // Right after Square's app, so it sits at the bottom of every page. When
+  // this runs Square's page is still <div class="loading-view"> + <div
+  // id="app">, and Vue swaps #app for .app-container once it mounts, so
+  // the body observer calls this again until the footer follows the app.
   function placeFooter() {
     if (!foot) return;
-    var app = document.querySelector('body > .app-container, body > #app, body > div');
-    if (foot.parentNode !== document.body || foot.previousElementSibling !== app) {
-      if (app && app.parentNode === document.body) app.insertAdjacentElement('afterend', foot);
-      else if (!foot.isConnected) document.body.appendChild(foot);
-    }
+    var app = document.querySelector('body > .app-container') || document.querySelector('body > #app');
+    if (app) { if (app.nextElementSibling !== foot) app.insertAdjacentElement('afterend', foot); }
+    else if (!foot.isConnected) document.body.appendChild(foot);
   }
 
   // The tag is deferred, so <body> normally exists already. The bar doesn't
