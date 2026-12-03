@@ -11,8 +11,8 @@
  * Square only runs ordering now, at order.mikeandpattys.com; everything else
  * is the new site, www.mikeandpattys.com. This bar is a copy of the new site's
  * header (site/templates/base.html and the "Header" rules in
- * site/static/css/site.css): mint wordmark on the left, the same five links,
- * line icons and the Order online button, the same sizes and the same 960px
+ * site/static/css/site.css): mint wordmark on the left, the same six links,
+ * line icons and the Order online button, the same sizes and the same 1140px
  * phone breakpoint (hamburger | wordmark | bag). Keep the two in step.
  * The links are hard-coded to the new site, so editing or deleting pages in
  * Square cannot change what this bar shows.
@@ -75,6 +75,7 @@
     ['Locations', '/locations/'],
     ['Catering', '/catering/'],
     ['Rewards', '/rewards/'],
+    ['Gift cards', '/gift-cards/'],
     ['About', '/about/']
   ];
   // Same as the site's account icon (site.json: links.rewards_check).
@@ -83,7 +84,7 @@
   var SHOW_AFTER = 300;   // px down the page before the bar may appear
   var UP_TRIGGER = 40;    // px of upward scroll to bring it in
   var DOWN_HIDE  = 110;   // px of deliberate downward scroll to dismiss
-  var MOBILE_MAX = 960;   // the site's header breakpoint (site.css)
+  var MOBILE_MAX = 1140;  // the site's header breakpoint (site.css)
 
   // Square's own header CTA reads "ORDER ONLINE NOW" and the editor gives no
   // way to shorten it. Set to '' to leave Square's wording alone.
@@ -141,7 +142,7 @@
       // While Square's search is open, its bar is on top and ours steps aside.
       'html.mp-sq-show #mp-nav{visibility:hidden}',
 
-      // site.css: .wrap, .bar, .logo, .nav (desktop, min-width 961px)
+      // site.css: .wrap, .bar, .logo, .nav (desktop, min-width 1141px)
       '#mp-nav .wrap{max-width:1344px;margin:0 auto;padding:0 clamp(24px,5vw,64px)}',
       '#mp-nav .bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;',
         'gap:clamp(32px,4vw,64px);min-height:104px}',
@@ -209,6 +210,7 @@
         '#mp-nav .logo img{height:var(--lh-sm)}',
         'html.mp-full body{padding-top:' + BAR_H_SM + 'px!important}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px){#mp-nav .panel.open{display:none}}',
+      '@media(min-width:' + (MOBILE_MAX + 1) + 'px) and (max-width:1260px){#mp-nav .bar{gap:32px}#mp-nav .nav{gap:20px}}',
       '@media(prefers-reduced-motion:reduce){#mp-nav,#mp-nav.is-in,#mp-nav .btn{transition:none}}'
     ].join('');
     doc.head.appendChild(style);

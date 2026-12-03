@@ -111,7 +111,7 @@ p { margin: 12px 0 0; }
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
 .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: var(--header-h); }
 .nav { display: flex; gap: 28px; }
-.nav a { font-family: var(--label-font); font-weight: 900; font-size: 1rem; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a { font-family: var(--label-font); font-weight: 900; font-size: 1rem; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--mustard); }
 .logo { display: grid; justify-items: center; text-decoration: none; gap: 6px; }
 .logo img { width: 15rem; height: auto; }
@@ -128,15 +128,24 @@ p { margin: 12px 0 0; }
 .menu-panel a:not(.btn) { font-family: var(--display); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; font-size: 2rem; line-height: 1.25; padding: 2px 0; text-decoration: none; }
 .menu-panel .btn { margin-top: 12px; }
 /* Desktop: logo on the left, links right after it, icons + Order on the right,
-   with a taller row and wider spacing than the old centred layout. */
-@media (min-width: 961px) {
+   with a taller row and wider spacing than the old centred layout. The full
+   row (wordmark, six links, icons, Order online) needs about 1,110px, so
+   narrower screens get the phone header (menu button) instead of a squeezed
+   logo. Keep 1140 in step with MOBILE_MAX in
+   locations/square-sections/header-bar.js. */
+@media (min-width: 1141px) {
   :root { --header-h: 6.5rem; }
   .bar { grid-template-columns: auto 1fr auto; gap: clamp(32px, 4vw, 64px); }
   .logo { order: -1; justify-items: start; }
   .logo img { width: 13.5rem; }
   .nav { gap: clamp(24px, 2.6vw, 40px); }
 }
-@media (max-width: 960px) {
+/* Just above the switch: tighter gaps so the six links have room. */
+@media (min-width: 1141px) and (max-width: 1260px) {
+  .bar { gap: 32px; }
+  .nav { gap: 20px; }
+}
+@media (max-width: 1140px) {
   :root { --header-h: 4.5rem; }
   .bar { grid-template-columns: 44px 1fr 44px; gap: 12px; }
   .nav, .actions .btn, .actions .icon-btn.hide-sm { display: none; }
