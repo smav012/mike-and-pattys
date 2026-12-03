@@ -189,7 +189,7 @@
           840
         ]
       ],
-      "order_url": "https://mike-pattys-bow-market.square.site/s/order?location=L53XBTN4HEKNC",
+      "order_url": "https://mike-pattys-bow-market.square.site/?location=L53XBTN4HEKNC",
       "todo": "Order link MUST stay on BOW's own Square site (mike-pattys-bow-market.square.site): its Sandwiches category is limited to 8 AM–1:45 PM. The main mikeandpattys.com Square site has no such limit, so linking there (as on 2026-12-01) let customers order breakfast for Hot Box's evening hours. ?location=L53XBTN4HEKNC opens it on Bow Market instead of the site's default (Newton). Hours are M&P's (8–2); Hot Box evenings are a separate site.",
       "lockup_partner": {
         "file": "icons/hotbox.svg",

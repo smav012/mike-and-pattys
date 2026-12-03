@@ -20,8 +20,8 @@
  * Differences from the site's header, all because this is the ordering site:
  *  - no pickup strip (Square has its own pickup/delivery bar);
  *  - the bag icon is the cart (/s/cart);
- *  - Order online goes to / on order.mikeandpattys.com (its homepage is the
- *    ordering page) and to /s/order on the Bow Market Square site;
+ *  - Order online goes to / (on both Square sites the homepage is the
+ *    ordering page);
  *  - the phone menu adds Search, handed to Square's own search. That button
  *    lives in Square's phone header (hidden below); on desktop Square has no
  *    search there, which is why the desktop row has no search icon
@@ -42,10 +42,10 @@
   'use strict';
 
   var SITE = 'https://www.mikeandpattys.com';
-  // Where Order online goes. order.mikeandpattys.com's homepage is the ordering
-  // page; on the Bow Market site (mike-pattys-bow-market.square.site) / is a
-  // landing page, so ordering is /s/order (its header code adds the shop).
-  var ORDER = location.hostname === 'order.mikeandpattys.com' ? '/' : '/s/order';
+  // Where Order online goes: on both Square sites that load this bar
+  // (order.mikeandpattys.com and mike-pattys-bow-market.square.site) the
+  // homepage is the ordering page; each site's header code adds the shop.
+  var ORDER = '/';
   // Same links, same order as the site's header (base.html: nav).
   var LINKS = [
     ['Menu', '/menu/'],
