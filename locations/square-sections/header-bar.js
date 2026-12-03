@@ -42,6 +42,20 @@
   'use strict';
 
   var SITE = 'https://www.mikeandpattys.com';
+
+  // FULL-TIME MODE. A site's header code turns it on by adding "mp-full" to
+  // <html> (and the early CSS that hides Square's logo/nav row before Square
+  // draws it). Then the bar is always at the top and replaces Square's header;
+  // Square's "Pickup from ... Change" row stays, right under the bar. Without
+  // the class the bar is the scroll-up bar it always was.
+  var FULL = document.documentElement.classList.contains('mp-full');
+  var BAR_H = 104, BAR_H_SM = 72;   // .bar min-height, desktop / phones
+  // Newton orders on its own Square site (flourhousebakery.com,
+  // "Mike & Patty's @ Flourhouse"), so the bar there shows that logo: the
+  // same file Square's header uses.
+  var NEWTON = /(^|\.)flourhousebakery\.com$/.test(location.hostname);
+  var NEWTON_LOGO = 'https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/' +
+    'e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/MPFH1_1725550293.png?width=480&optimize=medium';
   // Where Order online goes: on both Square sites that load this bar
   // (order.mikeandpattys.com and mike-pattys-bow-market.square.site) the
   // homepage is the ordering page; each site's header code adds the shop.
@@ -157,12 +171,31 @@
 
       'html:not(.mp-sq-show) ' + SQ_STICKY + '{display:none!important}',
 
+      // Newton's logo is an image, not the wordmark.
+      '#mp-nav .logo img{display:block;height:72px;width:auto}',
+      // Cart count, copied from Square's cart button.
+      '#mp-nav .cart{position:relative}',
+      '#mp-nav .cart .count{position:absolute;top:3px;right:0;min-width:18px;height:18px;padding:0 5px;',
+        'border-radius:9px;background:#E3B23A;color:#074E44;font:900 11px/18px ' + COND + ';text-align:center}',
+      '#mp-nav .cart .count:empty{display:none}',
+
+      // Full-time mode (the header code repeats the first three rules so
+      // there is no flash before this script runs).
+      'html.mp-full header .header-content{display:none!important}',
+      'html.mp-full body{padding-top:' + BAR_H + 'px!important}',
+      'html.mp-full #mp-nav,html.mp-full #mp-nav.is-in{transform:none;visibility:visible;transition:none}',
+      // Square's popups live low in the page's stacking order; while one is
+      // open the bar steps behind it so it never covers a close button.
+      'html.mp-dlg #mp-nav{z-index:0}',
+
       '@media(max-width:' + MOBILE_MAX + 'px){',
         '#mp-nav .bar{grid-template-columns:44px 1fr 44px;gap:12px;min-height:72px}',
         '#mp-nav .nav,#mp-nav .actions .btn,#mp-nav .hide-sm{display:none}',
         '#mp-nav .menu-btn{display:inline-grid}',
         '#mp-nav .logo{order:0;justify-self:center}',
-        '#mp-nav .logo svg{width:176px}}',
+        '#mp-nav .logo svg{width:176px}',
+        '#mp-nav .logo img{height:52px}',
+        'html.mp-full body{padding-top:' + BAR_H_SM + 'px!important}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px){#mp-nav .panel.open{display:none}}',
       '@media(prefers-reduced-motion:reduce){#mp-nav,#mp-nav.is-in,#mp-nav .btn{transition:none}}'
     ].join('');
@@ -179,11 +212,14 @@
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
         '<button type="button" class="icon-btn menu-btn" aria-expanded="false" ' +
           'aria-controls="mp-nav-panel" aria-label="Open navigation">' + icon('menu') + '</button>' +
-        '<a class="logo" href="' + SITE + '/" aria-label="Mike &amp; Patty&#39;s home">' + WORDMARK + '</a>' +
+        (NEWTON
+          ? '<a class="logo" href="' + SITE + '/locations/newton/" aria-label="Mike &amp; Patty&#39;s @ Flourhouse">' +
+              '<img src="' + NEWTON_LOGO + '" alt="" width="480" height="297"></a>'
+          : '<a class="logo" href="' + SITE + '/" aria-label="Mike &amp; Patty&#39;s home">' + WORDMARK + '</a>') +
         '<div class="actions">' +
           '<a class="icon-btn hide-sm" href="' + SITE + '/locations/" aria-label="Locations">' + icon('pin') + '</a>' +
           '<a class="icon-btn hide-sm" href="' + REWARDS_ACCOUNT + '" aria-label="Rewards account">' + icon('user') + '</a>' +
-          '<a class="icon-btn" href="/s/cart" aria-label="Cart">' + icon('bag') + '</a>' +
+          '<a class="icon-btn cart" href="/s/cart" aria-label="Cart">' + icon('bag') + '<span class="count"></span></a>' +
           '<a class="btn" href="' + ORDER + '">Order online</a>' +
         '</div>' +
       '</div>' +
@@ -263,6 +299,7 @@
     });
 
     // --- scroll ------------------------------------------------------------
+    if (FULL) { bar.classList.add('is-in'); return; }   // always shown
     // Direction alone is too twitchy (a trackpad bounce flips it), so
     // accumulate distance per direction and require a real move to dismiss.
     var last = window.scrollY, up = 0, down = 0, ticking = false;
@@ -311,8 +348,30 @@
   // re-apply on DOM churn (debounced; the regex stops matching once the text
   // is ours, so this cannot feed itself). The same pass puts our bar back if
   // anything ever detaches it.
+  // Is one of Square's popups open? Their dialogs stay in the DOM when
+  // closed, so check for a visible one; .cko is the slide-in cart.
+  function syncDialogs() {
+    var open = false, ds = document.querySelectorAll('[role=dialog], .cko:not(.cko--close)');
+    for (var i = 0; i < ds.length && !open; i++) {
+      var r = ds[i].getBoundingClientRect();
+      if (r.width && r.height && getComputedStyle(ds[i]).visibility !== 'hidden') open = true;
+    }
+    document.documentElement.classList.toggle('mp-dlg', open);
+  }
+  // Square's cart button reads "1 items"; show that number on our bag.
+  function syncCart() {
+    if (!bar) return;
+    var sq = document.querySelector('button.mini-cart-icon, button[aria-label="Cart icon"]');
+    var n = sq ? parseInt((sq.textContent || '').replace(/^\D+/, ''), 10) : 0;
+    var el = bar.querySelector('.cart .count'), txt = n > 0 ? String(n) : '';
+    if (el && el.textContent !== txt) el.textContent = txt;
+    var a = bar.querySelector('.cart');
+    if (a) a.setAttribute('aria-label', n > 0 ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart');
+  }
+
   function watchBody() {
     retextSquareCTA();
+    syncCart();
     if (!window.MutationObserver) return;
     var pending = false;
     new MutationObserver(function () {
@@ -321,9 +380,16 @@
       setTimeout(function () {
         pending = false;
         retextSquareCTA();
+        syncDialogs();
+        syncCart();
         if (bar && !bar.isConnected) document.body.appendChild(bar);
       }, 120);
     }).observe(document.body, { childList: true, subtree: true });
+    // Closing the cart only flips a class, which the observer above skips:
+    // look again shortly after any click or key.
+    function later() { setTimeout(syncDialogs, 60); setTimeout(syncDialogs, 450); }
+    document.addEventListener('click', later, true);
+    document.addEventListener('keyup', later, true);
   }
 
   // ---------------------------------------------------------------------
