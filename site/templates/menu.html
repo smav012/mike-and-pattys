@@ -8,7 +8,7 @@
   <div class="wrap">
     <h1>Menu</h1>
     <p class="lead">Made to order on bread we bake ourselves. Prices and what's on today are in online ordering.</p>
-    <p class="menu-key"><span class="star" aria-hidden="true">★</span> Our faves</p>
+    <p class="menu-key"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> Our faves</p>
     <p class="muted" id="menu-scope">Showing what most shops carry. Choose a pickup location above to see that shop's full menu, extras included.</p>
     <div class="btn-row"><a class="btn btn-primary" href="{{ site.links.order }}" data-mp-link="order">Order online</a></div>
     <nav class="chips" aria-label="Menu sections">
@@ -17,7 +17,7 @@
   </div>
 </section>
 
-<div class="wrap">
+<div class="wrap menu-body">
 {% for sec in menu.sections %}
   {# Sections with nothing in the shared menu (Lunch) stay hidden until a shop that has them is picked #}
   <section class="menu-section" id="{{ sec.id }}"{% if not sec.core %} hidden{% endif %}>

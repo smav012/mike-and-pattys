@@ -5,7 +5,7 @@
 <ul class="menu-items{{ cls }}">
   {% for it in group %}
   <li{% if it.at %} data-at="{{ it.at | join(' ') }}"{% endif %}{% if core_min and (it.at or [])|length < core_min %} class="extra" hidden{% endif %}>
-    <h3>{% if it.fave %}<span class="star" aria-label="Fave">★</span>{% endif %}{{ it.name }}</h3>
+    <h3>{% if it.fave %}<svg class="star" role="img" aria-label="Fave"><use href="#i-star"/></svg>{% endif %}{{ it.name }}</h3>
     {% if it.desc %}<p>{{ it.desc }}</p>{% endif %}
     {% for n in it.notes or [] %}<p class="label">{{ n }}</p>{% endfor %}
   </li>

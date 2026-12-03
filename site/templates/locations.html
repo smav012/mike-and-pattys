@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% from "_deco.html" import stars %}
+{% set has_email_band = true %}{# the footer skips its own sign-up #}
+{% from "_deco.html" import stars, email_band %}
 {% block description %}Every Mike & Patty's: hours, addresses and online ordering.{% endblock %}
 {% block main %}
 <section class="page-head theme-green has-stars">
@@ -9,26 +10,26 @@
     <p class="lead">Hours, directions and ordering for every shop</p>
   </div>
 </section>
-<section class="section theme-green" style="padding-top:0">
+{# One mint band: the shop tiles, then what's opening soon. #}
+<section class="section theme-mint loc-list">
   <div class="wrap">
     <div class="tiles">
       {% for l in locations %}
-      <a class="tile" href="/locations/{{ l.slug }}/" data-hours='{{ l.hours | tojson }}'>
+      <a class="tile theme-green" href="/locations/{{ l.slug }}/" data-hours='{{ l.hours | tojson }}'>
         <span class="tile-art">{% if l.icon_svg %}{{ l.icon_svg | safe }}{% else %}<img class="shop-icon" src="/brand/smiley-mint.svg" alt="">{% endif %}</span>
         <span class="tile-text"><h3>{{ l.name }}</h3>{% if l.town != l.name %}<span class="muted">{{ l.town }}</span>{% endif %}<span class="status">{{ l.hours_lead }}</span></span>
       </a>
       {% endfor %}
     </div>
-  </div>
-</section>
-{% if openings %}
-<section class="section">
-  <div class="wrap">
-    <div class="head"><p class="label">Coming soon</p><h2>Opening soon</h2></div>
-    <div class="btn-row" style="margin-top:0">
-      {% for o in openings %}<a class="btn" href="https://locations.mikeandpattys.com/{{ o.slug }}/">{{ o.name }}</a>{% endfor %}
+    {% if openings %}
+    <div class="loc-openings">
+      <div class="head"><h2>Opening soon</h2></div>
+      <div class="btn-row" style="margin-top:0">
+        {% for o in openings %}<a class="btn" href="https://locations.mikeandpattys.com/{{ o.slug }}/">{{ o.name }}</a>{% endfor %}
+      </div>
     </div>
+    {% endif %}
   </div>
 </section>
-{% endif %}
+{{ email_band(site, "") }}
 {% endblock %}

@@ -1,0 +1,12 @@
+# Netlify response headers for the new mikeandpattys.com.
+# By default Netlify makes browsers re-check every file on every visit. Images and
+# illustrations rarely change, so let browsers keep them for a day and quietly
+# re-check in the background for a week after that. A replaced image (same file
+# name, e.g. from Pages CMS) shows up for returning visitors within a day.
+# CSS is versioned (site.css?v=…) and pages must stay fresh, so neither is listed.
+
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

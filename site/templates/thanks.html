@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% from "_deco.html" import stars %}
+{% from "_deco.html" import stars, smiley %}
 {# After a form is sent. The forms post to /thanks/catering/ and /thanks/contact/
    (kind), so each gets its own message; /thanks/ is the general fallback. #}
 {% block main %}
 <section class="section thanks has-stars">
-  {{ stars([("right:12%;top:18%", 26, 12, "m"), ("right:6%;top:46%", 16, -10, "g!"), ("left:4%;bottom:14%", 14, 18, "m!")]) }}
+  {{ stars([("right:6%;top:46%", 16, -10, "g!"), ("left:4%;bottom:14%", 14, 18, "m!")]) }}
   <div class="wrap thanks-grid">
     <div>
       {% if kind == "catering" %}
@@ -25,7 +25,7 @@
         <a class="btn" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
       </div>
     </div>
-    <img class="thanks-art" src="/brand/{{ 'eggy-coffee.svg' if kind == 'catering' else 'eggy-walk.svg' }}" alt="" width="200" height="180">
+    <span class="thanks-art-wrap" data-burst-auto><span class="star-burst burst-fill" aria-hidden="true"></span>{% if kind == 'catering' %}{{ smiley("thanks-art thanks-smiley") }}{% else %}<img class="thanks-art" src="/brand/eggy-walk.svg" alt="" width="200" height="180">{% endif %}</span>
   </div>
 </section>
 {% if kind %}

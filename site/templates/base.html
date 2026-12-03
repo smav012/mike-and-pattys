@@ -27,6 +27,12 @@
 <meta name="theme-color" content="#074E44">
 {# Preview builds stay out of Google; the live build (build.py: live) gets a canonical link instead. #}
 {% if live %}<link rel="canonical" href="{{ origin }}{{ path }}">{% else %}<meta name="robots" content="noindex">{% endif %}
+{# Fonts live on Square's CDN (see @font-face in site.css; these URLs must match it).
+   Connect early and fetch the two used above the fold on every page: headings
+   (ExtraComp Black) and body text (Regular). #}
+<link rel="preconnect" href="https://e73c79618ff1da015b84.cdn6.editmysite.com" crossorigin>
+<link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
 <script>
@@ -98,7 +104,7 @@
   {{ stars([("left:calc(var(--gutter) + 11.75rem);top:30px", 16, 14, "m!")]) }}{# one star by the pennant tip, clear of the email box #}
   <div class="wrap">
     <div class="footer-brand">
-      <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="436" height="153"></a>
+      <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="436" height="153" loading="lazy"></a>
       {# Email list lives in Square Marketing: the button opens Square's own sign-up. #}
       {% if not has_email_band %}<div class="footer-email">
         <p class="footer-email-title">Get the M&amp;P email</p>
@@ -250,6 +256,143 @@
     // listing link already opens the app, so only searches become geo: links.
     if (ios && apple) a.href = apple;
     else if (q) a.href = ios ? 'https://maps.apple.com/?q=' + encodeURIComponent(q) : 'geo:0,0?q=' + encodeURIComponent(q);
+  });
+})();
+/* Motion (the CSS is the "Motion" block at the end of site.css). Nothing runs
+   when the device asks for reduced motion. */
+(function () {
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  if ('IntersectionObserver' in window) {
+    /* Sections rise in. Only blocks that start below the fold are hidden, so
+       nothing on screen at load ever flashes. Blocks that arrive together are
+       staggered 80ms apart. Afterwards the classes come off, so each element's
+       own hover transitions work again. */
+    var REVEAL = '.head-row, .section > .wrap > .head, .lineup > figure, .tiles > a.tile, .reviews > .review, ' +
+                 '.pair > .panel, .menu-section, .rows > li, .rw-perks > li, .about-pair, .email-band-row';
+    var reveal = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, delay = Math.min(k++, 5) * 80;
+        reveal.unobserve(el);
+        el.style.transitionDelay = delay + 'ms';
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 800 + delay);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    var fold = window.innerHeight * 0.94;
+    [].forEach.call(document.querySelectorAll(REVEAL), function (el) {
+      var r = el.getBoundingClientRect();
+      if (!r.height || r.top < fold) return;
+      el.classList.add('rv');
+      reveal.observe(el);
+    });
+    /* A jump (End key, a #link) can carry blocks past the screen without them
+       ever being on it; show those at once instead of leaving them hidden. */
+    var sweep = 0;
+    addEventListener('scroll', function () {
+      if (sweep) return;
+      sweep = setTimeout(function () {
+        sweep = 0;
+        [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function (el) {
+          if (el.getBoundingClientRect().bottom < 0) { reveal.unobserve(el); el.classList.remove('rv'); }
+        });
+      }, 150);
+    }, { passive: true });
+
+    /* Mascots bob once (the Rewards Eggy starts waving), when most of him is in view. */
+    var bob = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('bob'); bob.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    [].forEach.call(document.querySelectorAll('.panel .art, .rw-eggy, .thanks-art'), function (el) { bob.observe(el); });
+  }
+
+  /* Hero drift: the sandwich slides at 90% of scroll speed, the faint star at 70%. */
+  var sando = document.querySelector('.split-hero-sando');
+  if (sando) {
+    var hero = sando.closest('section'), star = hero.querySelector('.hero-bg-star'), queued = false;
+    var drift = function () {
+      queued = false;
+      var y = Math.min(window.scrollY, hero.offsetHeight);
+      sando.style.setProperty('--drift', (y * 0.1).toFixed(1) + 'px');
+      if (star) star.style.setProperty('--drift', (y * 0.3).toFixed(1) + 'px');
+    };
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(drift); } }, { passive: true });
+    drift();
+  }
+
+  /* Star bursts (CSS: .star-burst). burst(box, o) throws o.n sprinkle stars
+     out of box: they start o.start of the way to its edge (0 = the centre,
+     hidden behind whatever sits on top) and land o.reach (times the box's
+     short side) beyond it. Never more than one burst per box per half second,
+     and no star lands off screen. */
+  var COLORS = ['var(--mustard)', 'var(--mustard)', 'var(--mint)', '#218e83'];
+  function burst(box, o) {
+    var now = Date.now();
+    if (!box || now - (box._last || 0) < 500) return;
+    box._last = now;
+    var r = box.getBoundingClientRect(), hw = r.width / 2, hh = r.height / 2, m = Math.min(r.width, r.height);
+    var cx = r.left + hw, room = document.documentElement.clientWidth;
+    for (var i = 0; i < o.n; i++) {
+      var a = (i / o.n) * 2 * Math.PI + (Math.random() - 0.5) * 0.5, c = Math.cos(a), sn = Math.sin(a);
+      var out = m * (o.reach[0] + Math.random() * (o.reach[1] - o.reach[0]));
+      var size = o.size[0] + Math.random() * (o.size[1] - o.size[0]);
+      var dx = c * (hw * 0.8 + out), dy = sn * (hh * 0.8 + out);
+      dx = Math.max(12 + size / 2 - cx, Math.min(dx, room - 12 - size / 2 - cx));
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 46.42 44.35');
+      s.innerHTML = '<use href="#i-star"/>';
+      s.style.cssText = '--x0:' + (c * hw * o.start).toFixed(0) + 'px;--y0:' + (sn * hh * o.start).toFixed(0) + 'px;' +
+        '--dx:' + dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;' +
+        '--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--s:' + size.toFixed(0) + 'px;' +
+        'color:' + COLORS[i % COLORS.length] + ';animation-delay:' + (Math.random() * 60).toFixed(0) + 'ms';
+      s.addEventListener('animationend', function () { this.remove(); });
+      box.appendChild(s);
+    }
+  }
+
+  /* Smiley badges (home hero, catering thank-you): hovering tips them, spins
+     the scallop and blinks on desktop (CSS); a tap does the same on phones (.poke). */
+  [].forEach.call(document.querySelectorAll('.smiley-badge'), function (b) {
+    b.addEventListener('click', function () {
+      b.classList.remove('poke');
+      void b.getBoundingClientRect();   // restart the blink if tapped again
+      b.classList.add('poke');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.classList.remove('poke'); }, 1400);
+    });
+  });
+  /* The home one also bursts stars out from behind it. (The thank-you one
+     bursts through its wrapper, below.) */
+  var badge = document.querySelector('.hero-badge'), badgeBurst = document.querySelector('.badge-burst');
+  var BADGE = { n: 12, size: [14, 28], reach: [0.3, 0.9], start: 0 };
+  if (badge) {
+    badge.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') burst(badgeBurst, BADGE); });
+    badge.addEventListener('click', function () { burst(badgeBurst, BADGE); });
+  }
+
+  /* Join Rewards buttons ([data-burst]): a small burst from the button's edges
+     on hover. Phones skip it: a tap goes straight to the link. */
+  var BUTTON = { n: 10, size: [10, 18], reach: [0.4, 1.2], start: 0.85 };
+  [].forEach.call(document.querySelectorAll('[data-burst]'), function (el) {
+    var box = document.createElement('span');
+    box.className = 'star-burst burst-fill';
+    box.setAttribute('aria-hidden', 'true');
+    el.appendChild(box);
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') burst(box, BUTTON); });
+  });
+
+  /* Thank-you pages ([data-burst-auto]): the Eggy celebrates the sent form
+     with a burst from behind him as the page opens, and again on hover or tap. */
+  var THANKS = { n: 14, size: [14, 26], reach: [0.25, 0.7], start: 0 };
+  [].forEach.call(document.querySelectorAll('[data-burst-auto]'), function (el) {
+    var box = el.querySelector('.star-burst');
+    setTimeout(function () { burst(box, THANKS); }, 450);
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') burst(box, THANKS); });
+    el.addEventListener('click', function () { burst(box, THANKS); });
   });
 })();
 </script>

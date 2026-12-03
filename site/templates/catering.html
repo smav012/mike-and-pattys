@@ -5,6 +5,7 @@
 {# Hero and shop picker follow the Square "Catering-1" draft:
    big mint type on green, the Carolina Caviar cut-out running off the edge. #}
 <section class="split-hero theme-green has-stars">
+  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true">
   {{ stars([("left:2%;top:12%", 18, -12, "m!"), ("left:46%;top:14%", 14, 10, "t!"), ("left:40%;bottom:14%", 22, 16, "m!")]) }}
   <div class="wrap">
     <div class="split-hero-text">
@@ -16,7 +17,7 @@
         <a class="btn" href="#catering-faq">Catering FAQ</a>
       </div>
     </div>
-    <img class="split-hero-sando" src="/img/sandos/carolina-caviar.webp" width="900" height="590" alt="">
+    <img class="split-hero-sando" src="/img/sandos/carolina-caviar.webp" width="900" height="590" alt="" fetchpriority="high">
   </div>
 </section>
 
@@ -120,7 +121,7 @@
       <figure class="review" style="margin-top:16px"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>They were right on time and the office loved everything we ordered.</blockquote><figcaption>Jacob, Boston</figcaption></figure>
     </aside>
   </div>
-  <img class="catering-eggy" src="/brand/eggy-coffee.svg" alt="" width="200" height="200">
+  <img class="catering-eggy" src="/brand/eggy-coffee.svg" alt="" width="200" height="200" loading="lazy">
 </section>
 
 <section class="section theme-mint has-stars" id="catering-faq">
