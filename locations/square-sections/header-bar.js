@@ -122,6 +122,20 @@
     '<path d="M0,1.13h21.56l8.32,64.7h.14L38.34,1.13h21.57v104.3h-17.2v-46.79c0-7.47.14-14.8.14-20.3h-.28c-.56,7.61-1.55,16.07-2.26,21.71l-6.77,45.39h-9.44l-6.91-45.24c-.85-6.2-1.41-11.98-2.25-21.71h-.28c.14,2.96.14,12.54.14,20.16v46.79H0V1.13Z"/><path d="M69.63,1.13h18.18v104.3h-18.18V1.13Z"/><path d="M96.35,1.13h17.76v44.12c1.83-8.03,3.81-15.36,6.06-22.27l7.05-21.85h15.65l-14.09,40.59,16.21,63.71h-18.18l-10.15-43.55-2.54,7.89v35.66h-17.76V1.13Z"/><path d="M148.7,1.13h37.35v15.93h-19.17v25.51h13.39v14.94h-13.39v32.56h19.87v15.36h-38.06V1.13Z"/><path d="M208.64,81.33c0-13.95,7.05-24.24,14.38-31.71-3.52-8.74-5.78-15.64-5.78-24.81,0-18.89,11.98-24.81,21.14-24.81,14.24,0,18.75,9.16,18.75,20.86,0,14.24-8.74,24.24-16.49,31.29.85,2.11,1.83,3.81,2.96,6.2,2.54,5.07,5.22,9.44,7.75,13.25,1.41-6.06,2.11-13.25,2.54-21.14h14.52c-.85,12.4-2.68,23.82-5.78,32.98,2.82,3.24,5.5,5.07,7.89,5.64v16.63c-5.92-.42-11.42-3.1-16.63-7.75-4.93,5.36-11.42,8.32-20.16,8.32-15.93,0-25.09-9.3-25.09-24.95ZM243.73,88.09c-3.81-4.93-7.47-10.85-10.99-17.34-.99-1.83-2.25-3.95-3.1-6.34-2.25,4.37-3.95,10.15-3.95,15.79s2.26,11.98,9.87,11.98c3.52,0,6.06-1.55,8.17-4.09ZM242.32,22.27c0-4.79-1.41-7.61-4.23-7.61-3.38,0-5.07,3.66-5.07,9.16,0,5.92,1.13,11.13,2.82,16.35,3.81-5.22,6.48-11.7,6.48-17.9Z"/><path d="M292.39,1.13h21.14c12.97,0,25.93,5.36,25.93,33.69,0,32-13.95,35.1-26.5,35.1h-2.68v35.52h-17.9V1.13ZM313.25,54.55c4.93,0,8.32-2.4,8.32-19.45,0-16.07-3.38-18.04-8.46-18.04h-2.82v37.49h2.96Z"/><path d="M352.29.7h18.89l17.05,104.72h-18.46l-2.96-23.4h-11.56l-2.96,23.4h-17.2L352.29.7ZM365.83,69.49c-.7-6.34-2.82-22.97-3.38-28.05-.56-3.81-.85-7.47-1.27-11.56h-.14c-.42,4.23-.85,7.75-1.27,11.56-.56,5.22-2.68,21.71-3.52,28.05h9.58Z"/><path d="M396.55,17.05h-13.67V1.13h45.53v15.93h-13.53v88.37h-18.32V17.05Z"/><path d="M446.87,17.05h-13.67V1.13h45.53v15.93h-13.53v88.37h-18.32V17.05Z"/><path d="M498.12,71.04L481.91,1.13h18.32l5.36,27.91c.99,6.2,2.26,13.39,2.82,18.61h.28c.42-5.36,1.83-12.4,2.96-18.61l5.07-27.91h16.07l-16.35,69.91v34.39h-18.32v-34.39Z"/><path d="M544.91,21.85h-8.6V1.13h19.45v18.75l-8.46,20.86h-7.33l4.93-18.89Z"/><path d="M558.73,73.43l16.91-1.27c1.41,14.8,2.96,19.03,8.17,19.03,4.09,0,6.34-2.96,6.34-9.3,0-8.88-6.34-14.8-13.39-22.69-7.75-8.74-16.35-17.9-16.35-33.4S568.31.14,582.97.14c17.62,0,22.83,10.99,24.1,30.87l-17.05,1.55c-.85-14.94-2.96-16.63-6.77-16.63-3.38,0-4.79,3.24-4.79,8.03,0,10.29,6.06,16.21,12.83,23.54,8.03,8.6,16.77,16.77,16.77,33.4s-8.74,25.51-24.38,25.51c-20.01,0-23.54-13.81-24.95-32.98Z"/>' +
     '</g></svg>';
 
+  // Square shop names for the pickup strip (Square's own row only shows
+  // the street address). Location id first, street as a fallback.
+  var SHOP_NAMES = {
+    L90YWXKZSV29C: 'Jamaica Plain', LFX8SKYCCVBZT: 'Bay Village', L7YN27ECN5BZ7: 'Lexington',
+    L53XBTN4HEKNC: 'Bow Market', LCTZGX9FFMH5Y: 'Newton'
+  };
+  var STREET_NAMES = [
+    [/388 Centre/i, 'Jamaica Plain'], [/12 Church/i, 'Bay Village'], [/100 High/i, 'High Street Place'],
+    [/Bow Market/i, 'Bow Market'], [/Woburn/i, 'Lexington'], [/Adams/i, 'Newton']
+  ];
+  var STRIP_H = 40;
+  var CHEV = '<svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">' +
+    '<path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
   var bar = null;
 
   function build() {
@@ -197,6 +211,24 @@
       // Square's popups live low in the page's stacking order; while one is
       // open the bar steps behind it so it never covers a close button.
       'html.mp-dlg #mp-nav{z-index:0}',
+      // Pickup strip: the site's .pickup bar (site.css), on top of the bar.
+      // It shows Square's own pickup/delivery row and opens Square's picker.
+      '#mp-nav .strip{display:none;background:#053c34}',
+      'html.mp-full.mp-strip #mp-nav .strip{display:block}',
+      'html.mp-full.mp-strip header .header__fulfillment{display:none!important}',
+      'html.mp-full.mp-strip body{padding-top:' + (STRIP_H + BAR_H) + 'px!important}',
+      '#mp-nav .strip .wrap{display:flex;align-items:center;gap:16px;min-height:' + STRIP_H + 'px;font:400 14px/1.4 "BentonSans","BentonSans-Regular",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}',
+      '#mp-nav .strip .where{all:unset;display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer;color:#C3E5DD;font:inherit}',
+      '#mp-nav .strip .where:hover .lbl,#mp-nav .strip .where:focus-visible .lbl{text-decoration:underline;text-underline-offset:.2em}',
+      '#mp-nav .strip .where:focus-visible{outline:3px solid #E3B23A;outline-offset:3px}',
+      '#mp-nav .strip strong{font:900 14px/1.4 ' + COND + '}',
+      '#mp-nav .strip .when{color:#A8C4BD;white-space:nowrap}',
+      '#mp-nav .strip .chev{flex-shrink:0}',
+      '#mp-nav .strip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '@media(max-width:600px){#mp-nav .strip .when{display:none}#mp-nav .strip .where{font-size:13px;max-width:100%}}',
+      // The footer waits for Square's page, or it shows up alone while
+      // Square's loading screen is still up.
+      'html:not(.mp-ready) #mp-foot{display:none}',
       // Square's cart page has its own "Continue Shopping / Mike & Patty's"
       // row; under the bar it is a second header. (The slide-in cart keeps it.)
       'html.mp-full .cko:not(.cko--flyover) .cko__header{display:none}',
@@ -230,7 +262,8 @@
         '#mp-nav .logo{order:0;justify-self:center}',
         '#mp-nav .logo svg{width:176px}',
         '#mp-nav .logo img{height:var(--lh-sm)}',
-        'html.mp-full body{padding-top:' + BAR_H_SM + 'px!important}}',
+        'html.mp-full body{padding-top:' + BAR_H_SM + 'px!important}',
+        'html.mp-full.mp-strip body{padding-top:' + (STRIP_H + BAR_H_SM) + 'px!important}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px){#mp-nav .panel.open{display:none}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px) and (max-width:1260px){#mp-nav .bar{gap:32px}#mp-nav .nav{gap:20px}}',
       '@media(prefers-reduced-motion:reduce){#mp-nav,#mp-nav.is-in,#mp-nav .btn{transition:none}}'
@@ -244,6 +277,10 @@
     bar = doc.createElement('div');
     bar.id = 'mp-nav';
     bar.innerHTML =
+      '<div class="strip"><div class="wrap">' +
+        '<button type="button" class="where">' + icon('pin') + '<span class="lbl"></span>' + CHEV + '</button>' +
+        '<span class="when"></span>' +
+      '</div></div>' +
       '<div class="wrap bar">' +
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
         '<button type="button" class="icon-btn menu-btn" aria-expanded="false" ' +
@@ -407,10 +444,48 @@
     if (a) a.setAttribute('aria-label', n > 0 ? 'Cart, ' + n + (n === 1 ? ' item' : ' items') : 'Cart');
   }
 
+  // Copy Square's pickup row into our strip ("Pickup from 388 Centre St" /
+  // "Tomorrow at 8:15 AM" -> "Pickup from Jamaica Plain"). Full mode only.
+  function shopName(street) {
+    var id = (location.search.match(/[?&]location=(L[A-Z0-9]+)/) || [])[1];
+    if (!id) { try { id = JSON.parse(localStorage.getItem('order-online:selected-location')).locationID; } catch (e) {} }
+    if (id && SHOP_NAMES[id]) return SHOP_NAMES[id];
+    for (var i = 0; i < STREET_NAMES.length; i++) if (STREET_NAMES[i][0].test(street)) return STREET_NAMES[i][1];
+    return street;
+  }
+  function syncStrip() {
+    if (!FULL || !bar) return;
+    var row = document.querySelector('header .site-wide-fulfillment__text');
+    var ps = row ? row.querySelectorAll('p') : [];
+    var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
+    var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
+    var html = document.documentElement;
+    if (!main) { html.classList.remove('mp-strip'); return; }
+    var lbl = m ? m[1] + ' <strong>' + (/^pickup/i.test(m[1]) ? shopName(m[2]) : m[2]) + '</strong>' : main;
+    var el = bar.querySelector('.strip .lbl');
+    if (el.innerHTML !== lbl) el.innerHTML = lbl;
+    var when = ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
+    var w = bar.querySelector('.strip .when');
+    if (w.textContent !== when) w.textContent = when;
+    html.classList.add('mp-strip');
+  }
+  function syncReady() {
+    var html = document.documentElement;
+    if (html.classList.contains('mp-ready')) return;
+    if (!document.querySelector('body > .loading-view') && document.querySelector('body > .app-container')) html.classList.add('mp-ready');
+  }
+
   function watchBody() {
     retextSquareCTA();
     syncCart();
-    if (!window.MutationObserver) return;
+    syncStrip();
+    syncReady();
+    setTimeout(function () { document.documentElement.classList.add('mp-ready'); }, 10000);   // never hide it for good
+    if (bar) bar.querySelector('.strip .where').addEventListener('click', function () {
+      var b = document.querySelector('header .site-wide-fulfillment__edit');
+      if (b) b.click();
+    });
+    if (!window.MutationObserver) { document.documentElement.classList.add('mp-ready'); return; }
     var pending = false;
     new MutationObserver(function () {
       if (pending) return;
@@ -420,6 +495,8 @@
         retextSquareCTA();
         syncDialogs();
         syncCart();
+        syncStrip();
+        syncReady();
         if (bar && !bar.isConnected) document.body.appendChild(bar);
         placeFooter();
       }, 120);
