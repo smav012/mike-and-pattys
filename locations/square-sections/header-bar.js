@@ -50,12 +50,25 @@
   // the class the bar is the scroll-up bar it always was.
   var FULL = document.documentElement.classList.contains('mp-full');
   var BAR_H = 104, BAR_H_SM = 72;   // .bar min-height, desktop / phones
-  // Newton orders on its own Square site (flourhousebakery.com,
-  // "Mike & Patty's @ Flourhouse"), so the bar there shows that logo: the
-  // same file Square's header uses.
-  var NEWTON = /(^|\.)flourhousebakery\.com$/.test(location.hostname);
-  var NEWTON_LOGO = 'https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/' +
-    'e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/MPFH1_1725550293.png?width=480&optimize=medium';
+  // Partner shops order on their own Square sites, so the bar there shows
+  // that shop's lockup instead of the wordmark. h / hSm: logo height in px on
+  // desktop / phones (the bar is 104 / 72 tall). Files live in
+  // locations/assets/branding/.
+  var BRAND = 'https://locations.mikeandpattys.com/assets/branding/';
+  var FH_LOGOS = {
+    pennant: { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48 },
+    stacked: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, show: 84, showSm: 58 }
+  };
+  var FH_LOGO = 'pennant';
+  var SHOP = null, host = location.hostname;
+  if (/(^|\.)flourhousebakery\.com$/.test(host)) {
+    SHOP = FH_LOGOS[FH_LOGO];
+    SHOP.href = SITE + '/locations/newton/';
+    SHOP.label = 'Mike &amp; Patty&#39;s @ Flourhouse';
+  } else if (host === 'mike-pattys-bow-market.square.site') {
+    SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50,
+      href: SITE + '/locations/bow-market/', label: 'Mike &amp; Patty&#39;s and Hotbox, Bow Market' };
+  }
   // Where Order online goes: on both Square sites that load this bar
   // (order.mikeandpattys.com and mike-pattys-bow-market.square.site) the
   // homepage is the ordering page; each site's header code adds the shop.
@@ -171,8 +184,8 @@
 
       'html:not(.mp-sq-show) ' + SQ_STICKY + '{display:none!important}',
 
-      // Newton's logo is an image, not the wordmark.
-      '#mp-nav .logo img{display:block;height:72px;width:auto}',
+      // A partner shop's lockup is an image, not the wordmark.
+      '#mp-nav .logo img{display:block;height:var(--lh);width:auto;max-width:none}',
       // Cart count, copied from Square's cart button.
       '#mp-nav .cart{position:relative}',
       '#mp-nav .cart .count{position:absolute;top:3px;right:0;min-width:18px;height:18px;padding:0 5px;',
@@ -187,6 +200,9 @@
       // Square's popups live low in the page's stacking order; while one is
       // open the bar steps behind it so it never covers a close button.
       'html.mp-dlg #mp-nav{z-index:0}',
+      // Square's cart page has its own "Continue Shopping / Mike & Patty's"
+      // row; under the bar it is a second header. (The slide-in cart keeps it.)
+      'html.mp-full .cko:not(.cko--flyover) .cko__header{display:none}',
 
       '@media(max-width:' + MOBILE_MAX + 'px){',
         '#mp-nav .bar{grid-template-columns:44px 1fr 44px;gap:12px;min-height:72px}',
@@ -194,7 +210,7 @@
         '#mp-nav .menu-btn{display:inline-grid}',
         '#mp-nav .logo{order:0;justify-self:center}',
         '#mp-nav .logo svg{width:176px}',
-        '#mp-nav .logo img{height:52px}',
+        '#mp-nav .logo img{height:var(--lh-sm)}',
         'html.mp-full body{padding-top:' + BAR_H_SM + 'px!important}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px){#mp-nav .panel.open{display:none}}',
       '@media(prefers-reduced-motion:reduce){#mp-nav,#mp-nav.is-in,#mp-nav .btn{transition:none}}'
@@ -212,9 +228,10 @@
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
         '<button type="button" class="icon-btn menu-btn" aria-expanded="false" ' +
           'aria-controls="mp-nav-panel" aria-label="Open navigation">' + icon('menu') + '</button>' +
-        (NEWTON
-          ? '<a class="logo" href="' + SITE + '/locations/newton/" aria-label="Mike &amp; Patty&#39;s @ Flourhouse">' +
-              '<img src="' + NEWTON_LOGO + '" alt="" width="480" height="297"></a>'
+        (SHOP
+          ? '<a class="logo" href="' + SHOP.href + '" aria-label="' + SHOP.label + '">' +
+              '<img src="' + SHOP.src + '" alt="" width="' + SHOP.w + '" height="' + SHOP.h + '" ' +
+              'style="--lh:' + SHOP.show + 'px;--lh-sm:' + SHOP.showSm + 'px"></a>'
           : '<a class="logo" href="' + SITE + '/" aria-label="Mike &amp; Patty&#39;s home">' + WORDMARK + '</a>') +
         '<div class="actions">' +
           '<a class="icon-btn hide-sm" href="' + SITE + '/locations/" aria-label="Locations">' + icon('pin') + '</a>' +
