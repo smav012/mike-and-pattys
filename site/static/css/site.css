@@ -343,6 +343,22 @@ h3 .star { font-size: .9em; margin-right: 4px; }
   .pair.trio .panel .art { width: 10.5rem; }
   .gift-art { top: auto; bottom: 44px; translate: none; width: 12.5rem; right: 36px; }
 }
+/* The row is tighter than a normal section, and on desktop wider than the
+   page column so the three cards get room. From 1600px the cards are wide
+   enough for the art to sit beside the button instead of under it. */
+.home-cards { padding-block: clamp(48px, 5vw, 80px); }
+@media (min-width: 1141px) { .pair.trio { max-width: 104rem; } }
+@media (min-width: 1600px) {
+  .pair.trio .panel { padding: 48px; min-height: 0; }
+  .pair.trio .panel:has(.art) { padding-bottom: 48px; }
+  .pair.trio .gift-panel { padding-bottom: 104px; }   /* the card stack is taller than Eggy */
+  .pair.trio .panel .art { width: 9.5rem; }
+  .gift-art { width: 10rem; bottom: 30px; right: 30px; }
+  .gift-back { transform: translate(-18%, -16%) rotate(-10deg); }
+}
+@media (min-width: 1600px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .gift-panel:hover .gift-back, .gift-panel:focus-within .gift-back { transform: translate(-26%, -26%) rotate(-16deg); }
+}
 @media (max-width: 760px) {
   .pair.trio .gift-panel { padding-right: clamp(32px, 4vw, 56px); padding-bottom: 12rem; }
   .gift-art { top: auto; bottom: 36px; translate: none; width: 11.5rem; right: 28px; }
