@@ -105,11 +105,12 @@
       <h2>Join the Mike &amp; Patty's family</h2>
       <p>1 point for every $1 you spend, with rewards from 50 points and a treat on your birthday.</p>
       <a class="btn btn-primary" href="/rewards/" data-burst>Join Rewards</a>
-      <img class="art art-flag" src="/brand/eggy-flag-outline.svg" alt="" width="149" height="183" loading="lazy">
+      {# A cluster of stars bottom right, where the others have art. #}
+      {{ stars([("right:12%;bottom:13%", 40, -8, "m"), ("right:5%;bottom:27%", 20, 14, "g"), ("right:23%;bottom:7%", 15, 22, "g"), ("right:4%;bottom:8%", 26, -18, "m"), ("right:20%;bottom:25%", 12, -4, "m!")]) }}
     </div>
     {# The two cards copy the real Square eGift designs ("M&P Star", "M&P Egg
        Man"), drawn from the brand files by site/gift_card_art.py. The Star card
-       is in front so the flag Eggy isn't twice in a row (Rewards has him).
+       is in front so Eggy isn't twice in a row next to Catering's.
        Hovering the panel fans them out and runs a shine across the front one. #}
     <div class="panel theme-green gift-panel">
       {{ stars([("right:8%;top:7%", 18, -10, "m"), ("right:4%;top:15%", 12, 16, "t")]) }}
