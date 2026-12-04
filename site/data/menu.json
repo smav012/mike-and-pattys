@@ -149,12 +149,6 @@
             "lexington",
             "newton"
           ]
-        },
-        {
-          "name": "Buffalo Chicken Wrap",
-          "at": [
-            "bow-market"
-          ]
         }
       ]
     },
@@ -401,43 +395,6 @@
       ]
     },
     {
-      "id": "lattes",
-      "title": "Specialty Lattes",
-      "items": [
-        {
-          "name": "Salted Caramel",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Basic Spice",
-          "desc": "Bold iced coffee topped with a rich and creamy pumpkin cold foam, made with pumpkin spice and real pumpkin powder, finished with a dusting of cinnamon.",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Boston Cream Pie",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        }
-      ]
-    },
-    {
       "id": "tea",
       "title": "Tea & More",
       "items": [
@@ -478,12 +435,6 @@
         },
         {
           "name": "Iced Chai Latte",
-          "at": [
-            "newton"
-          ]
-        },
-        {
-          "name": "Black Iced Tea",
           "at": [
             "newton"
           ]
