@@ -15,7 +15,7 @@
         {% if loc.phone %}<div><dt class="label">Phone</dt><dd><a href="tel:+1{{ loc.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}" data-mp-link="phone">{{ loc.phone }}</a></dd></div>{% endif %}
       </dl>
       <div class="btn-row">
-        {% if loc.order_url %}<a class="btn btn-primary" href="{{ loc.order_url }}" data-mp-link="order" target="_blank" rel="noopener">Order from {{ loc.name }}</a>{% endif %}
+        {% if loc.order_url %}<a class="btn btn-primary" href="{{ loc.order_url }}" data-mp-link="order">Order from {{ loc.name }}</a>{% endif %}
         {% if loc.partner_order %}<a class="btn" href="{{ loc.partner_order.url }}" data-mp-link="partner_menu">{{ loc.partner_order.label }}</a>{% endif %}
         {% if loc.wholesale %}<a class="btn" href="/wholesale/" data-mp-link="wholesale">Wholesale bread &amp; pastries</a>{% endif %}
         {% if loc.rewards != false %}<a class="btn btn-star" href="{{ site.links.rewards }}" data-mp-link="loyalty" data-burst><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> Join Rewards</a>{% endif %}{# HSP: Toast, no Square Rewards #}
@@ -29,7 +29,7 @@
   <div class="wrap">
     <div class="head-row">
       <div class="head"><p class="label">Menu at {{ loc.name }}</p><h2>What's on</h2><p class="menu-key" style="margin:0"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> Our faves</p></div>
-      {% if loc.order_url %}<a class="text-link" href="{{ loc.order_url }}" data-mp-link="order" target="_blank" rel="noopener">Order from {{ loc.name }} <svg class="icon"><use href="#i-arrow"/></svg></a>{% endif %}
+      {% if loc.order_url %}<a class="text-link" href="{{ loc.order_url }}" data-mp-link="order">Order from {{ loc.name }} <svg class="icon"><use href="#i-arrow"/></svg></a>{% endif %}
     </div>
     {% for sec in loc_menu.sections %}
     <section class="menu-section">

@@ -80,7 +80,7 @@
       <summary class="icon-btn" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></summary>
       <div class="menu-panel">
         {% for label, href, key in nav %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
-        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
+        <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
       </div>
     </details>
     <a class="logo" href="/">
@@ -89,8 +89,8 @@
     <div class="actions">
       <a class="icon-btn hide-sm" href="/locations/" aria-label="Locations"><svg class="icon"><use href="#i-pin"/></svg></a>
       <a class="icon-btn hide-sm" href="{{ site.links.rewards_check }}" aria-label="Rewards account" data-mp-link="loyalty_check"><svg class="icon"><use href="#i-user"/></svg></a>
-      <a class="icon-btn" href="{{ site.links.order }}" aria-label="Order online" data-order data-mp-link="order" target="_blank" rel="noopener"><svg class="icon"><use href="#i-bag"/></svg></a>
-      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order" target="_blank" rel="noopener">Order online</a>
+      <a class="icon-btn" href="{{ site.links.order }}" aria-label="Order online" data-order data-mp-link="order"><svg class="icon"><use href="#i-bag"/></svg></a>
+      <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order online</a>
     </div>
   </div>
 </header>
