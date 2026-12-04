@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block description %}Contact Hot Box in Bow Market, Somerville — questions, feedback, or a problem with an order.{% endblock %}
+{% block main %}
+{# The live site has no contact page: its /faq stacks an accordion, a
+   "Get in Touch" form (name / email / message) and a newsletter sign-up on
+   one page. Split here so each page does one job. Posting is Netlify Forms,
+   the same wiring as mikeandpattys.com — Netlify detects the form from the
+   built HTML at deploy, so the honeypot and the form-name hidden input both
+   have to be in the markup, not added by script. #}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p class="lead" style="margin-top:16px">{{ site.contact_page.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <form class="form" name="contact" method="POST" action="/thanks/contact/"
+          data-netlify="true" netlify-honeypot="company_url">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <label>Message <textarea name="message" required></textarea></label>
+      <p class="fine">{{ site.contact_page.note }}</p>
+      <div><button class="btn btn-primary" type="submit">Send message</button></div>
+    </form>
+
+    <aside>
+      <dl class="facts">
+        <div><dt class="label">Where</dt>
+          <dd>{{ site.address }}<br>
+            <a href="{{ site.maps_url }}" target="_blank" rel="noopener" data-hb-link="directions">Directions</a></dd></div>
+        <div><dt class="label">When</dt>
+          <dd>{{ site.hours_lead }}<br>{{ site.hours_text }}</dd></div>
+        <div><dt class="label">Email</dt>
+          <dd><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
+            <a href="mailto:{{ site.contact.email_alt }}">{{ site.contact.email_alt }}</a><br>
+            <span class="fine">The first goes to M&amp;A Brands, who also run Mike &amp; Patty's and Flourhouse — say it's Hot Box.</span></dd></div>
+        <div><dt class="label">Phone</dt>
+          <dd><a href="tel:+16172849600">{{ site.contact.phone }}</a></dd></div>
+        <div><dt class="label">Instagram</dt>
+          <dd><a href="{{ site.instagram }}" target="_blank" rel="noopener" data-hb-link="instagram">@eathotbox</a></dd></div>
+        <div><dt class="label">An order that's live</dt>
+          <dd>Fastest is the counter — this inbox isn't watched during service.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section tight theme-pink">
+  <div class="wrap">
+    <h2>{{ site.contact_page.signup.title }}</h2>
+    <p style="margin-top:8px;max-width:48ch">{{ site.contact_page.signup.line }}</p>
+    <form class="form" name="newsletter" method="POST" action="/thanks/newsletter/"
+          data-netlify="true" netlify-honeypot="website_url" style="margin-top:24px">
+      <input type="hidden" name="form-name" value="newsletter">
+      <p class="hp"><label>Leave empty <input name="website_url" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <div style="display:flex;align-items:end"><button class="btn btn-primary" type="submit">Sign up</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

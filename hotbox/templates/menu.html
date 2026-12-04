@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block description %}The Hot Box menu: South Shore bar pizza, subs, sides and drinks in Bow Market, Somerville.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Menu</h1>
+    <p class="lead" style="margin-top:16px;max-width:46ch">{{ site.menu_lead }}</p>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_menu">Order now</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {% for s in menu %}
+    <div class="menu-section">
+      <h2>{{ s.title }}</h2>
+      <ul class="menu-list">
+        {% for i in s['items'] %}
+        <li{% if i.photo %} class="has-photo"{% endif %}>
+          {% if i.photo %}<img src="/img/{{ i.photo }}" width="900" height="900" alt="" loading="lazy">{% endif %}
+          <span><span class="item">{{ i.name }}</span>{% if i.desc %}<span class="desc">{{ i.desc }}</span>{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    <p class="small muted" style="margin-top:48px;max-width:52ch">{{ site.menu_note }}</p>
+  </div>
+</section>
+{% endblock %}

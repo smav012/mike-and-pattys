@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block description %}Thanks — we got it.{% endblock %}
+{% block main %}
+{# Netlify posts land here only after it ACCEPTS the submission, so this page
+   is a real count of sends, not of clicks. #}
+<section class="page-head">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
+      {% if kind == "newsletter" %}
+      <p class="label">You're on the list</p>
+      <h1>Thanks — you're signed up.</h1>
+      <p class="lead" style="margin-top:16px">We'll write when there's something worth writing about.</p>
+      {% else %}
+      <p class="label">Message sent</p>
+      <h1>Thanks — we got it.</h1>
+      <p class="lead" style="margin-top:16px">We'll come back to you as soon as we can.</p>
+      {% endif %}
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_thanks">Order now</a>
+        <a class="btn" href="/">Back home</a>
+      </div>
+    </div>
+    <img src="/brand/mascot-outlined.svg" alt="" width="267" height="344" loading="lazy" aria-hidden="true"
+         style="width:min(220px,55%);height:auto;justify-self:center">
+  </div>
+</section>
+{% if kind %}
+{# generate_lead is GA's own event name — mark it a key event in GA. #}
+<script>if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: '{{ kind }}' });</script>
+{% endif %}
+{% endblock %}

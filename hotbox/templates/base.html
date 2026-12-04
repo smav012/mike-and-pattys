@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ page_title }} · Hot Box{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+{% if not live or kind is defined %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ site_url }}{{ path }}">
+
+{# Lato from Google Fonts for now. Self-hosting it (as mikeandpattys.com does
+   with BentonSans) removes the third-party round trip and is the end state --
+   see hotbox/README.md. preconnect keeps the cost down meanwhile. #}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
+
+{# ---------------------------------------------------------------------------
+   Google Tag Manager, container GTM-NLG2FVX8. This is GTM, NOT a gtag.js
+   loader, and the difference matters: gtm.js ships no measurement on its own.
+   There is no G- id in this page and there should not be one -- the GA4
+   configuration lives inside the container, so nothing here reaches GA4 until
+   a GA4 Configuration tag exists in GTM. Do not "fix" that by adding a second
+   gtag.js loader: two loaders double-count pageviews, the same trap
+   square-sections/ has on mikeandpattys.com.
+
+   The snippet defines gtag() the usual way, which only pushes onto dataLayer.
+   So the outbound tracking below pushes to dataLayer directly rather than
+   calling gtag('event', ...) -- same destination, one less indirection, and it
+   is the shape GTM's Custom Event trigger actually reads.
+
+   Live builds only. A preview deploy and a local build must not report as
+   production traffic. #}
+{% if live %}
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLG2FVX8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+{% endif %}
+
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hot Box">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ site_url }}{{ path }}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" aria-label="Hot Box home">
+      <img class="header-mark" src="/brand/wordmark-white.svg" alt="Hot Box" width="610" height="114">
+    </a>
+    {# Mobile menu with no JS: a visually-hidden checkbox drives the panel, and
+       the burger is its <label>. The checkbox stays focusable (visually hidden,
+       not [hidden]) so Space still toggles it from the keyboard.
+       The burger is pinned with flex:0 0 44px. Its bars are absolutely
+       positioned inside it, so if the flex row were allowed to shrink the box
+       the bars would keep painting at full size outside it -- the exact bug
+       that put M&P's pennant underneath the burger ink at 320px. #}
+    <input class="nav-check visually-hidden" type="checkbox" id="nav-toggle" aria-label="Menu">
+    <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+    <span class="header-cta">
+      <a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_header">Order now</a>
+    </span>
+    <nav class="site-nav" aria-label="Main">
+      {% for href, label in site.nav %}
+      <a href="{{ href }}"{% if path == href %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="/" aria-label="Hot Box home">
+          {# The grill lettering, sized by WIDTH: it is 626x170, so the height
+             the stacked lockup wanted would have blown it off the page. #}
+          <img class="footer-mark" src="/brand/grill-white.svg" alt="Hot Box" width="626" height="170" loading="lazy">
+        </a>
+        <p class="small" style="margin-top:20px;max-width:40ch;color:#cfcdce">
+          {{ site.address }}<br>{{ site.hours_lead }}<br>{{ site.hours_text }}<br>
+          <a href="tel:+16172849600" data-hb-link="phone_footer">{{ site.contact.phone }}</a>
+        </p>
+      </div>
+      <div class="footer-nav">
+        <ul>
+          {% for href, label in site.nav %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+        </ul>
+        <ul>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="{{ site.order_url }}" data-hb-link="order_footer">Order online</a></li>
+          <li><a href="{{ site.instagram }}" target="_blank" rel="noopener" data-hb-link="instagram">Instagram</a></li>
+          <li><a href="{{ site.mp_url }}" data-hb-link="mikeandpattys">Mike &amp; Patty's</a></li>
+          <li><a href="https://www.flourhousebakery.com/" target="_blank" rel="noopener" data-hb-link="flourhouse">Flourhouse Bakery</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ year }} Hot Box · From M&amp;A Brands</span>
+      <span>Web design by <a href="https://seena.design" target="_blank" rel="noopener">Seena</a></span>
+    </div>
+  </div>
+</footer>
+
+{% if live %}
+{# GTM's <noscript> half. Harmless without JS, required by Google's install. #}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLG2FVX8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{% endif %}
+<script>
+/* Outbound clicks. The event is hb_link_click, deliberately NOT "click": GA4
+   Enhanced Measurement already auto-fires a reserved click for outbound links
+   and reserves link_id for the anchor's id attribute. Same reasoning as
+   opening_link_click on openings.mikeandpattys.com.
+
+   link_name and destination_url have to be REGISTERED as event-scoped custom
+   dimensions in GA4 to show up in reports, and registration is not
+   retroactive -- do it before the first real traffic, not after.
+
+   Delegated from document, so it covers links the page renders later. Pushed
+   to dataLayer: with GTM there is no gtag transport until the container has a
+   GA4 tag, and a Custom Event trigger on hb_link_click is what forwards it. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-hb-link]');
+    if (!a) return;
+    (window.dataLayer = window.dataLayer || []).push({
+      event: 'hb_link_click',
+      link_name: a.getAttribute('data-hb-link'),
+      destination_url: a.href
+    });
+  }, true);
+})();
+</script>
+
+<script>
+/* Motion. Everything below is gated on the SAME media query the stylesheet
+   uses, so a reduced-motion device gets no classes added and no scroll
+   listener attached -- not merely animations that resolve to nothing.
+   See the motion block in site.css for why the icons stay still here. */
+(function () {
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  /* Reveal. Only blocks that start BELOW the fold are hidden: tagging the hero
+     would blank the first thing a visitor sees for the length of one frame. */
+  var blocks = [].slice.call(document.querySelectorAll('main > section, .site-footer'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      /* Strip both classes once the transition has run, so the element's own
+         transforms (the mascot's rotate, a tile's hover lift) are not fighting
+         a leftover translate. */
+      setTimeout(function () { e.target.classList.remove('rv', 'in'); }, 900);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  blocks.forEach(function (el, i) {
+    if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+    el.classList.add('rv');
+    el.style.transitionDelay = (Math.min(i, 3) * 60) + 'ms';
+    io.observe(el);
+  });
+
+  /* Safety sweep. IntersectionObserver reports a position per frame, so an
+     element that enters and leaves between two frames -- a jump to an anchor,
+     a fast flick, scrollIntoView -- never gets isIntersecting:true and is left
+     invisible while fully on screen. Observed happening. This reveals anything
+     still hidden whose box is in the viewport, and runs on a trailing timer so
+     it costs nothing during the scroll itself. */
+  var sweep;
+  addEventListener('scroll', function () {
+    if (sweep) return;
+    sweep = setTimeout(function () {
+      sweep = 0;
+      [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { io.unobserve(el); el.classList.remove('rv'); }
+      });
+    }, 120);
+  }, { passive: true });
+
+  /* Hero parallax, rAF-throttled, passive listener. The photo moves at 8% of
+     scroll and the mascot at 22%, so they separate rather than travel together. */
+  var shot = document.querySelector('.hero-shot');
+  if (shot) {
+    var hero = shot.closest('section'), art = hero.querySelector('.hero-art'), queued = false;
+    var drift = function () {
+      queued = false;
+      var y = Math.min(scrollY, hero.offsetHeight);
+      shot.style.setProperty('--drift', (y * -0.08).toFixed(1) + 'px');
+      if (art) art.style.setProperty('--drift', (y * -0.22).toFixed(1) + 'px');
+    };
+    addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(drift); }
+    }, { passive: true });
+    drift();
+  }
+})();
+</script>
+</body>
+</html>

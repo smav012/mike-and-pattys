@@ -1,0 +1,153 @@
+{
+  "_comment": "DRAFT COPY. Rewritten from eathotbox.com, which reads in the register the M&P brand sheet rules out. Hot Box shares a counter and a location record with M&P Bow Market, so address and map come from locations/_menu/menu-locations.json (slug bow-market) -- keep them in step. Anything still marked UNCONFIRMED needs checking; the build counts them.",
+  "description": "South Shore bar pizza, subs and burgers in Bow Market, Somerville. Order ahead for pickup.",
+  "town": "Bow Market, Somerville",
+  "address": "5 Bow Market Way, Somerville MA 02143",
+  "maps_url": "https://maps.app.goo.gl/CMDiMfzDwVdcPEob9",
+  "order_url": "https://order.eathotbox.com/",
+  "_order_comment": "Points at the planned Square host, mirroring order.mikeandpattys.com. Until that subdomain exists this 404s — switch_order_host.py in site/ is the precedent for flipping it.",
+  "gift_card_url": "https://app.squareup.com/gift/MLFN6KEBSCFV2/order",
+  "instagram": "https://www.instagram.com/eathotbox/",
+  "mp_url": "https://www.mikeandpattys.com/",
+  "nav": [
+    [
+      "/menu/",
+      "Menu"
+    ],
+    [
+      "/about/",
+      "About"
+    ],
+    [
+      "/rewards/",
+      "Rewards"
+    ],
+    [
+      "/gift-cards/",
+      "Gift cards"
+    ]
+  ],
+  "home": {
+    "headline": "Bar pizza, Somerville",
+    "lead": "Thin, cheese to the edge, cooked in a seasoned pan. The South Shore way, in Bow Market.",
+    "pizza": {
+      "title": "South Shore bar pizza",
+      "line": "Ten inches, cut in squares, cheese taken all the way out to a burnt crisp edge. Seven of them."
+    },
+    "find": {
+      "title": "Find us"
+    },
+    "explain": {
+      "title": "What bar pizza is",
+      "body": [
+        "Ten inches, baked in a seasoned steel pan with the cheese pushed right out to the rim, so the edge caramelises against the metal and comes out dark and crisp. Thin, a bit chewy, cut in squares.",
+        "It is a South Shore thing, and it mostly stayed on the South Shore. Not Neapolitan, not New York, not Detroit. If you grew up south of Boston you already know; if you didn't, start with the Classic."
+      ]
+    }
+  },
+  "menu_lead": "Pizza, subs, and whatever comes out of the fryer.",
+  "menu_note": "Prices and today's sold-outs are on the ordering page.",
+  "faq_lead": "Hours, ordering, and what bar pizza actually is.",
+  "faq": [
+    {
+      "q": "Where are you?",
+      "a": "5 Bow Market Way, Somerville — in the Bow Market courtyard, the Mike & Patty's counter."
+    },
+    {
+      "q": "What are your hours?",
+      "a": "Evenings only: Mon–Thu 5–9 PM, Fri–Sat 5–10 PM, Sun 5–8 PM. Mike & Patty's has the same counter in the morning. Ordering shows the live pickup window."
+    },
+    {
+      "q": "What is South Shore bar pizza?",
+      "a": "A pie baked in a seasoned steel pan with the cheese pushed right out to the rim, so the edge caramelises against the metal. Thin, a bit chewy, cut in squares. It is a Massachusetts South Shore thing — not Neapolitan, not New York, not Detroit."
+    },
+    {
+      "q": "How big are the pizzas?",
+      "a": "Ten inches, one size. That is the size the style is built around: enough for one hungry person, or two if you order something else with it."
+    },
+    {
+      "q": "Can I order ahead?",
+      "a": "Yes, that's the main way. Order online for pickup and it goes in the oven for the slot you pick."
+    },
+    {
+      "q": "Is there a loyalty program?",
+      "a": "Yes, and it's the same one Mike & Patty's runs — same Square account, same counter, so points you earn here are points there. Sign up or check your balance in Square."
+    },
+    {
+      "q": "Is there anything vegetarian?",
+      "a": "Yes — the Tomato Pie, Classic, Onion & Mushroom and Spicy Pickle pizzas are all meat-free. Ask about the fryer if that matters to you."
+    }
+  ],
+  "about": {
+    "lead": "Hot Box is bar pizza and sandwiches in Bow Market, from the people who run Mike & Patty's.",
+    "paragraphs": [
+      "South Shore bar pizza is a Massachusetts thing that mostly stayed on the South Shore: ten inches, baked in a seasoned steel pan, cheese pushed out to the rim so the edge goes dark and crisp against the metal. Cut in squares. We thought Somerville should have it.",
+      "The counter is in the Bow Market courtyard — the same one Mike & Patty's runs in the morning. They shut at two, we open at five."
+    ],
+    "sisters": [
+      {
+        "name": "Mike & Patty's",
+        "line": "Breakfast sandwiches since 2008, out of a 175-square-foot shop in Bay Village",
+        "url": "https://www.mikeandpattys.com/",
+        "link_text": "See Mike & Patty's"
+      },
+      {
+        "name": "Flourhouse Bakery",
+        "line": "Breads and pastries made daily in Newton",
+        "url": "https://www.flourhousebakery.com/",
+        "link_text": "See the Flourhouse menu"
+      }
+    ]
+  },
+  "hours_lead": "Evenings only",
+  "hours_text": "Mon–Thu 5–9 PM · Fri–Sat 5–10 PM · Sun 5–8 PM",
+  "contact": {
+    "email": "hello@mabrands.co",
+    "email_alt": "hello@eathotbox.com",
+    "_email_alt": "Printed on the matchboxes and published on the live site. eathotbox.com carries Google Workspace MX records (checked 2026-12-04), so the domain takes mail -- but whether this mailbox or alias actually exists is unverified. Listed second so nothing depends on it.",
+    "phone": "(617) 284-9600"
+  },
+  "contact_page": {
+    "lead": "Questions, feedback, or something that went wrong with an order — send it here and we'll read it.",
+    "note": "For an order that's already in, say which pickup time it was on so we can find it.",
+    "signup": {
+      "title": "Know when something new comes out of the oven",
+      "line": "Occasional email: new pies, specials, hours that change. Nothing else."
+    },
+    "faq_cta": "Not here? Ask us."
+  },
+  "rewards_url": "https://profile.squareup.com/merchantportal/MLFN6KEBSCFV2/loyalty",
+  "rewards_check_url": "https://profile.squareup.com/signin?variant=LOYALTY",
+  "rewards": {
+    "title": "Points for pizza",
+    "lead": "One card, one account, three counters. Points you earn on a bar pizza here spend on a breakfast sandwich at Mike & Patty's, and the other way round.",
+    "perks": [
+      {
+        "title": "Earn on every order",
+        "text": "Points go on the account whether you order ahead or pay at the counter."
+      },
+      {
+        "title": "Spend them on food",
+        "text": "Rewards start small and go up to a whole pie. Square shows what you can take today."
+      },
+      {
+        "title": "Good at all three",
+        "text": "Mike & Patty's, Flourhouse Bakery and Hot Box run on the same account."
+      },
+      {
+        "title": "Offers and birthdays",
+        "text": "Members get the deals first, and something on your birthday."
+      }
+    ],
+    "fine_print": "Takes a minute. You finish signing up on Square, who run the programme."
+  },
+  "gift_cards": {
+    "lead": "One card, good at Hot Box, Mike & Patty's and Flourhouse Bakery. Send one, buy a stack for the team, reload a card or check a balance.",
+    "note": "Checkout runs on Square."
+  },
+  "_open_questions": [
+    "UNCONFIRMED: delivery. Which apps are live for Bow Market — DoorDash, Uber Eats, Grubhub, any? The FAQ question was removed rather than published with a non-answer; put it back once this is known.",
+    "UNCONFIRMED: the opening year, and who runs the kitchen. The About page reads fine without it, but it is the part people actually want.",
+    "UNCONFIRMED: hello@mabrands.co is on the site, but the live site and the printed matchboxes both carry hello@eathotbox.com. That one is on a physical object in customers' pockets — confirm it forwards."
+  ]
+}

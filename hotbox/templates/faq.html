@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block description %}Hours, ordering, what South Shore bar pizza is, and rewards — Hot Box in Bow Market, Somerville.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>FAQ</h1>
+    <p class="lead" style="margin-top:16px">{{ site.faq_lead }}</p>
+  </div>
+</section>
+<section class="section faq-section">
+  <div class="wrap faq" style="max-width:62rem">
+    {% for q in site.faq %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ q.q }}</summary>
+      <div class="muted" style="padding-top:10px;max-width:60ch">{{ q.a }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section tight theme-pink">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+    <h2 style="max-width:20ch">{{ site.contact_page.faq_cta }}</h2>
+    <a class="btn btn-primary" href="/contact/">Contact us</a>
+  </div>
+</section>
+{% endblock %}

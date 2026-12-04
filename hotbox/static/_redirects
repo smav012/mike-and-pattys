@@ -1,0 +1,39 @@
+# Square Online's old URLs -> the new site. Audited against the live
+# sitemap.xml (2026-12-04), which holds 116 URLs in four shapes:
+#
+#   /product/<slug>/<id>   97   Square product pages
+#   /shop/<slug>/<id>       9   Square category pages
+#   /s/...                  6   /s/order and the /s/stories blog
+#   top-level content       4   /, /about-us, /faq, /south-shore-bar-pizza
+#
+# Every one of those is live today and indexed, so each shape gets a rule.
+# Order matters in this file: the FIRST match wins, so the specific paths sit
+# above the wildcards. The 301! force is needed because a path that also
+# exists on the new site would otherwise be served instead of redirected.
+
+# --- Content pages ----------------------------------------------------------
+/about-us                /about/                 301!
+/faq                     /faq/                   301!
+/menu                    /menu/                  301!
+/gift-card               /gift-cards/            301!
+# The bar pizza explainer, not the menu: this page ranks for "south shore bar
+# pizza" and someone arriving on that query wants the explanation, which now
+# lives in a named section on the home page.
+/south-shore-bar-pizza   /#what-bar-pizza-is     301!
+
+# --- Ordering ---------------------------------------------------------------
+# Products and categories keep their deep links by moving to the ordering host,
+# which is the SAME Square site under a new name -- so /product/roni-pizza/48
+# still lands on the Roni Pizza page and can still be bought. Sending these to
+# /menu/ instead would turn 106 indexed URLs into one, and lose the basket.
+/s/order                 https://order.eathotbox.com/                 301!
+/s/order/*               https://order.eathotbox.com/s/order/:splat   301!
+/product/*               https://order.eathotbox.com/product/:splat   301!
+/shop/*                  https://order.eathotbox.com/shop/:splat      301!
+
+# --- Blog -------------------------------------------------------------------
+# There is no blog on the new site and the four posts are not being rewritten,
+# so they stay where they are rather than becoming 404s or all collapsing onto
+# the home page.
+/s/stories               https://order.eathotbox.com/s/stories           301!
+/s/stories/*             https://order.eathotbox.com/s/stories/:splat    301!

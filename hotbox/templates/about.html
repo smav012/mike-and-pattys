@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block description %}Hot Box is South Shore bar pizza and roast beef in Bow Market, Somerville, from the people behind Mike & Patty's.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap two-col about-grid">
+    <div>
+      <h1>About</h1>
+      <p class="lead" style="margin-top:16px">{{ site.about.lead }}</p>
+      {% for p in site.about.paragraphs %}<p style="margin-top:1em">{{ p }}</p>{% endfor %}
+    </div>
+    {# From the live site's own photo grid. It is the only shot that has the
+       courtyard, the box and somebody enjoying it in one frame, which is more
+       about-us than any mark could be -- so the match line art comes out. #}
+    <figure class="shot-tilt" style="margin:0;justify-self:end;--tilt:2.5deg;width:100%">
+      <img src="/img/courtyard-dog.webp" width="1600" height="1067" loading="lazy"
+           alt="An open Hot Box pizza box on a picnic blanket in the Bow Market courtyard, a grinning dog stretched out beside it">
+    </figure>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>Sister concepts</h2><p>From M&amp;A Brands</p></div>
+    <ul class="rows">
+      {% for s in site.about.sisters %}<li>
+        <h3>{{ s.name }}</h3>
+        <p class="muted" style="margin-top:6px">{{ s.line }}</p>
+        {% if s.url %}<p style="margin-top:8px"><a class="text-link" href="{{ s.url }}" target="_blank" rel="noopener" data-hb-link="sister_{{ s.name | lower | replace(' ', '_') | replace('&', 'and') }}">{{ s.link_text }}</a></p>{% endif %}
+      </li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

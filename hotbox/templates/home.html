@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Hot Box · South Shore bar pizza in Bow Market{% endblock %}
+{% block description %}South Shore bar pizza and roast beef in Bow Market, Somerville. Order ahead for pickup.{% endblock %}
+{% block main %}
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="label">{{ site.town }}</p>
+      <h1>{{ site.home.headline }}</h1>
+      <p class="lead">{{ site.home.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_hero">Order now</a>
+        <a class="btn" href="/menu/">See the menu</a>
+      </div>
+    </div>
+    <figure class="hero-figure" style="margin:0">
+      <img class="hero-shot" src="/img/hero-roni.webp" width="1800" height="1199"
+           alt="A pepperoni bar pizza on a black steel pan, cheese browned right to the edge" fetchpriority="high">
+      <img class="hero-art" src="/brand/mascot-outlined.svg" alt="" width="267" height="344" aria-hidden="true">
+    </figure>
+  </div>
+</section>
+
+{# The pizza is the thing people come for, so it gets the first band. #}
+<section class="section theme-pink">
+  <div class="wrap">
+    <div class="head">
+      <h2>{{ site.home.pizza.title }}</h2>
+      <p>{{ site.home.pizza.line }}</p>
+    </div>
+    <ul class="shots">
+      {% for i in pizza %}
+      <li>
+        {% if i.photo %}<img src="/img/{{ i.photo }}" width="900" height="900" alt="{{ i.name }}" loading="lazy">{% endif %}
+        <span class="item">{{ i.name }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p style="margin-top:36px"><a class="btn" href="/menu/">The whole menu</a></p>
+  </div>
+</section>
+
+{# Was three sections: a tile deck, a red "Hungry now?" band and Find Us. The
+   band was a shout between two content blocks with an Order now already in the
+   sticky header at every scroll position AND in the hero, and one of the three
+   tiles ("In the market") just repeated Find Us underneath it. So: the deck
+   becomes the one thing worth explaining, and the CTA folds into Find Us, which
+   closes the page with where, when and how in a single block. #}
+{# id is a REDIRECT TARGET: /south-shore-bar-pizza 301s to /#what-bar-pizza-is.
+   That page is indexed for "south shore bar pizza", so do not rename this. #}
+<section class="section" id="what-bar-pizza-is" style="scroll-margin-top:calc(var(--header-h) + 16px)">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
+      <h2>{{ site.home.explain.title }}</h2>
+      {% for para in site.home.explain.body %}
+      <p class="lead" style="margin-top:16px;max-width:46ch">{{ para }}</p>
+      {% endfor %}
+    </div>
+    {# The brand's own matchbox, from the live site. This slot held match-red.svg
+       and the line art never sized well here -- thin open strokes want to be
+       huge or absent, and "huge" would have dwarfed the column. A photograph
+       of the real object does the same job and carries the brand further. #}
+    <figure class="shot-tilt" style="margin:0;justify-self:center">
+      <img src="/img/matchbox.webp" width="1100" height="1467" loading="lazy"
+           alt="A Hot Box matchbox, the mascot striking a match printed on the lid, with loose matches spilled beside it">
+    </figure>
+  </div>
+</section>
+
+{# Red band. White on red is 4.30:1 -- AA for LARGE text only -- so the address
+   and the hours are set at the large threshold (18.66px at bold weight, the
+   same rule that makes the white nav links compliant). Do not shrink them. #}
+<section class="section theme-red find">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
+      <p class="label">{{ site.town }}</p>
+      <h2 style="margin-top:8px">{{ site.home.find.title }}</h2>
+      <p class="lead" style="margin-top:16px">{{ site.address }}</p>
+      <p class="find-hours">{{ site.hours_lead }}<br><strong>{{ site.hours_text }}</strong></p>
+      {# tel: on its own line. White on red is 4.30:1 -- fine at this size
+         (19px/900 clears AA's large-text threshold), not at body size. #}
+      <p class="find-hours"><a href="tel:+16172849600" data-hb-link="phone_find">{{ site.contact.phone }}</a></p>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_find">Order now</a>
+        <a class="btn" href="{{ site.maps_url }}" target="_blank" rel="noopener" data-hb-link="directions">Directions</a>
+      </div>
+    </div>
+    {# Outlined cut, bare on the red. The pink body is only ~1.3:1 against the
+       red, so it reads as a tonal shape rather than a figure -- it is the RED
+       line work that draws the van here, and that is the same red as the band.
+       What makes it legible is the thin white keyline below, not contrast
+       between body and ground. #}
+    <img class="find-van" src="/brand/van-outlined.svg" alt="" width="472" height="383"
+         loading="lazy" aria-hidden="true">
+  </div>
+</section>
+
+{% endblock %}

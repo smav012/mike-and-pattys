@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block description %}Hot Box gift cards — good at Hot Box, Mike & Patty's and Flourhouse Bakery. Send one, reload a card or check a balance.{% endblock %}
+{% block main %}
+{# Square's own gift card page, framed, exactly as mikeandpattys.com does it:
+   Square sends no X-Frame-Options or frame-ancestors, so framing is allowed.
+   Safari blocks third-party cookies inside a frame and a checkout can fail
+   there, which is what the new-tab link above the frame is for -- keep it.
+   The card art in Square today is all M&P-branded (nine designs, two of which
+   carry all three logos); Hot Box-specific designs are a separate job. #}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Gift cards</h1>
+    <p class="lead" style="margin-top:16px;max-width:50ch">{{ site.gift_cards.lead }}</p>
+  </div>
+</section>
+
+<section class="section gc">
+  <div class="wrap">
+    <p class="fine gc-note">{{ site.gift_cards.note }} Trouble paying?
+      <a href="{{ site.gift_card_url }}" target="_blank" rel="noopener" data-hb-link="gift_cards_new_tab">Open it in a new tab</a>.</p>
+    <div class="gc-frame">
+      <iframe src="{{ site.gift_card_url }}" title="Buy a Hot Box gift card (Square)"
+              allow="payment" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+{% endblock %}

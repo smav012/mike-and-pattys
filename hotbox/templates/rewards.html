@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block description %}Hot Box rewards: one Square account across Hot Box, Mike & Patty's and Flourhouse Bakery. Points on every order.{% endblock %}
+{% block main %}
+{% set r = site.rewards %}
+{# Same structure as mikeandpattys.com/rewards/: a hero band with the sign-up
+   and a perks grid under it. The programme IS M&P's — merchant MLFN6KEBSCFV2
+   covers all three brands — so the page says so rather than implying a second
+   one. No tiers listed anywhere: Square owns those and the page would go stale
+   behind them, which is exactly how M&P's page ended up advertising rewards
+   that no longer existed. #}
+<section class="section theme-red">
+  <div class="wrap two-col" style="align-items:center">
+    <div>
+      <p class="label">Rewards</p>
+      <h1 style="margin-top:8px">{{ r.title }}</h1>
+      <p class="lead" style="margin-top:16px;max-width:42ch">{{ r.lead }}</p>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn btn-primary" href="{{ site.rewards_url }}" data-hb-link="loyalty">Sign up</a>
+        <a class="btn" href="{{ site.rewards_check_url }}" data-hb-link="loyalty_check">Check your points</a>
+      </div>
+    </div>
+    {# Outlined cut with the keyline, same as the van on Find Us: on red the
+       pink body is 2.79:1 and cannot hold the figure on its own. #}
+    <img class="art-keyline" src="/brand/mascot-outlined.svg" alt="" width="267" height="344"
+         loading="lazy" aria-hidden="true" style="width:min(240px,60%);justify-self:center">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><p class="label">Why join</p><h2>Perks for regulars</h2></div>
+    <ul class="tiles">
+      {% for t in r.perks %}
+      <li class="tile"><h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>
+      {% endfor %}
+    </ul>
+    <p class="fine" style="margin-top:28px">{{ r.fine_print }}</p>
+  </div>
+</section>
+{% endblock %}

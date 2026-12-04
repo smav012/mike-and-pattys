@@ -1,11 +1,21 @@
 # Open items
 
 Read this first when picking up M&P work on another machine. Updated
-2026-12-03. Each line says who acts on it. Check items off here, or delete
+2026-12-04. Each line says who acts on it. Check items off here, or delete
 them, as they get done.
 
 ## Waiting on Seena (Square, domains, GA)
 
+- **Bow Market's own Square site has no analytics tag at all.** Its field is
+  empty, so `mike-pattys-bow-market.square.site` is invisible in every GA
+  property. Decide which property it belongs to, then paste.
+- **Flourhouse is on its own GA property, `G-M6NVLRF5HN`** — not
+  `G-8YPWVHZ04H`. `docs/FLOURHOUSE-MOVE.md` says the *order site's* Newton
+  menu reports to the M&P property, which is true, but flourhousebakery.com
+  itself does not. Worth deciding before the move.
+- **order.mikeandpattys.com is already on GA** (`G-8YPWVHZ04H`, same as www).
+  It has no Data stream of its own because a subdomain shares the www stream's
+  measurement id — that is correct, not a gap. Nothing to add.
 - **Bow's Square site has Newton turned on as a pickup location**, so new
   visitors see Newton in Square's own popup. Turn Newton off for that site in
   Square. Our bar no longer lists it.
@@ -26,6 +36,47 @@ them, as they get done.
   yet. Step 1 is Seena turning on the missing items (breads etc.) for Newton
   on the main Square site.
 - **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
+
+## Hot Box (eathotbox.com) — new, 2026-12-04
+
+The site is built (`hotbox/`, a second Netlify site from this repo). What is
+left is not code:
+
+- **Analytics: pageviews yes, events no.** Container `GTM-NLG2FVX8` already
+  has a Google tag pointing at `G-MEJ4HMQ7WM`, a GA4 property named "Hot Box",
+  so pageviews land today. What is missing is the two event tags for
+  `hb_link_click` and `generate_lead` (the site pushes both already), and the
+  three custom dimensions. Decision 2026-12-04: Hot Box is a **stream on `G-8YPWVHZ04H`**,
+  measurement id `G-84D1MBKFME`, so `link_name` and `destination_url` are already
+  registered and only `form_name` is new. **Add** the new stream as a second
+  destination on the container's Google tag rather than replacing
+  `G-MEJ4HMQ7WM` — GA4 cannot merge properties, so replacing it strands every
+  bit of Hot Box history since 2023. Walkthrough: `docs/HOTBOX-GA.md`.
+- **`order.eathotbox.com` move: in progress 2026-12-04.** Steps, DNS facts
+  and the rollback are in `docs/HOTBOX-ORDER-MOVE.md`. No code changes are
+  needed — the links were written pointing forward. The trap is Netlify's
+  primary domain: `build.py` gates noindex AND the GTM loader on `URL`
+  matching `https://www.eathotbox.com`, so if primary ends up as the
+  `.netlify.app` host the live site ships noindex and no analytics, silently.
+- **Form email.** M&P sends branded form mail through
+  `site/netlify/functions/submission-created.mjs`; `hotbox/netlify.toml` has
+  no `[functions]` block, so Hot Box submissions sit in the Netlify dashboard
+  until that is ported or Netlify's own notifications are switched on.
+- **Does `hello@eathotbox.com` work?** It is printed on the matchboxes and on
+  the live site. eathotbox.com carries Google Workspace MX records, so the
+  domain takes mail, but the mailbox itself is unverified. It is listed second
+  on the contact page behind `hello@mabrands.co`.
+- **Delivery:** which apps are live at Bow? The FAQ question was removed
+  rather than published with a non-answer.
+- **The opening year, and who runs the kitchen** — the missing line on About.
+- **Gift card art is all M&P-branded.** Nine designs in Square, two of which
+  carry all three logos. Hot Box designs are a separate job.
+
+- **M&P GTM container `GTM-57KJQVBM` is NOT installed, on purpose.**
+  mikeandpattys.com loads gtag.js directly and configs `G-8YPWVHZ04H`; adding
+  a container with the same destination double-counts every pageview,
+  silently. Either leave it, or migrate M&P to GTM in one complete change —
+  both options written up in `docs/HOTBOX-GA.md`.
 
 ## Ready for Claude
 
