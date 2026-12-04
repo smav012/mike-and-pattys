@@ -16,6 +16,12 @@ It's in git so it follows Seena between machines; local memory doesn't.
   source. Plan and decisions: `docs/SITE-PLAN.md` section 2.
   The menu is generated nightly from live Square (`site/sync_menu.py`) —
   never hand-edit `site/data/menu.json`; change `site/data/menu-rules.json`.
+- `hotbox/` — Hot Box: the designed site at www.eathotbox.com (its own Netlify
+  site, `base = "hotbox"`) plus `hotbox/static/square/header-bar.js`, which
+  dresses the Square ordering site at order.eathotbox.com to match.
+  **Read `hotbox/CLAUDE.md`** before touching that script: Square's DOM has
+  several traps there that each cost a wrong conclusion, and its first-visit
+  popup must not be suppressed (it is the only route to delivery).
 - `tools/openings-redirect/` — source of `smav012/mp-openings-redirect`, which
   keeps openings.mikeandpattys.com forwarding to locations.
 - `docs/MENUS.md` — Figma "Menus" file: masters, A-frames, the local plugin,

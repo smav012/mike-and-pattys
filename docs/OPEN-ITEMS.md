@@ -32,9 +32,25 @@ them, as they get done.
   URL redirect (unclear whether Square accepts `/s/` paths). Either way our
   script then forwards visitors to www. Old links to www/s/gift-cards already
   redirect.
-- **Flourhouse move:** see `docs/FLOURHOUSE-MOVE.md`. Plan only, nothing done
-  yet. Step 1 is Seena turning on the missing items (breads etc.) for Newton
-  on the main Square site.
+- **flourhousebakery.com IS DOWN RIGHT NOW. One DNS change fixes it.**
+  Measured 2026-12-04 20:11 UTC: apex 301s to www, and **www returns 404**,
+  both from Square (`199.34.228.191`, `server: cloudflare`).
+  - **Cause:** the Square domain forward was removed before DNS moved. DNS
+    still points both hosts at Square, and with the forward gone Square has
+    nothing to serve. The two changes were correct individually and in the
+    wrong order together.
+  - **The Netlify side is already right.** Bypassing DNS
+    (`curl --resolve flourhousebakery.com:443:75.2.60.5`) returns a clean 301
+    to `www.mikeandpattys.com/locations/newton/`, and `/wholesale` to
+    `/wholesale/`. The alias and its certificate exist and the rules work.
+  - **Fix, at IONOS:** apex `A` -> `75.2.60.5`, `www` `CNAME` ->
+    `mikeandpattys.netlify.app`. **Do not touch the MX records** -- the domain
+    carries Google Workspace mail.
+  - **`www.flourhousebakery.com` has no Netlify certificate yet, and cannot
+    get one until this is done.** The same bypass returns nothing for www.
+    Netlify validates by HTTP, and www still answers from Square. So the
+    "pending certificate" is not a wait -- it is blocked on the DNS change,
+    and should issue by itself within minutes of it. Check www afterwards.
 - **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
 
 ## Hot Box (eathotbox.com) — new, 2026-12-04
@@ -61,7 +77,25 @@ left is not code:
 - **Form email.** M&P sends branded form mail through
   `site/netlify/functions/submission-created.mjs`; `hotbox/netlify.toml` has
   no `[functions]` block, so Hot Box submissions sit in the Netlify dashboard
-  until that is ported or Netlify's own notifications are switched on.
+  until that is ported or Netlify's own notifications are switched on. Porting
+  it also needs **`RESEND_API_KEY` set on the Hot Box Netlify site** -- the
+  M&P site has it, the Hot Box site does not, and the function fails silently
+  without it.
+- **One old Hot Box Square page is still live.** Checked 2026-12-04:
+  `/home`, `/about-us` and `/faq` now 404, but
+  **`/south-shore-bar-pizza` still returns 200** ("South Shore Bar Pizza |
+  HOT BOX | HOT BOX"). It is superseded by www.eathotbox.com and only competes
+  with it in search. Safe to delete. **Do NOT delete the ordering page,
+  `/product/*` or `/shop/*`** -- those are the live ordering site our bar
+  dresses. A deleted Square page serves a bare 404 that runs no custom header
+  code, so the bar will not be there to soften it.
+- **GA admin, Hot Box:** mark `generate_lead` as a key event, and add the
+  internal-traffic exclusion for IP `98.110.34.22` (Seena's own visits are in
+  the numbers today). Both in `docs/HOTBOX-GA.md`.
+- **Optional polish on Square's popup:** it still shows "Find the nearest
+  store", a zip field and a "+100 miles" radius for a one-shop business. They
+  could be hidden the same way the fulfilment block is -- clipped, not
+  `display:none`. Cosmetic, not blocking.
 - **Does `hello@eathotbox.com` work?** It is printed on the matchboxes and on
   the live site. eathotbox.com carries Google Workspace MX records, so the
   domain takes mail, but the mailbox itself is unverified. It is listed second
@@ -80,10 +114,39 @@ left is not code:
 
 ## Ready for Claude
 
-- **Wholesale page on www** (`/wholesale/`, Netlify form like catering's):
-  step 3 of `docs/FLOURHOUSE-MOVE.md`. Seena hasn't said go yet.
-- After the Flourhouse move: steps 2 and 4 of that doc (links, `_redirects`,
-  removing Flourhouse from `header-bar.js`).
+- **Privacy policy** for both sites. Neither has one, and both now run
+  analytics and a form that collects a name, an email and a phone number.
+- **Four UNCONFIRMED facts in `hotbox/content/site.json`** are live on the
+  site. They are marked in the file. Each needs a yes or a rewrite.
+
+## Done 2026-12-04 (for context)
+
+- **flourhousebakery.com set up on Netlify** -- the aliases and the redirect
+  rules, not the DNS, which has not moved (see the live breakage above).
+  `/wholesale`, `/menu` and `/catering` redirect to their www equivalents;
+  everything else lands on `/locations/newton/`.
+  - The first version of those rules caused a **50-hop redirect loop**, caught
+    before DNS propagated. A relative redirect target keeps the *request's*
+    host, and the domain is now an alias of the same site, so every rule
+    pointed back at itself. Netlify also normalises the trailing slash when
+    matching, so `/wholesale/*` matched bare `/wholesale/`. The targets are
+    absolute now; keep them that way.
+- **Hot Box icons, home-screen icons and OG share card** (`hotbox/static/`).
+  Tab icon and home-screen icon are deliberately different artwork -- see
+  `hotbox/CLAUDE.md`.
+- **`site.webmanifest` was served as `application/octet-stream`** on both
+  sites, which a browser sending nosniff refuses outright. Fixed in both
+  `_headers` files.
+- **Newton's hero carries the Flourhouse lockup** as its heading, in place of
+  the word "Newton". Driven by a `cobrand` key in
+  `locations/_menu/menu-locations.json`, not a hardcoded slug. Mint grounds
+  only.
+- **Back arrow** on the "All locations" eyebrow, every location page.
+- **order.eathotbox.com is dressed to match www.eathotbox.com**
+  (`hotbox/static/square/header-bar.js`): pickup strip on top, nav, footer,
+  Hot Box palette, and the footer held until Square's app has mounted. Four
+  separate Square DOM traps were found and are written up in
+  `hotbox/CLAUDE.md` -- read that before touching the script.
 
 ## Done 2026-12-03 (for context)
 
