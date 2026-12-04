@@ -119,5 +119,7 @@ content:
         fields:
           - { name: name, label: Name, type: string, required: true }
           - { name: line, label: One-liner, type: string }
+          - { name: badge, label: Logo file (in site/static/brand), type: string }
+          - { name: badge_plate, label: Put the logo on a white plate, type: boolean }
           - { name: url, label: Link (optional), type: string }
           - { name: link_text, label: Link text, type: string }

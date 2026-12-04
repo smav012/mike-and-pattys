@@ -297,10 +297,17 @@ own tag stays on the ordering site.
 
 ### Build status (2026-12-01)
 
-First pass built in `site/` (not deployed): home, menu, locations + one page
-per location, catering and contact forms (Netlify Forms), rewards, about,
-press & collabs, FAQ, thanks, 404. `python site/build.py` writes `site/dist/`;
-`netlify.toml` builds the same way. Pages carry `noindex` until launch.
+First pass built in `site/`: home, menu, locations + one page per location,
+catering and contact forms (Netlify Forms), rewards, about, press & collabs,
+FAQ, thanks, 404, wholesale. `python site/build.py` writes `site/dist/`;
+`netlify.toml` builds the same way.
+
+**Live since 2026-12 on `www.mikeandpattys.com`** (Netlify; verified serving
+`server: Netlify` with no `robots` meta, 2026-12-04). `noindex` is not a launch
+switch to remember — `build.py` decides per build: it compares Netlify's `URL`
+env var against `LIVE_URLS` and only the real domain drops the tag, so branch
+previews stay out of the index on their own. A local `python site/build.py`
+always prints `preview build (noindex)`; that is correct, not a regression.
 Drafts flagged on-page: Rewards copy, FAQ answers, press article links.
 
 ### Design pass 3 (2026-12-01)

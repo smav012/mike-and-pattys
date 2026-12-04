@@ -187,6 +187,11 @@ p { margin: 12px 0 0; }
 /* Short list pages (press): sections stacked close, one gap between them. */
 .section.tight { padding: clamp(40px, 5vw, 64px) 0; }
 .page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(32px, 4vw, 56px); }
+/* A .page-head already pads its own bottom, so a .section straight after one
+   pays for the gap twice -- on About that read as a hole between the story and
+   Sister concepts. Halve the second helping; the band still wants air, just not
+   two sections' worth. */
+.page-head + .section { padding-top: clamp(32px, 4.5vw, 64px); }
 /* Gift cards: Square's gift card page, framed. Square's page is see-through
    but its card picker fades to white at both ends, so the frame sits on a
    full-width white band with no border: it reads as part of the page. The
@@ -479,6 +484,41 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { padding: 20px 0; border-top: 1px solid var(--line); }
 .rows li .label { margin-bottom: 4px; }
+/* Sister concepts: each brand's own mark stamped at the right of its row --
+   bigger than the row is tall, tilted, crossing the hairline above and below so
+   the three overlap each other down the column. The negative block margins are
+   what let a mark overflow its row instead of growing it, so row height stays
+   driven by the text. flex:0 0 pins the track at the mark's upright width: an
+   <img> with width:auto has an effectively nil min-content width, so a flex
+   track would squash the artwork rather than overflow. */
+.sisters li { display: flex; align-items: center; gap: var(--gutter); position: relative; }
+.sisters .sister-text { flex: 1 1 auto; min-width: 0; }
+.sisters .sister-stamp {
+  --badge: clamp(104px, 15vw, 164px);
+  flex: 0 0 var(--badge); width: var(--badge);
+  display: block; position: relative; z-index: 1;
+  margin-block: calc(var(--badge) * -0.22);
+  transform: rotate(-6deg);
+}
+.sisters .sister-badge { display: block; width: 100%; height: auto; }
+/* The white edge is four hard drop-shadows, so it follows the artwork's own
+   silhouette rather than boxing it -- a die cut, not a frame. The fifth shadow
+   is the lift off the page. */
+.sisters .sister-stamp:not(.has-plate) .sister-badge {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+          drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+          drop-shadow(0 5px 12px rgba(7, 78, 68, .22));
+}
+/* Hot Box's mark is loose letters with no silhouette worth cutting around, so
+   it gets a plate to sit on instead: same sticker, different die. */
+/* Padding in % would resolve against the ROW's width, not the sticker's --
+   13% came out as 158px and swallowed the logo. Size it off --badge instead. */
+.sisters .has-plate { background: #fff; border-radius: 16%;
+                      padding: calc(var(--badge) * 0.13);
+                      box-shadow: 0 5px 12px rgba(7, 78, 68, .22); }
+/* Each sticker lands a little off the one above, and later ones sit on top. */
+.sisters li:nth-child(2) .sister-stamp { transform: rotate(7deg) translateX(-12%); z-index: 2; }
+.sisters li:nth-child(3) .sister-stamp { transform: rotate(-4deg) translateX(5%); z-index: 3; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tags a { display: block; border: 2px solid var(--fg); padding: 8px 12px; font-family: var(--label-font); font-weight: 900; font-size: .875rem; text-decoration: none; }
 .tags a:hover { background: var(--fg); color: var(--bg); }
@@ -551,6 +591,15 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .sp-g { color: var(--green); opacity: .5; }
 .sp-t { color: var(--mint); opacity: .55; }
 @media (max-width: 600px) { .sprinkle.sp-wide { display: none; } }
+/* A page-head's stars are placed down its right edge, which is clear while the
+   prose sits in the left column. On phones the head stacks to one column and
+   that edge becomes text -- the About star sat on top of "Ania Zaroda and".
+   Exactly one star per head survives the sp-wide cull, so pull it up level with
+   the heading, the one strip that stays clear at every width. The macro writes
+   positions inline, which is why this needs !important. */
+@media (max-width: 600px) {
+  .page-head > .sprinkle { top: 2.25rem !important; bottom: auto !important; }
+}
 
 /* ---- Catering ---------------------------------------------------------------- */
 /* Hero: headline left, the Carolina Caviar cut-out running off the right edge. */

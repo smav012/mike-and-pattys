@@ -22,8 +22,12 @@
 <section class="section">
   <div class="wrap">
     <div class="head"><h2>Sister concepts</h2><p>From M&amp;A Brands</p></div>
-    <ul class="rows">
-      {% for s in site.about.sisters %}<li><h3>{{ s.name }}</h3><p class="muted" style="margin-top:6px">{{ s.line }}</p>{% if s.url %}<p style="margin-top:8px"><a class="text-link" href="{{ s.url }}" target="_blank" rel="noopener" data-mp-link="sister_{{ s.name | lower | replace(' ', '_') }}">{{ s.link }} <svg class="icon"><use href="#i-arrow"/></svg></a></p>{% endif %}</li>{% endfor %}
+    <ul class="rows sisters">
+      {% for s in site.about.sisters %}<li>
+        <div class="sister-text"><h3>{{ s.name }}</h3><p class="muted" style="margin-top:6px">{{ s.line }}</p>{% if s.url %}<p style="margin-top:8px"><a class="text-link" href="{{ s.url }}" target="_blank" rel="noopener" data-mp-link="sister_{{ s.name | lower | replace(' ', '_') }}">{{ s.link }} <svg class="icon"><use href="#i-arrow"/></svg></a></p>{% endif %}</div>
+        {# alt="" on purpose: the <h3> beside it already names the brand. #}
+        {% if s.badge %}<span class="sister-stamp{% if s.badge.plate %} has-plate{% endif %}"><img class="sister-badge" src="{{ s.badge.src }}" width="{{ s.badge.w }}" height="{{ s.badge.h }}" alt="" loading="lazy"></span>{% endif %}
+      </li>{% endfor %}
     </ul>
   </div>
 </section>

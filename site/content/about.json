@@ -1,25 +1,32 @@
 {
-  "lead": "Mention “breakfast sandwiches” in Boston, and a hungry sandwich seeker will likely be pointed in the direction of one of our Mike & Patty’s locations.",
+  "lead": "Ask where to get a breakfast sandwich in Boston and sooner or later someone will point you to Mike & Patty’s.",
   "paragraphs": [
-    "The original Mike & Patty’s location in Bay Village was started in 2008 by two friends that worked together at South End Formaggio, Patty & Mike. Ania Zaroda and Michael Gurevich became the new owners on New Year’s Eve of 2012, which marked the beginning of what is now a growing hospitality management group with multiple craft-casual brands.",
-    "The original location is only 175 square feet. We believe it's the smallest eatery in the City of Boston. We specialize in breakfast sandwiches, and love to serve quality and satisfying food to anyone with an appetite."
+    "It started in 2008 in Bay Village, opened by two friends who had worked the counter together at South End Formaggio — Patty and Mike. Ania Zaroda and Michael Gurevich bought the shop on New Year’s Eve of 2012 and kept opening more. The same people run Hot Box and Flourhouse Bakery.",
+    "That first shop is 175 square feet. We’re fairly confident it’s the smallest eatery in Boston, and it’s still the one people mean when they say Mike & Patty’s.",
+    "Breakfast sandwiches are the whole point. We make them for anyone with an appetite, and we’d rather you left full."
   ],
   "sisters": [
     {
       "name": "Mike & Patty's",
       "line": "Awarded Boston Magazine's Best of 2022",
+      "badge": "smiley-green.svg",
+      "badge_plate": false,
       "url": "",
       "link_text": ""
     },
     {
       "name": "Hot Box",
       "line": "South Shore bar pizza and North Shore roast beef",
+      "badge": "hotbox-square.svg",
+      "badge_plate": true,
       "url": "https://www.eathotbox.com/",
       "link_text": "Order from Hot Box"
     },
     {
       "name": "Flourhouse Bakery",
       "line": "Breads and pastries made daily",
+      "badge": "flourhouse-circle.svg",
+      "badge_plate": false,
       "url": "https://www.flourhousebakery.com/#38",
       "link_text": "See the Flourhouse menu"
     }

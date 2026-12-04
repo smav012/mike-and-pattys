@@ -101,7 +101,11 @@
 
 {% from "_deco.html" import stars, email_form %}
 <footer class="site-footer theme-green has-stars">
-  {{ stars([("left:calc(var(--gutter) + 11.75rem);top:30px", 16, 14, "m!")]) }}{# one star by the pennant tip, clear of the email box #}
+  {# A sprinkle is a cluster everywhere else on the site; one on its own read as
+     a stray mark. Three around the pennant tip, all clear of the email box. #}
+  {{ stars([("left:calc(var(--gutter) + 11.75rem);top:30px", 16, 14, "m!"),
+            ("left:calc(var(--gutter) + 14.5rem);top:74px", 11, -12, "t!"),
+            ("left:calc(var(--gutter) + 9.25rem);top:88px", 13, 22, "m!")]) }}
   <div class="wrap">
     <div class="footer-brand">
       <a href="/" aria-label="Mike &amp; Patty's home"><img class="footer-mark" src="/brand/pennant-mint.svg" alt="" width="436" height="153" loading="lazy"></a>

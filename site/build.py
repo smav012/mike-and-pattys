@@ -64,6 +64,23 @@ def shop_icon(loc):
     return s.replace("<svg ", '<svg class="shop-icon" aria-hidden="true" ', 1).strip()
 
 
+BRAND = HERE / "static" / "brand"
+
+
+def badge(file):
+    """A sister concept's logo as {src, w, h}, with w/h read from the file's own
+    viewBox. The numbers are the aspect ratio, not the painted size -- CSS sets
+    that -- but they have to be on the <img>: one with width:auto has an
+    effectively nil min-content width, so the flex row would squash the artwork
+    rather than overflow. None when the file is not in static/brand yet, so a
+    row renders fine without its badge."""
+    f = BRAND / (file or "")
+    if not file or not f.is_file():
+        return None
+    vb = re.search(r'viewBox="[-\d.]+ +[-\d.]+ +([\d.]+) +([\d.]+)"', f.read_text(encoding="utf-8"))
+    return vb and {"src": f"/brand/{file}", "w": round(float(vb.group(1))), "h": round(float(vb.group(2)))}
+
+
 def prep_locations(raw):
     """Add what the templates need (maps link, photo, town) to the shared location data."""
     out = []
@@ -74,7 +91,11 @@ def prep_locations(raw):
         l["maps_url"] = l.get("maps_google") or "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
         l["maps_apple"] = l.get("maps_apple") or "https://maps.apple.com/?q=" + urllib.parse.quote_plus(q)
         l["town"] = l.get("town") or l["addr2"].split(",")[0]
-        l["photo"] = f'/img/stores/{l["slug"]}.jpg' if (HERE / "static/img/stores" / f'{l["slug"]}.jpg').exists() else None
+        # Prefer WebP where it actually saved bytes (lexington only). The other
+        # store shots are already tight at 720x540: converting them gained 2-13%
+        # and jamaica-plain grew 9%, so they stay JPEG. Measured 2026-12-04.
+        l["photo"] = next((f'/img/stores/{l["slug"]}.{e}' for e in ("webp", "jpg")
+                           if (HERE / "static/img/stores" / f'{l["slug"]}.{e}').exists()), None)
         l["hours_summary"] = l["hours_text"] if l["hours_lead"] == "Every day" else l["hours_lead"]
         if any(d in l["hours_text"] for d in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
             # Day-by-day hours ("Sun–Thu 8 AM – 9 PM · …") read on their own.
@@ -116,6 +137,8 @@ def load_content(site):
     a = c.get("about", {})
     site["about"] = {"lead": a.get("lead", ""), "paragraphs": [p for p in a.get("paragraphs", []) if not blank(p)],
                      "sisters": [{"name": s["name"], "line": s["line"],
+                                  **({"badge": {**b, "plate": bool(s.get("badge_plate"))}}
+                                     if (b := badge(s.get("badge"))) else {}),
                                   **({} if blank(s.get("url")) else {"url": s["url"], "link": s.get("link_text") or s["url"]})}
                                  for s in a.get("sisters", [])]}
     return site
