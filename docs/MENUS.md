@@ -231,3 +231,71 @@ Burger, OG Clucker, Patty Melt, Savage Burger, Chicken Wrap) are discontinued.
 
 Each print menu should carry exactly two item sizes: one for sandos, one for
 every line item. Headings are a third.
+
+## The sync drops items silently when Square renames a category
+
+`site/sync_menu.py` reads only an item's **first** category and looks that name
+up in `menu-rules.json`. A name it does not recognise is not an error — the item
+is just skipped. So a rename in Square makes menu lines disappear from the site
+with no warning and no failed build.
+
+This happened on 2026-12-03, after Square's own AI reorganised the categories:
+
+| Square renamed it to | rules expected | what vanished |
+|---|---|---|
+| `Kids' Menu` | `Kid's Menu` | the entire Kids section (apostrophe moved) |
+| `Pastries & Sweets` | `Pastries` | 5 pastries |
+| `Seeded Subs`, `Wraps & Burgers` | *(new categories)* | Smash Burger |
+| `Merch & Retail` | `Merch`, `Retail` | nothing — but 10 retail items nearly leaked onto the menu |
+
+Only Smash Burger and the Kids items were fully lost; Steak Bomb, Philly
+Cheesesteak and Caesar Wrap survived because Lexington still files them under
+`Lunch Specials`. **An item carried by several shops masks a rename at one of
+them**, so a missing line is not the first symptom you see.
+
+Old names are kept in `from` alongside the new ones. They cost nothing and cover
+a revert.
+
+**When the menu looks wrong, compare live category names against the rules
+before touching anything else:**
+
+```
+python3 site/sync_menu.py --check     # fetch and report, write nothing
+```
+
+`--check` prints the section and item counts. A drop in the **section** count is
+the loud signal — a section only disappears when every one of its categories
+stopped matching.
+
+## Two site-only knobs: `hide` and `section_override`
+
+Both exist so the site can read correctly without editing Square, because Square
+also drives online ordering and the POS. Reach for these before changing a
+category upstream.
+
+- **`hide`** drops a line the shops need but customers should not browse —
+  Water Cup, Side Egg, Side Bacon. The item stays ringable in Square.
+- **`section_override`** has the final say on placement, applied after
+  `group_as`. A grouped line inherits its *first member's* category, which is
+  wrong when no member sits where the line belongs: Peach and Green Iced Tea are
+  both filed under Coffee & Tea in Square, so `Bottled Iced Tea` landed among the
+  espresso drinks with no member order that could fix it.
+
+An override naming a section that does not exist **exits 1** rather than being
+skipped. That is deliberate — a silently ignored rule is what let the category
+rename above go unnoticed.
+
+Note `Iced Tea` (made to order) stays in Coffee & Tea and is a different line
+from `Bottled Iced Tea`. Do not merge them.
+
+### A plain item takes its section from the first shop read
+
+An item carried by several shops is created once (`items.setdefault`), so its
+section comes from whichever location the sync reads first — `jamaica-plain`
+today — and any other shop filing it differently is discarded without a warning.
+
+Checked on 2026-12-03: no item currently has shops disagreeing, and the whole
+Cold Brew / Hot Tea family is `Coffee & Tea` at all five shops, so none of them
+needs a `section_override`. But recategorising one line at one shop is enough to
+move it on the site, or to change nothing at all, depending on which shop. If a
+line looks misplaced, check it at every shop before assuming the rules are wrong.

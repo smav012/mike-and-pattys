@@ -149,6 +149,12 @@
             "lexington",
             "newton"
           ]
+        },
+        {
+          "name": "Buffalo Chicken Wrap",
+          "at": [
+            "bow-market"
+          ]
         }
       ]
     },
@@ -274,15 +280,61 @@
             "lexington",
             "newton"
           ]
+        },
+        {
+          "name": "Box of Cookies (half or full dozen)",
+          "at": [
+            "newton"
+          ]
         }
       ]
     },
     {
-      "id": "coffee",
-      "title": "Coffee & Tea",
+      "id": "breads",
+      "title": "Breads",
       "items": [
         {
-          "name": "Salted Caramel",
+          "name": "7-Grain Half Loaf",
+          "at": [
+            "newton"
+          ]
+        },
+        {
+          "name": "Gluten-Free Brioche Half Loaf",
+          "at": [
+            "newton"
+          ]
+        },
+        {
+          "name": "Sourdough Half Loaf",
+          "at": [
+            "newton"
+          ]
+        },
+        {
+          "name": "Sourdough Batard",
+          "at": [
+            "newton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drip",
+      "title": "Drip & Cold Brew",
+      "items": [
+        {
+          "name": "Cold Brew",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
+          "name": "Maple Cream Cold Brew",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -293,16 +345,6 @@
         },
         {
           "name": "Hot Coffee",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "newton"
-          ]
-        },
-        {
-          "name": "Basic Spice",
-          "desc": "Bold iced coffee topped with a rich and creamy pumpkin cold foam, made with pumpkin spice and real pumpkin powder, finished with a dusting of cinnamon.",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -319,29 +361,13 @@
             "lexington",
             "newton"
           ]
-        },
-        {
-          "name": "Boston Cream Pie",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Drip Coffee",
-          "at": [
-            "lexington"
-          ]
-        },
-        {
-          "name": "London Fog",
-          "at": [
-            "lexington"
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "espresso",
+      "title": "Espresso",
+      "items": [
         {
           "name": "Cortado",
           "at": [
@@ -361,13 +387,77 @@
           ]
         },
         {
-          "name": "Iced Tea",
+          "name": "Latte",
           "at": [
             "lexington"
           ]
         },
         {
-          "name": "Latte",
+          "name": "Americano",
+          "at": [
+            "lexington"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattes",
+      "title": "Specialty Lattes",
+      "items": [
+        {
+          "name": "Salted Caramel",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
+          "name": "Basic Spice",
+          "desc": "Bold iced coffee topped with a rich and creamy pumpkin cold foam, made with pumpkin spice and real pumpkin powder, finished with a dusting of cinnamon.",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
+          "name": "Boston Cream Pie",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "title": "Tea & More",
+      "items": [
+        {
+          "name": "Hot Tea",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
+          "name": "London Fog",
+          "at": [
+            "lexington"
+          ]
+        },
+        {
+          "name": "Iced Tea",
           "at": [
             "lexington"
           ]
@@ -387,9 +477,15 @@
           ]
         },
         {
-          "name": "Americano",
+          "name": "Iced Chai Latte",
           "at": [
-            "lexington"
+            "newton"
+          ]
+        },
+        {
+          "name": "Black Iced Tea",
+          "at": [
+            "newton"
           ]
         }
       ]
@@ -398,16 +494,6 @@
       "id": "drinks",
       "title": "Drinks",
       "items": [
-        {
-          "name": "Cold Brew",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
         {
           "name": "Juice",
           "at": [
@@ -439,30 +525,11 @@
           ]
         },
         {
-          "name": "Maple Cream Cold Brew",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
           "name": "Bottled Water",
           "at": [
             "jamaica-plain",
             "bay-village",
             "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Hot Tea",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
             "lexington",
             "newton"
           ]
@@ -487,6 +554,12 @@
           ]
         },
         {
+          "name": "Mexican Coke",
+          "at": [
+            "bow-market"
+          ]
+        },
+        {
           "name": "Root Beer",
           "desc": "Katalyst Root Beer",
           "at": [
@@ -500,6 +573,12 @@
           "at": [
             "lexington",
             "newton"
+          ]
+        },
+        {
+          "name": "Hot Chocolate",
+          "at": [
+            "lexington"
           ]
         },
         {

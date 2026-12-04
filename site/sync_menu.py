@@ -105,6 +105,18 @@ def main():
             items.pop(child)
             notes.setdefault(parent, []).append(note)
 
+    # Final say on placement (rules: section_override). A group_as line takes its
+    # first member's section, which is wrong when no member sits in the section the
+    # line belongs to -- bottled iced tea is filed under Coffee & Tea in Square.
+    valid = {s["id"] for s in rules["sections"]}
+    for name, sid in rules.get("section_override", {}).items():
+        if name.startswith("_"):
+            continue
+        if sid not in valid:
+            sys.exit(f"section_override: {name!r} -> unknown section {sid!r}")
+        if name in items:
+            items[name]["section"] = sid
+
     all_slugs = list(locs)
     sections = []
     for s in rules["sections"]:

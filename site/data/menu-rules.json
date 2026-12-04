@@ -23,7 +23,9 @@
       "title": "Lunch",
       "from": [
         "Lunch Specials",
-        "*unnamed*"
+        "*unnamed*",
+        "Seeded Subs",
+        "Wraps & Burgers"
       ]
     },
     {
@@ -31,14 +33,44 @@
       "title": "Sides & Pastries",
       "from": [
         "Sides",
-        "Pastries"
+        "Pastries",
+        "Pastries & Sweets"
       ]
     },
     {
-      "id": "coffee",
-      "title": "Coffee & Tea",
+      "id": "breads",
+      "title": "Breads",
       "from": [
+        "Breads"
+      ]
+    },
+    {
+      "id": "drip",
+      "title": "Drip & Cold Brew",
+      "from": [
+        "Drip & Cold Brew",
         "Coffee & Tea"
+      ]
+    },
+    {
+      "id": "espresso",
+      "title": "Espresso",
+      "from": [
+        "Espresso"
+      ]
+    },
+    {
+      "id": "lattes",
+      "title": "Specialty Lattes",
+      "from": [
+        "Specialty Lattes"
+      ]
+    },
+    {
+      "id": "tea",
+      "title": "Tea & More",
+      "from": [
+        "Tea & More"
       ]
     },
     {
@@ -52,13 +84,15 @@
       "id": "kids",
       "title": "Kids",
       "from": [
-        "Kid's Menu"
+        "Kid's Menu",
+        "Kids' Menu"
       ]
     }
   ],
   "skip_categories": [
     "Merch",
-    "Retail"
+    "Retail",
+    "Merch & Retail"
   ],
   "faves": [
     "Fancy",
@@ -122,6 +156,10 @@
       "Hot Latte",
       "Iced Latte"
     ],
+    "Hot Coffee": [
+      "Hot Coffee",
+      "Drip Coffee"
+    ],
     "Tea Latte": [
       "Hot Tea Latte",
       "Iced Tea Latte"
@@ -131,12 +169,18 @@
       "Iced London Fog"
     ]
   },
+  "section_override": {
+    "_comment": "Final say on which section an item lands in, applied after group_as. A group_as line inherits its first member's category, which is wrong when every member sits in a category the line does not belong to.",
+    "Bottled Iced Tea": "drinks"
+  },
   "hide": [
     "Side House Mayo",
     "Side Sriracha Ketchup",
+    "Side Oh No sauce",
     "Side Egg",
     "Side Bacon",
-    "Side Sausage"
+    "Side Sausage",
+    "Water Cup"
   ],
   "core_min_shops": 3,
   "not_on_square": "High Street Place (Toast) and Logan Airport menus may differ"
