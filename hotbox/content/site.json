@@ -55,7 +55,7 @@
     },
     {
       "q": "What are your hours?",
-      "a": "Evenings only: Mon–Thu 5–9 PM, Fri–Sat 5–10 PM, Sun 5–8 PM. Mike & Patty's has the same counter in the morning. Ordering shows the live pickup window."
+      "a": "Mon–Thu 11 AM–2 PM and 5–9 PM, Fri–Sat 11 AM–10 PM, Sun 11 AM–8 PM. Mike & Patty's has the same counter in the morning. Ordering shows the live pickup window."
     },
     {
       "q": "What is South Shore bar pizza?",
@@ -82,7 +82,7 @@
     "lead": "Hot Box is bar pizza and sandwiches in Bow Market, from the people who run Mike & Patty's.",
     "paragraphs": [
       "South Shore bar pizza is a Massachusetts thing that mostly stayed on the South Shore: ten inches, baked in a seasoned steel pan, cheese pushed out to the rim so the edge goes dark and crisp against the metal. Cut in squares. We thought Somerville should have it.",
-      "The counter is in the Bow Market courtyard — the same one Mike & Patty's runs in the morning. They shut at two, we open at five."
+      "The counter is in the Bow Market courtyard — the same one Mike & Patty's runs in the morning. Pizza goes on at eleven."
     ],
     "history": {
       "title": "Where it comes from",
@@ -108,8 +108,8 @@
       }
     ]
   },
-  "hours_lead": "Evenings only",
-  "hours_text": "Mon–Thu 5–9 PM · Fri–Sat 5–10 PM · Sun 5–8 PM",
+  "hours_lead": "Open daily",
+  "hours_text": "Mon–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM",
   "contact": {
     "email": "hello@mabrands.co",
     "email_alt": "hello@eathotbox.com",

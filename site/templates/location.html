@@ -11,7 +11,7 @@
       <dl class="facts">
         <div><dt class="label">Hours</dt><dd>{{ loc.hours_line }}</dd></div>
         <div><dt class="label">Address</dt><dd><a href="{{ loc.maps_url }}" data-apple="{{ loc.maps_apple or '' }}" data-mp-link="directions">{{ loc.addr1 }}<br>{{ loc.addr2 }}</a></dd></div>
-        {% if loc.partner_order %}<div><dt class="label">Hot Box, evenings</dt><dd>South Shore bar pizza, subs and burgers after M&amp;P closes{% if loc.hours_extra %}<br><span class="muted">{{ loc.hours_extra[1] }}</span>{% endif %}</dd></div>{% endif %}
+        {% if loc.partner_order %}<div><dt class="label">Hot Box</dt><dd>South Shore bar pizza, subs and burgers from 11 AM{% if loc.hours_extra %}<br><span class="muted">{{ loc.hours_extra[1] }}</span>{% endif %}</dd></div>{% endif %}
         {% if loc.phone %}<div><dt class="label">Phone</dt><dd><a href="tel:+1{{ loc.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}" data-mp-link="phone">{{ loc.phone }}</a></dd></div>{% endif %}
       </dl>
       <div class="btn-row">

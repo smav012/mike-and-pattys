@@ -448,7 +448,7 @@
      ['Rewards', SITE + '/rewards/'], ['Gift cards', SITE + '/gift-cards/']],
     [['FAQ', SITE + '/faq/'], ['Contact', SITE + '/contact/'],
      ['Order online', ORDER], ['Instagram', 'https://www.instagram.com/eathotbox/'],
-     ['Mike & Patty’s', 'https://www.mikeandpattys.com/'],
+     ['Mike & Patty\u2019s', 'https://www.mikeandpattys.com/'],
      ['Flourhouse Bakery', 'https://www.flourhousebakery.com/']]
   ];
 
@@ -502,12 +502,15 @@
             '<a class="mark" href="' + SITE + '/" aria-label="Hot Box home">' +
               '<img src="' + GRILL + '" alt="Hot Box" width="626" height="170" loading="lazy"></a>' +
             '<p class="addr">5 Bow Market Way, Somerville MA 02143<br>' +
-              'Evenings only<br>Mon–Thu 5–9 PM · Fri–Sat 5–10 PM · Sun 5–8 PM<br>' +
+              // HOURS ARE DUPLICATED from hotbox/content/site.json (hours_lead and
+              // hours_text). This file is plain JS served to Square and cannot read
+              // that file, so the two must be changed together.
+              'Open daily<br>Mon\u2013Thu 11 AM\u20132 PM &amp; 5\u20139 PM \u00b7 Fri\u2013Sat 11 AM\u201310 PM \u00b7 Sun 11 AM\u20138 PM<br>' +
               '<a href="tel:+16172849600">(617) 284-9600</a></p>' +
           '</div>' +
           '<nav aria-label="Footer">' + nav + '</nav>' +
         '</div>' +
-        '<p class="legal"><span>© ' + new Date().getFullYear() + ' Hot Box · From M&amp;A Brands</span>' +
+        '<p class="legal"><span>\u00a9 ' + new Date().getFullYear() + ' Hot Box \u00b7 From M&amp;A Brands</span>' +
           '<span>Web design by <a href="https://seena.design">Seena</a></span></p>' +
       '</div>';
     placeFooter();

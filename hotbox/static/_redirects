@@ -27,6 +27,11 @@
 # lives in a named section on the home page.
 /south-shore-bar-pizza   /#what-bar-pizza-is     301!
 
+# Square's old landing page. It is in Square's own sitemap, so it is indexed
+# and linked, but it had no rule here and 404'd (checked 2026-12-04). The new
+# home page replaces it.
+/home                    /                       301!
+
 # --- Ordering ---------------------------------------------------------------
 # Products and categories keep their deep links by moving to the ordering host,
 # which is the SAME Square site under a new name -- so /product/roni-pizza/48
