@@ -32,24 +32,19 @@ them, as they get done.
   URL redirect (unclear whether Square accepts `/s/` paths). Either way our
   script then forwards visitors to www. Old links to www/s/gift-cards already
   redirect.
-- **flourhousebakery.com: DNS is done, the www certificate is not.**
-  Seena moved the records 2026-12-04. All four authoritative nameservers
-  return apex `A` `75.2.60.5` and `www` `CNAME` `mikeandpattys.netlify.app`,
-  and the MX records were left alone. What is left:
-  - **Netlify has no certificate for `www.flourhousebakery.com`.** Read off
-    the live cert, the names are `flourhousebakery.com`, `mikeandpattys.com`
-    and `www.mikeandpattys.com` -- www is missing. So www reaches Netlify
-    (plain HTTP answers `Server: Netlify`) but HTTPS fails the handshake and
-    the visitor gets a security warning instead of a redirect. **This is worse
-    than a 404 and it is the only thing still broken.** Fix: Netlify ->
-    Domain management -> confirm the www alias exists, then Renew certificate.
-    It could not succeed before the DNS move; it can now.
-  - **A wildcard `A * -> 199.34.228.191` is still in the zone**, sending every
-    subdomain that is not explicitly listed to Square, which has nothing left
-    to serve. `@` and `www` have their own records so they are unaffected.
-    Leftover from the Square setup; delete unless a subdomain needs it.
-  - **flourhousebakery.com's DNS is at register.com, NOT IONOS.** The other
-    two brand domains are at IONOS. Check the nameservers before assuming.
+- **flourhousebakery.com: one leftover DNS record, nothing broken.**
+  A wildcard `A * -> 199.34.228.191` is still in the zone, so every subdomain
+  without an explicit record goes to Square, which has nothing left to serve.
+  `@` and `www` have their own records and are unaffected. Leftover from the
+  Square setup; delete unless a subdomain needs it.
+- **flourhousebakery.com's DNS is at REGISTER.COM, not IONOS.** The other two
+  brand domains are at IONOS. Check the nameservers before assuming -- this
+  one cost a wrong answer.
+- **Optional:** `/catering` on flourhousebakery.com currently lands on the
+  Newton page, not `www.mikeandpattys.com/catering/`, which does exist. Same
+  for `/menu`. That is the catch-all doing its job, not a bug -- but if the
+  old Flourhouse site had a catering page with inbound links, a rule for it
+  would be kinder than dropping people on Newton.
 - **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
 
 ## Hot Box (eathotbox.com) — new, 2026-12-04
@@ -120,10 +115,20 @@ left is not code:
 
 ## Done 2026-12-04 (for context)
 
-- **flourhousebakery.com set up on Netlify** -- the aliases and the redirect
-  rules, not the DNS, which has not moved (see the live breakage above).
-  `/wholesale`, `/menu` and `/catering` redirect to their www equivalents;
-  everything else lands on `/locations/newton/`.
+- **flourhousebakery.com is LIVE on Netlify.** DNS moved (apex `A`
+  `75.2.60.5`, `www` `CNAME` `mikeandpattys.netlify.app`, MX untouched) and
+  Netlify issued a certificate covering all four names -- `flourhousebakery.com`,
+  `www.flourhousebakery.com`, `mikeandpattys.com`, `www.mikeandpattys.com`.
+  Both hosts verified over HTTP and HTTPS, no warning.
+  - **Order of operations matters here.** Square's domain forward was removed
+    before DNS moved, which left the domain serving nothing but 404s in the
+    gap. And Netlify cannot issue a certificate for a host that still answers
+    from somewhere else -- it validates over HTTP -- so the "pending
+    certificate" was blocked on the DNS change, not on waiting. Move DNS
+    first, then renew the certificate, then tear down the old forward.
+  `/wholesale` redirects to `www.mikeandpattys.com/wholesale/`; everything
+  else collapses onto `/locations/newton/`, with no `:splat` on the target --
+  appending the path is exactly what Square's own forward got wrong.
   - The first version of those rules caused a **50-hop redirect loop**, caught
     before DNS propagated. A relative redirect target keeps the *request's*
     host, and the domain is now an alias of the same site, so every rule
