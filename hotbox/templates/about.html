@@ -17,6 +17,17 @@
     </figure>
   </div>
 </section>
+{# The origin story, salvaged from the Square page
+   order.eathotbox.com/south-shore-bar-pizza before that page was retired.
+   It is deliberately HISTORY only: "what bar pizza is" already runs on the
+   home page (#what-bar-pizza-is) and in the intro above, so repeating the
+   pan-and-crisp-edge description here would say the same thing three times. #}
+<section class="section tight">
+  <div class="wrap">
+    <h2>{{ site.about.history.title }}</h2>
+    {% for p in site.about.history.body %}<p style="margin-top:1em;max-width:58ch">{{ p }}</p>{% endfor %}
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
     <div class="head"><h2>Sister concepts</h2><p>From M&amp;A Brands</p></div>
