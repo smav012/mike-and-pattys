@@ -230,7 +230,17 @@
       // "Pickup from ... Change" row is replaced by our own strip rather than
       // kept: we read its text and hide it (hidden text still reads back).
       SQ_STICKY + '{display:none!important}',
-      'html.hb-strip :is(header .header__fulfillment,.site-wide-fulfillment-block){display:none!important}',
+      // VISUALLY HIDDEN, NOT display:none. The switcher works by clicking
+      // Square's own "Change" button inside this block, and Square's modal
+      // does not survive being opened from a display:none trigger -- it
+      // mounts and then tears itself down about 2s later. Measured live:
+      // with display:none the dialog count went 0 -> 2 -> 0 on its own; with
+      // this clip it goes 0 -> 2 and stays. The block also stays readable,
+      // which syncStrip depends on.
+      'html.hb-strip :is(header .header__fulfillment,.site-wide-fulfillment-block){',
+        'position:absolute!important;width:1px!important;height:1px!important;',
+        'margin:-1px!important;padding:0!important;border:0!important;',
+        'overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}',
       'header .header-content{display:none!important}',
       // Square's cart page has its own "Continue Shopping" row; under the bar
       // it reads as a second header. (The slide-in cart keeps it.)
@@ -275,6 +285,17 @@
       SQ_DLG + ' button{--color-main:' + INK + '!important;--color-contrast:#fff!important;--color-hover:' + RED + '!important;',
         '--color-active:' + RED + '!important;--color-focus:' + RED + '80!important}',
       SQ_DLG + ' input[type=radio]{accent-color:' + RED + '}',
+      // The "Pickup at 5 Bow Market Way" row at the top of the schedule panel.
+      // The generic button rule above gives it an INK FILL, and Square paints
+      // its own label and its pin/pencil icons in a muted grey meant for a
+      // light field -- grey on ink, which is what it looked like. M&P styles
+      // the same button the same way out of the same problem: no fill, a
+      // brand-coloured hairline, and the label and icons forced to match.
+      // Ink on the dialog's paper ground is about 14:1.
+      SQ_DLG + ' .fulfillment-location-button{background:transparent!important;border:1.5px solid ' + INK + '!important}',
+      SQ_DLG + ' .fulfillment-location-button:hover{background:rgb(35 31 32 / .07)!important}',
+      SQ_DLG + ' .fulfillment-location-button *{color:' + INK + '!important}',
+      SQ_DLG + ' .fulfillment-location-button :is(path,svg){fill:' + INK + '!important;stroke:' + INK + '!important}',
       // Pickup / Delivery. Square marks the SELECTED segment with nothing but
       // an extra hashed class (measured: white fill vs transparent, 1.46:1 --
       // under the 3:1 WCAG 1.4.11 asks of a UI state, so you cannot tell which
@@ -392,7 +413,14 @@
   // the customer lands on the menu. It is NOT suppressed: the Delivery tab
   // inside it is the only way to order delivery on this site, so the strip's
   // switcher opens the same popup on demand.
-  var weAsked = false, autoTries = 0;
+  // askedEver, not a flag that gets cleared: openFulfilment opens the SCHEDULE
+  // panel first and only then steps into the location modal, and for those few
+  // hundred ms no .select-location-modal exists. A flag reset on "no modal
+  // open" therefore went false mid-journey and autoConfirm dismissed the very
+  // popup the customer had just asked for. Square forces its popup once, at
+  // load; anything after a switcher click is deliberate, so one latch is
+  // enough and it never needs to be cleared.
+  var askedEver = false, autoTries = 0;
 
   function sqOpen() { return !!document.querySelector('[role=dialog] .select-location-modal'); }
 
@@ -407,7 +435,7 @@
   }
 
   function openFulfilment(wantLocation) {
-    weAsked = true;
+    askedEver = true;
     var edit = document.querySelector('.site-wide-fulfillment__edit') ||
                byText(document.querySelector('.site-wide-fulfillment-block'), /^change$/i);
     if (!edit) return;
@@ -424,7 +452,7 @@
   }
 
   function autoConfirm() {
-    if (weAsked || !sqOpen() || autoTries > 5) return;
+    if (askedEver || !sqOpen() || autoTries > 5) return;
     // Only when there is exactly one shop and we are on the PICKUP pane.
     // Never on delivery: that pane wants a real address from the customer.
     if (!document.querySelector('[role=dialog] .location-selector__wrapper')) return;
@@ -459,7 +487,6 @@
   // blanking the strip.
   function syncStrip() {
     if (!bar) return;
-    if (!sqOpen()) weAsked = false;
     var row = document.querySelector('.site-wide-fulfillment__text');
     var html = document.documentElement;
     if (!row) {
