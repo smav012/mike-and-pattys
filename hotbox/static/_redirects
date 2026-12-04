@@ -8,13 +8,19 @@
 #
 # Every one of those is live today and indexed, so each shape gets a rule.
 # Order matters in this file: the FIRST match wins, so the specific paths sit
-# above the wildcards. The 301! force is needed because a path that also
-# exists on the new site would otherwise be served instead of redirected.
+# above the wildcards.
+#
+# NEVER write a rule whose source is the slashless form of its own target --
+# "/menu  /menu/  301!" looks harmless and is an INFINITE REDIRECT LOOP. Netlify
+# normalises the trailing slash when matching, so that rule also matches /menu/,
+# and the 301! force makes it win against the real page. /menu/ then redirects
+# to /menu/ forever and the page is unreachable. Shipped live once (2026-12-04).
+# It is also unnecessary: Netlify already 301s /menu -> /menu/ by itself when
+# menu/index.html exists. Only write a rule when the source path genuinely
+# DIFFERS from the target, as /about-us and /gift-card do below.
 
 # --- Content pages ----------------------------------------------------------
 /about-us                /about/                 301!
-/faq                     /faq/                   301!
-/menu                    /menu/                  301!
 /gift-card               /gift-cards/            301!
 # The bar pizza explainer, not the menu: this page ranks for "south shore bar
 # pizza" and someone arriving on that query wants the explanation, which now

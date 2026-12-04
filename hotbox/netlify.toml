@@ -12,3 +12,12 @@
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+
+# Form emails: netlify/functions/submission-created.mjs runs on every verified
+# form submission and sends branded emails through Resend. The directory is
+# relative to the base dir (hotbox/). This is a SEPARATE Netlify site from
+# mikeandpattys.com, so RESEND_API_KEY has to be set on this site too -- it is
+# not inherited. Without it the function logs a warning and sends nothing;
+# submissions still land in Netlify -> Forms.
+[functions]
+  directory = "netlify/functions"
