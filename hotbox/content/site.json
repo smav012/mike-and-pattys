@@ -101,9 +101,10 @@
         "link_text": "See Mike & Patty's"
       },
       {
+        "_comment": "flourhousebakery.com is no longer a site -- it 301s to the Newton page on mikeandpattys.com (DNS moved 2026-12-04). Link the destination directly rather than leaning on the redirect.",
         "name": "Flourhouse Bakery",
         "line": "Breads and pastries made daily in Newton",
-        "url": "https://www.flourhousebakery.com/",
+        "url": "https://www.mikeandpattys.com/locations/newton/",
         "link_text": "See the Flourhouse menu"
       }
     ]

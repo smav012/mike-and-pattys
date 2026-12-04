@@ -4,27 +4,25 @@
 # over automatically. On the preview address these are harmless.
 
 # --- flourhousebakery.com -------------------------------------------------
-# INERT UNTIL THE DOMAIN MOVES TO NETLIFY. Today flourhousebakery.com still
-# resolves to Square (199.34.228.191, server: cloudflare) and Square forwards
-# it, so these rules are never consulted -- the request does not reach Netlify.
+# The domain is a Netlify domain ALIAS of this site (DNS moved 2026-12-04:
+# A @ -> 75.2.60.5, CNAME www -> mikeandpattys.netlify.app). Change the
+# A/CNAME ONLY -- the domain carries Google Workspace MX (aspmx.l.google.com);
+# an MX mistake takes down mail, not just a page.
 #
-# Square's forward APPENDS THE PATH, which is the bug: /wholesale lands on
-# /locations/newton/wholesale and 404s, and so does every other path. Only the
-# bare domain works (checked 2026-12-04).
-#
-# The fix is docs/FLOURHOUSE-MOVE.md step 4 as written: point the A/CNAME at
-# Netlify and add flourhousebakery.com + www as domain ALIASES on this site.
-# Change the A/CNAME ONLY -- the domain carries Google Workspace MX
-# (aspmx.l.google.com); an MX mistake takes down mail, not just a page.
-# Once that is done these take effect, most specific first.
-https://flourhousebakery.com/wholesale          /wholesale/         301!
-https://www.flourhousebakery.com/wholesale      /wholesale/         301!
-https://flourhousebakery.com/wholesale/*        /wholesale/         301!
-https://www.flourhousebakery.com/wholesale/*    /wholesale/         301!
+# TARGETS MUST BE ABSOLUTE. A relative target keeps the REQUEST's host, and
+# since this host is an alias of this same site, /wholesale/ redirected to
+# /wholesale/ on flourhousebakery.com and looped forever -- 50 hops, measured
+# on the live edge before DNS had propagated. Netlify also normalises the
+# trailing slash when matching a source, so /wholesale/* matches a bare
+# /wholesale/ too; that is what closed the loop. The same shape caused the
+# earlier /menu/ loop. Absolute targets send the browser to another host, so
+# there is nothing left to re-match.
+https://flourhousebakery.com/wholesale/*        https://www.mikeandpattys.com/wholesale/        301!
+https://www.flourhousebakery.com/wholesale/*    https://www.mikeandpattys.com/wholesale/        301!
 # Everything else collapses onto the Newton page. No :splat on the target --
-# appending the path is precisely what is broken today.
-https://flourhousebakery.com/*                  /locations/newton/  301!
-https://www.flourhousebakery.com/*              /locations/newton/  301!
+# appending the path is precisely what Square's own forward got wrong.
+https://flourhousebakery.com/*                  https://www.mikeandpattys.com/locations/newton/ 301!
+https://www.flourhousebakery.com/*              https://www.mikeandpattys.com/locations/newton/ 301!
 
 # Old Square pages -> new pages
 /loyalty-program        /rewards/                        301

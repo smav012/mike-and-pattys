@@ -449,7 +449,8 @@
     [['FAQ', SITE + '/faq/'], ['Contact', SITE + '/contact/'],
      ['Order online', ORDER], ['Instagram', 'https://www.instagram.com/eathotbox/'],
      ['Mike & Patty\u2019s', 'https://www.mikeandpattys.com/'],
-     ['Flourhouse Bakery', 'https://www.flourhousebakery.com/']]
+     // flourhousebakery.com now 301s to this page; link it directly.
+     ['Flourhouse Bakery', 'https://www.mikeandpattys.com/locations/newton/']]
   ];
 
   function buildFooter() {
