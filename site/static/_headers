@@ -11,10 +11,13 @@
 /brand/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# Netlify guesses application/octet-stream for .webmanifest, and the nosniff
-# header above means the browser then REFUSES it: no "Add to Home Screen" name
-# and no icons, with nothing broken-looking to notice. Found 2026-12-04; it had
-# been live on mikeandpattys.com unnoticed. Needs a JSON type explicitly.
+# Netlify guesses application/octet-stream for .webmanifest and browsers then
+# refuse it: no "Add to Home Screen" name and no icons, with nothing
+# broken-looking to notice. Found 2026-12-04, after it had been live here
+# unnoticed. Needs a JSON type explicitly.
+# (On eathotbox.com the same file also had X-Content-Type-Options: nosniff on
+# it, which makes the refusal unconditional. This site sets no nosniff at all --
+# worth adding a global one, but that is a separate change.)
 /site.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=86400
