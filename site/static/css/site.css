@@ -285,7 +285,26 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .loc-detail img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .facts { margin: 28px 0 0; display: grid; gap: 16px; }
 .facts dd { margin: 4px 0 0; }
-.back { text-decoration: none; display: inline-block; margin-bottom: 16px; }
+.back { text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  margin-bottom: 16px; }
+/* The sprite ships one arrow and it points right. Mirroring it beats adding a
+   second near-identical symbol -- the glyph is symmetric about its own
+   horizontal midline, so scaleX(-1) and rotate(180deg) draw the same path. */
+.back .icon { width: 1.15em; height: 1.15em; transform: scaleX(-1); stroke-width: 2;
+  transition: transform .18s ease; }
+/* translateX is applied INSIDE the mirrored frame, so +2px travels left on
+   screen -- which is the direction this arrow points. Do not "fix" the sign. */
+.back:hover .icon, .back:focus-visible .icon { transform: scaleX(-1) translateX(2px); }
+@media (prefers-reduced-motion: reduce) { .back .icon { transition: none; } }
+/* Newton's co-brand card, in the slot the storefront photo uses elsewhere. The
+   lockup is sized by WIDTH: it is 1792x531 (3.37:1), so letting the 4/3 photo
+   ratio drive it would blow it off the page. An explicit width/height pair is on
+   the <img> so a tight track cannot squash the artwork -- width:auto gives an
+   <img> an effectively nil min-content width. */
+/* .card supplies the ground (a white plate on the mint head) and square
+   corners, per the brand sheet. This only widens its padding. */
+.loc-cobrand { padding: clamp(24px, 3vw, 36px); }
+.loc-cobrand img { width: min(300px, 100%); height: auto; aspect-ratio: auto; }
 @media (max-width: 760px) { .loc-detail { grid-template-columns: 1fr; } }
 
 /* Reviews */

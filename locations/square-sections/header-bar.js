@@ -76,12 +76,10 @@
   // locations/assets/branding/.
   var BRAND = 'https://locations.mikeandpattys.com/assets/branding/';
   var SHOP = null, host = location.hostname;
-  if (/(^|\.)flourhousebakery\.com$/.test(host)) {
-    // Pennant lockup in the bar, stacked lockup in the footer.
-    SHOP = { src: BRAND + 'MP-FH_Pennant.svg', w: 277, h: 83, show: 64, showSm: 48,
-      foot: { src: BRAND + 'MP-FH_Stacked.svg', w: 197, h: 132, h_px: 120 },
-      href: SITE + '/locations/newton/', label: 'Mike &amp; Patty&#39;s @ Flourhouse' };
-  } else if (host === 'mike-pattys-bow-market.square.site') {
+  // The Flourhouse block is gone (2026-12-04): flourhousebakery.com stopped
+  // being a Square site and now 301s to /locations/newton/, so this bar never
+  // loads on that host again. Newton orders on the main order site instead.
+  if (host === 'mike-pattys-bow-market.square.site') {
     SHOP = { src: BRAND + 'MP-x-Hotbox_Lockup.svg', w: 1437, h: 533, show: 70, showSm: 50, foot: { h_px: 92 },
       href: SITE + '/locations/bow-market/', label: 'Mike &amp; Patty&#39;s and Hotbox, Bow Market' };
   }

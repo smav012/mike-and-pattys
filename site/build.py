@@ -187,8 +187,7 @@ def main():
     # the old "Bow's own site enforces a 2 PM cut-off" note was wrong).
     sites = {"www.mikeandpattys.com": rules["square"]["base"],
              "order.mikeandpattys.com": rules["square"]["base"],   # same Square site after the switch
-             "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816"),
-             "www.flourhousebakery.com": rules["square"]["base"].replace("260465419236602008", "998357157350776096")}
+             "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816")}
     pickup = []
     for l in locations:
         if not l.get("order_url"):

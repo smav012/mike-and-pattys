@@ -289,8 +289,7 @@
           810
         ]
       ],
-      "order_url": "https://www.flourhousebakery.com/?location=LCTZGX9FFMH5Y",
-      "todo": "Orders go through Flourhouse's own Square site (flourhousebakery.com = 'Mike & Patty's @ Flourhouse'), which also sells the bakery's breads and pastries. Don't point it at the main mikeandpattys.com site (as on 2026-12-01): that only has M&P's menu. ?location=LCTZGX9FFMH5Y opens it on 140R Adams St.",
+      "order_url": "https://order.mikeandpattys.com/?location=LCTZGX9FFMH5Y",
       "qr_icon": "icons/flourhouse-f.svg",
       "hide_name": true,
       "lockup_alt": {
@@ -298,7 +297,14 @@
         "width": "12rem",
         "label": "Mike & Patty's Flourhouse Bakery"
       },
-      "wholesale": true
+      "wholesale": true,
+      "cobrand": {
+        "file": "/brand/flourhouse-lockup.svg",
+        "width": 1792,
+        "height": 531,
+        "label": "Flourhouse Bakery",
+        "line": "Mike & Patty's lives inside the bakery. Same ovens that supply every shop."
+      }
     },
     {
       "slug": "logan",
