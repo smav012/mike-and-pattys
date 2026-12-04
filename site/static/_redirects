@@ -19,6 +19,8 @@
 # there is nothing left to re-match.
 https://flourhousebakery.com/wholesale/*        https://www.mikeandpattys.com/wholesale/        301!
 https://www.flourhousebakery.com/wholesale/*    https://www.mikeandpattys.com/wholesale/        301!
+https://flourhousebakery.com/catering/*         https://www.mikeandpattys.com/catering/         301!
+https://www.flourhousebakery.com/catering/*     https://www.mikeandpattys.com/catering/         301!
 # Everything else collapses onto the Newton page. No :splat on the target --
 # appending the path is precisely what Square's own forward got wrong.
 https://flourhousebakery.com/*                  https://www.mikeandpattys.com/locations/newton/ 301!

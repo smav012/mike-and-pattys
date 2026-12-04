@@ -21,6 +21,15 @@
       "add_catering_email": false
     },
     {
+      "question": "Can I order bread or pastries by the case?",
+      "answer": "That's wholesale rather than catering. Flourhouse bakes it every morning in Newton — the same bread our sandwiches are built on — and sells it to cafés, restaurants, offices and shops. Tell the team what you're after:",
+      "add_catering_email": false,
+      "link": {
+        "href": "/wholesale/",
+        "text": "Wholesale bread & pastries"
+      }
+    },
+    {
       "question": "Can I modify or cancel my catering order?",
       "answer": "Yes! Changes or cancellations must be requested at least 48 hours before your scheduled event. Please email us for assistance at",
       "add_catering_email": true

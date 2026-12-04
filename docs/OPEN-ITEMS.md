@@ -40,11 +40,11 @@ them, as they get done.
 - **flourhousebakery.com's DNS is at REGISTER.COM, not IONOS.** The other two
   brand domains are at IONOS. Check the nameservers before assuming -- this
   one cost a wrong answer.
-- **Optional:** `/catering` on flourhousebakery.com currently lands on the
-  Newton page, not `www.mikeandpattys.com/catering/`, which does exist. Same
-  for `/menu`. That is the catch-all doing its job, not a bug -- but if the
-  old Flourhouse site had a catering page with inbound links, a rule for it
-  would be kinder than dropping people on Newton.
+- **`/menu` on flourhousebakery.com still lands on the Newton page.** That is
+  the catch-all doing its job, and the Newton page carries the menu, so it is
+  probably right. Say so if old `/menu` links should go somewhere else.
+  (`/catering` got its own rule 2026-12-04, and the catering page now
+  cross-links to wholesale.)
 - **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
 
 ## Hot Box (eathotbox.com) — new, 2026-12-04
@@ -126,7 +126,7 @@ left is not code:
     from somewhere else -- it validates over HTTP -- so the "pending
     certificate" was blocked on the DNS change, not on waiting. Move DNS
     first, then renew the certificate, then tear down the old forward.
-  `/wholesale` redirects to `www.mikeandpattys.com/wholesale/`; everything
+  `/wholesale` and `/catering` redirect to their www equivalents; everything
   else collapses onto `/locations/newton/`, with no `:splat` on the target --
   appending the path is exactly what Square's own forward got wrong.
   - The first version of those rules caused a **50-hop redirect loop**, caught

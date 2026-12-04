@@ -74,6 +74,10 @@
             {% endfor %}
           </fieldset>
           <p class="order-count" id="cat-count" aria-live="polite"><strong>0 items</strong> · 10 minimum</p>
+          {# Catering is sandwiches. Bread and pastry by the case is wholesale,
+             a different page and a different form -- say so here, where someone
+             counting items is most likely to be looking for it. #}
+          <p class="muted cater-wholesale">Looking for bread, English muffins or pastries by the case? That's <a href="/wholesale/">wholesale</a>.</p>
           <div class="row">
             <label>Headcount <input type="number" name="headcount" min="1" inputmode="numeric"></label>
           </div>
@@ -133,7 +137,7 @@
     </div>
     <div class="faq faq-tight">
       {% for f in site.catering_faq %}
-      <details><summary>{{ f.q }}</summary><p>{{ f.a }}{% if f.email %} <a href="mailto:{{ site.contact.catering_email }}">{{ site.contact.catering_email }}</a>{% endif %}</p></details>
+      <details><summary>{{ f.q }}</summary><p>{{ f.a }}{% if f.email %} <a href="mailto:{{ site.contact.catering_email }}">{{ site.contact.catering_email }}</a>{% endif %}{% if f.link %} <a href="{{ f.link.href }}">{{ f.link.text }}</a>{% endif %}</p></details>
       {% endfor %}
     </div>
   </div>

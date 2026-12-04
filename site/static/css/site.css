@@ -499,6 +499,8 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .order-count { margin: 0; font-size: .9375rem; color: var(--muted); }
 .order-count strong { color: var(--fg); }
 .order-count.is-met strong::after { content: " ✓"; color: var(--og); }
+/* Sits right under the item count, so it needs its own air. */
+.cater-wholesale { margin: 10px 0 0; font-size: .9375rem; }
 /* Radios and checkboxes must not inherit the text-field box (48px tall,
    padding, border), which stretched them into tall ovals. */
 .form input[type="radio"], .form input[type="checkbox"] {

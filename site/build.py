@@ -123,7 +123,8 @@ def load_content(site):
                     **({} if blank(f.get("link_text")) or blank(f.get("link_url")) else {"link": [f["link_text"], f["link_url"]]})}
                    for f in faq]
     cat = c.get("catering", {})
-    site["catering_faq"] = [{"q": f["question"], "a": f["answer"], "email": bool(f.get("add_catering_email"))} for f in cat.get("faq", [])]
+    site["catering_faq"] = [{"q": f["question"], "a": f["answer"], "email": bool(f.get("add_catering_email")),
+                             "link": f.get("link")} for f in cat.get("faq", [])]
     site["catering_items"] = {"groups": [{"title": g["title"], "items": [i for i in g.get("items", []) if not blank(i)]}
                                          for g in cat.get("item_groups", [])]}
     site["wholesale"] = c.get("wholesale", {})
