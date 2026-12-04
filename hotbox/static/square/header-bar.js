@@ -31,11 +31,16 @@
  * That file is the parent of this one, but three of its biggest pieces are
  * deliberately absent, each for a reason checked live on 2026-12-04:
  *
- *  1. NO SHOP PICKER. Hot Box is one location (Bow Market). M&P's picker, its
- *     veil, the first-visit "Select location" interception and PICK_SHOPS all
- *     exist to choose between shops; with one shop there is nothing to choose.
- *     Square's own "Pickup from 5 Bow Market Way ... Change" row is LEFT ALONE
- *     and sits under the bar, which is where the site's pickup strip would be.
+ *  1. NO SHOP LIST. Hot Box is one location (Bow Market), so M&P's picker,
+ *     its veil and PICK_SHOPS are all gone: there is nothing to choose
+ *     between. The STRIP is ported (M&P's .strip), because fulfilment state
+ *     still has to be said in the site's own voice -- Square's own
+ *     "Pickup from ... Change" row is hidden and ours stands in.
+ *     Square's first-visit "Select location" popup IS intercepted, but by
+ *     auto-confirming the single shop rather than by standing in front of it.
+ *     It is never suppressed: its Delivery tab is the only way to order
+ *     delivery on this site (checked live -- it opens a real address form),
+ *     so the strip carries a "Pickup / Delivery" switcher that reopens it.
  *  2. NO SEARCH HANDOFF. On M&P's Square site the search field is rendered
  *     inside the sticky bar, so hiding that bar hides search, and the button
  *     needs an un-hide / click / re-hide dance. Here the search button is
@@ -75,6 +80,7 @@
   ];
 
   var BAR_H = 80, BAR_H_SM = 72;   // site.css --header-h is 5rem = 80px
+  var STRIP_H = 44;                // the pickup strip under the bar
   var MOBILE_MAX = 860;            // the site's header breakpoint (site.css)
 
   // Square's own header CTA reads "ORDER ONLINE NOW" and the editor gives no
@@ -83,8 +89,11 @@
   var OPTIMISE_IMAGES = true;
 
   var SQ_STICKY = '.w-block-background.bg-sticky';
-  // Square's pickup/delivery popup. Kept only to restyle it -- we never open
-  // it ourselves (see "NO SHOP PICKER" above); Square's own Change link does.
+  // Square's pickup/delivery popup. We restyle it AND open it on demand from
+  // the strip's "Pickup / Delivery" switcher (openFulfilment below). It is the
+  // only route to delivery on this site -- checked on the live site, the
+  // Delivery tab opens a real "Enter delivery address" form -- so it must not
+  // simply be suppressed, however pointless a LOCATION picker is for one shop.
   var SQ_DLG = '[role=dialog]:has(.select-location-modal,.modal__fixed-height,.fulfillment-modal__header)';
 
   // Brand palette (hotbox/static/css/site.css :root).
@@ -217,9 +226,11 @@
       '#hb-nav .panel .btn{margin:16px 0 0}',
 
       // ---- Square's own chrome -------------------------------------------
-      // The sticky category bar and the logo/nav row both go; Square's
-      // "Pickup from ... Change" row (header__fulfillment) STAYS.
+      // The sticky category bar and the logo/nav row both go. Square's
+      // "Pickup from ... Change" row is replaced by our own strip rather than
+      // kept: we read its text and hide it (hidden text still reads back).
       SQ_STICKY + '{display:none!important}',
+      'html.hb-strip :is(header .header__fulfillment,.site-wide-fulfillment-block){display:none!important}',
       'header .header-content{display:none!important}',
       // Square's cart page has its own "Continue Shopping" row; under the bar
       // it reads as a second header. (The slide-in cart keeps it.)
@@ -227,6 +238,32 @@
       // Square's popups sit low in the stacking order; while one is open the
       // bar steps behind it so it never covers a close button.
       'html.hb-dlg #hb-nav{z-index:0}',
+
+      // ---- our pickup strip, under the bar --------------------------------
+      // Square's own row is hidden and this stands in, so the fulfilment state
+      // is in the site's own voice. Ink ground, as the footer uses: white on
+      // ink is 14.6:1, where white on RED would be 4.30:1 and fail at 14px.
+      '#hb-nav .strip{display:none;background:' + INK + '}',
+      'html.hb-strip #hb-nav .strip{display:block}',
+      'html.hb-strip body{padding-top:' + (BAR_H + STRIP_H) + 'px!important}',
+      '#hb-nav .strip .wrap{display:flex;align-items:center;gap:14px;min-height:' + STRIP_H + 'px;',
+        'font:400 14px/1.4 ' + BODY + ';color:#fff}',
+      '#hb-nav .strip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '#hb-nav .strip strong{font-weight:900}',
+      '#hb-nav .strip .when{all:unset;cursor:pointer;white-space:nowrap;color:' + FOOT_DIM + ';font:inherit}',
+      '#hb-nav .strip .when:hover,#hb-nav .strip .when:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:.2em}',
+      // The switcher. Named for both states, because it is the only route to
+      // delivery once Square's first-visit popup stops appearing.
+      '#hb-nav .strip .swap{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;white-space:nowrap;',
+        'padding:6px 12px;border:1.5px solid rgb(255 255 255 / .55);',
+        'font:900 12px/1 ' + DISPLAY + ';text-transform:uppercase;letter-spacing:.06em;color:#fff}',
+      '#hb-nav .strip .swap:hover{background:' + RED + ';border-color:' + RED + '}',
+      '#hb-nav .strip :is(.when,.swap):focus-visible{outline:3px solid ' + RED + ';outline-offset:2px}',
+      '@media(max-width:600px){#hb-nav .strip .when{display:none}}',
+
+      // Footer waits for Square's own first paint, so it does not flash in
+      // above a still-empty page. Released by syncReady (10s failsafe).
+      'html:not(.hb-ready) #hb-foot{display:none}',
 
       // ---- Square's pickup popup, in the site's colours -------------------
       SQ_DLG + ' .fulfillment-modal__header{display:none!important}',
@@ -238,6 +275,16 @@
       SQ_DLG + ' button{--color-main:' + INK + '!important;--color-contrast:#fff!important;--color-hover:' + RED + '!important;',
         '--color-active:' + RED + '!important;--color-focus:' + RED + '80!important}',
       SQ_DLG + ' input[type=radio]{accent-color:' + RED + '}',
+      // Pickup / Delivery. Square marks the SELECTED segment with nothing but
+      // an extra hashed class (measured: white fill vs transparent, 1.46:1 --
+      // under the 3:1 WCAG 1.4.11 asks of a UI state, so you cannot tell which
+      // tab is live). Those hashed names change on every Square rebuild, so
+      // syncSegments() sets data-hb-seg from which PANEL is showing instead
+      // and these style that. Ink vs paper is about 13:1.
+      SQ_DLG + ' .segmented-control{background:' + PAPER + '!important;border:1.5px solid ' + INK + '!important;padding:3px!important}',
+      SQ_DLG + ' .segmented-control button{background:transparent!important;color:' + INK + '!important;',
+        'font:900 14px/1 ' + DISPLAY + '!important;text-transform:uppercase;letter-spacing:.04em;min-height:40px!important}',
+      SQ_DLG + ' .segmented-control button[data-hb-seg=on]{background:' + INK + '!important;color:#fff!important}',
 
       // ---- the cart (/s/cart and the slide-in) ----------------------------
       // The site's paper field with ink type, instead of Square's theme.
@@ -267,7 +314,11 @@
         '#hb-nav .menu-btn{display:block}',
         '#hb-nav .logo{order:0;justify-self:center}',
         '#hb-nav .logo svg{width:120px}',
-        'body{padding-top:' + BAR_H_SM + 'px!important}}',
+        'body{padding-top:' + BAR_H_SM + 'px!important}',
+        // The strip rule must sit INSIDE this query and after the plain one,
+        // or the desktop html.hb-strip rule above (higher specificity) wins
+        // and the phone keeps an 80px gap under a 72px bar.
+        'html.hb-strip body{padding-top:' + (BAR_H_SM + STRIP_H) + 'px!important}}',
       '@media(min-width:' + (MOBILE_MAX + 1) + 'px){#hb-nav .panel.open{display:none}}',
       '@media(prefers-reduced-motion:reduce){#hb-nav .btn,#hb-nav .menu-btn span,',
         '#hb-nav .menu-btn:before,#hb-nav .menu-btn:after{transition:none}}'
@@ -293,7 +344,14 @@
       '</div>' +
       '<nav class="panel" id="hb-nav-panel" aria-label="Menu">' + links +
         '<a class="btn" href="' + ORDER + '">Order now</a>' +
-      '</nav>';
+      '</nav>' +
+      // Stays empty and hidden until syncStrip has something from Square to
+      // put in it, so it never flashes as a blank bar.
+      '<div class="strip"><div class="wrap">' +
+        '<span class="lbl"></span>' +
+        '<button type="button" class="when"></button>' +
+        '<button type="button" class="swap">Pickup / Delivery</button>' +
+      '</div></div>';
     doc.body.appendChild(bar);
 
     // --- phone menu --------------------------------------------------------
@@ -313,11 +371,116 @@
       if (e.target.closest && e.target.closest('a')) setOpen(false);
     });
 
+    // --- the pickup strip --------------------------------------------------
+    // The time opens Square's schedule panel; the switcher goes one step
+    // further into the location/delivery chooser. Both are Square's own
+    // controls, clicked for the customer -- nothing here reimplements them.
+    bar.querySelector('.strip .when').addEventListener('click', function () { openFulfilment(false); });
+    bar.querySelector('.strip .swap').addEventListener('click', function () { openFulfilment(true); });
+
     // --- outbound tracking -------------------------------------------------
     bar.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-hb]');
       if (a) track(a.getAttribute('data-hb'), a.href);
     }, true);
+  }
+
+  // --- fulfilment: Square's popup, on our terms ---------------------------
+  // Square forces a "Select location" popup on the first visit. For a
+  // one-shop business that is a dead end, so it is confirmed automatically and
+  // the customer lands on the menu. It is NOT suppressed: the Delivery tab
+  // inside it is the only way to order delivery on this site, so the strip's
+  // switcher opens the same popup on demand.
+  var weAsked = false, autoTries = 0;
+
+  function sqOpen() { return !!document.querySelector('[role=dialog] .select-location-modal'); }
+
+  // Match the button by its TEXT. Square's class names here are hashed and
+  // change on every rebuild (CLAUDE.md), so they are not usable as hooks.
+  function byText(root, re) {
+    var bs = root ? root.querySelectorAll('button') : [];
+    for (var i = 0; i < bs.length; i++) {
+      if (re.test((bs[i].textContent || '').replace(/\s+/g, ' ').trim())) return bs[i];
+    }
+    return null;
+  }
+
+  function openFulfilment(wantLocation) {
+    weAsked = true;
+    var edit = document.querySelector('.site-wide-fulfillment__edit') ||
+               byText(document.querySelector('.site-wide-fulfillment-block'), /^change$/i);
+    if (!edit) return;
+    edit.click();
+    if (!wantLocation) return;
+    // The schedule panel opens first; its location button is the step into the
+    // pickup/delivery chooser. Square mounts it a frame or two later.
+    var n = 0;
+    (function step() {
+      var b = document.querySelector('.fulfillment-location-button');
+      if (b) return b.click();
+      if (n++ < 20) setTimeout(step, 100);
+    })();
+  }
+
+  function autoConfirm() {
+    if (weAsked || !sqOpen() || autoTries > 5) return;
+    // Only when there is exactly one shop and we are on the PICKUP pane.
+    // Never on delivery: that pane wants a real address from the customer.
+    if (!document.querySelector('[role=dialog] .location-selector__wrapper')) return;
+    if (document.querySelectorAll('[role=dialog] .select-location-tile').length !== 1) return;
+    var b = byText(document.querySelector('[role=dialog]'), /^confirm location$/i);
+    if (b) { autoTries++; b.click(); }
+  }
+
+  // Which segment is live. Square marks it with a hashed class only, so this
+  // reads the PANEL instead: the location list exists on pickup and not on
+  // delivery. Behaviour, not a class name -- the one thing that holds across
+  // Square's rebuilds.
+  function syncSegments() {
+    var segs = document.querySelectorAll('[role=dialog] .segmented-control button');
+    if (!segs.length) return;
+    var pickup = !!document.querySelector('[role=dialog] .location-selector__wrapper');
+    [].forEach.call(segs, function (b) {
+      var isPickup = b.classList.contains('m-segment--pickup');
+      var on = isPickup ? pickup : !pickup;
+      var want = on ? 'on' : 'off';
+      if (b.getAttribute('data-hb-seg') !== want) b.setAttribute('data-hb-seg', want);
+    });
+  }
+
+  // Copy Square's "Pickup from 5 Bow Market Way" / "Today at 2:20 PM" into the
+  // strip. Square drops the row on some routes (the cart) and re-renders it
+  // constantly, so an absent row keeps whatever was last shown rather than
+  // blanking the strip.
+  function syncStrip() {
+    if (!bar) return;
+    if (!sqOpen()) weAsked = false;
+    var row = document.querySelector('.site-wide-fulfillment__text');
+    var html = document.documentElement;
+    if (!row) {
+      if (!bar.querySelector('.strip .lbl').innerHTML) html.classList.remove('hb-strip');
+      return;
+    }
+    var ps = row.querySelectorAll('p');
+    var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!main) return;
+    var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
+    var lbl = m ? m[1] + ' <strong>' + m[2] + '</strong>' : main;
+    var el = bar.querySelector('.strip .lbl');
+    if (el.innerHTML !== lbl) el.innerHTML = lbl;
+    var when = ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
+    var w = bar.querySelector('.strip .when');
+    if (w.textContent !== when) w.textContent = when;
+    html.classList.add('hb-strip');
+  }
+
+  // Hold the footer until Square has painted, so it does not appear alone
+  // above an empty page while .loading-view is still up.
+  function syncReady() {
+    var html = document.documentElement;
+    if (html.classList.contains('hb-ready')) return;
+    if (!document.querySelector('body > .loading-view') &&
+        document.querySelector('body > .app-container')) html.classList.add('hb-ready');
   }
 
   // --- Square's own "ORDER ONLINE NOW" button -----------------------------
@@ -536,8 +699,16 @@
     retextSquareCTA();
     syncCart();
     syncDialogs();
+    syncStrip();
+    syncSegments();
+    autoConfirm();
+    syncReady();
+    // Never withhold the footer for good: if Square's loading view never
+    // clears (a route that does not mount .app-container, an error state),
+    // show it anyway rather than leaving the page with no footer at all.
+    setTimeout(function () { document.documentElement.classList.add('hb-ready'); }, 10000);
 
-    if (!window.MutationObserver) return;
+    if (!window.MutationObserver) { document.documentElement.classList.add('hb-ready'); return; }
     var pending = false;
     new MutationObserver(function () {
       if (pending) return;
@@ -547,6 +718,10 @@
         retextSquareCTA();
         syncDialogs();
         syncCart();
+        syncStrip();
+        syncSegments();
+        autoConfirm();
+        syncReady();
         if (bar && !bar.isConnected) document.body.appendChild(bar);
         placeFooter();
       }, 120);
@@ -554,7 +729,11 @@
 
     // Closing the cart only flips a class, which the observer above skips:
     // look again shortly after any click or key.
-    function later() { setTimeout(syncDialogs, 60); setTimeout(syncDialogs, 450); }
+    function later() {
+      [60, 450].forEach(function (ms) {
+        setTimeout(function () { syncDialogs(); syncSegments(); syncStrip(); }, ms);
+      });
+    }
     document.addEventListener('click', later, true);
     document.addEventListener('keyup', later, true);
   }
