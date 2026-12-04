@@ -1,0 +1,44 @@
+{
+  "_comment": "Copy for /wholesale/. Replaces the Flourhouse wholesale page, whose copy was written for search engines ('the Best Bakery Wholesale in Boston MA') rather than for a buyer. Deliberately short: the form does the asking. UNCONFIRMED: the product categories below, and whether delivery is offered and how far -- check with the bakery before this goes live.",
+  "title": "Wholesale bread & pastries",
+  "lead": "Flourhouse bakes every morning in Newton. It's the bread in every sando we sell, and we sell it wholesale to cafés, restaurants, offices and shops around Boston.",
+  "what": {
+    "title": "What we bake",
+    "items": [
+      {
+        "title": "Breads",
+        "body": "Sourdough, multigrain, seeded loaves and batards. Gluten-free brioche."
+      },
+      {
+        "title": "English muffins",
+        "body": "The ones our sandwiches are built on, by the dozen or the case."
+      },
+      {
+        "title": "Pastries & sweets",
+        "body": "Bostock, muffins, milk bread cinnamon rolls, cookies by the box."
+      }
+    ],
+    "note": "Tell us what you're after and the team will send the full list with wholesale pricing."
+  },
+  "how": {
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Tell us what you need",
+        "body": "Fill in the form. The team replies with pricing and what's possible at your volume."
+      },
+      {
+        "title": "Standing or one-off",
+        "body": "A weekly standing order, or a single run for an event. Both are fine."
+      },
+      {
+        "title": "Pickup or delivery",
+        "body": "Pick up at the bakery in Newton, or ask about delivery and we'll tell you if we reach you."
+      }
+    ]
+  },
+  "form": {
+    "title": "Wholesale inquiry",
+    "note": "We'll get back to you within a couple of business days."
+  }
+}

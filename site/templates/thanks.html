@@ -12,6 +12,10 @@
       <h1>Thanks! Your request is in.</h1>
       <p class="lead">The team will confirm by email. A copy of what you sent is on its way to your inbox now.</p>
       <p class="muted">Need to change something? Reply to that email, or write to <a href="mailto:{{ site.contact.catering_email }}">{{ site.contact.catering_email }}</a>. Changes and cancellations need 48 hours' notice.</p>
+      {% elif kind == "wholesale" %}
+      <p class="label">Wholesale inquiry sent</p>
+      <h1>Thanks! Your inquiry is in.</h1>
+      <p class="lead">The team will come back to you with pricing and what's possible at your volume. A copy of what you sent is on its way to your inbox.</p>
       {% elif kind == "contact" %}
       <p class="label">Message sent</p>
       <h1>Thanks! We got your message.</h1>

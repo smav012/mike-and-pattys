@@ -297,7 +297,8 @@
         "file": "icons/mp-flourhouse.svg",
         "width": "12rem",
         "label": "Mike & Patty's Flourhouse Bakery"
-      }
+      },
+      "wholesale": true
     },
     {
       "slug": "logan",

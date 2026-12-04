@@ -14,12 +14,14 @@
 //                   only send to the Resend account's own address)
 //   CATERING_TO     optional. Default: catering@mikeandpattys.com (commas for several)
 //   CONTACT_TO      optional. Default: team@mikeandpattys.com
+//   WHOLESALE_TO    optional. Falls back to CONTACT_TO. Set this once the
+//                   bakery's wholesale inbox is confirmed.
 //   BCC             optional. Blind-copied on every email the site sends (for
 //                   testing/QA; commas for several). Remove when done.
 //
 // A failed email is logged (Netlify -> Logs -> Functions) but never blocks the
 // submission: it is still saved in Netlify -> Forms either way.
-import { cateringTeam, cateringCustomer, contactTeam } from './lib/emails.mjs';
+import { cateringTeam, cateringCustomer, contactTeam, wholesaleTeam, wholesaleCustomer } from './lib/emails.mjs';
 
 const list = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 
@@ -55,6 +57,14 @@ export async function handler(event) {
     if (validEmail) {
       const cust = cateringCustomer(d, origin);
       jobs.push(['catering customer', { from, to: [d.email], reply_to: cateringTo[0], ...cust }]);
+    }
+  } else if (form === 'wholesale') {
+    // WHOLESALE_TO is unset until the bakery's inbox is confirmed; until then
+    // these land in the team inbox, where someone will see them.
+    const wholesaleTo = list(process.env.WHOLESALE_TO || process.env.CONTACT_TO || 'team@mikeandpattys.com');
+    jobs.push(['wholesale team', { from: contactFrom, to: wholesaleTo, reply_to: validEmail ? d.email : undefined, ...wholesaleTeam(d, origin) }]);
+    if (validEmail) {
+      jobs.push(['wholesale customer', { from: contactFrom, to: [d.email], reply_to: wholesaleTo[0], ...wholesaleCustomer(d, origin) }]);
     }
   } else if (form === 'contact') {
     jobs.push(['contact team', { from: contactFrom, to: contactTo, reply_to: validEmail ? d.email : undefined, ...contactTeam(d, origin) }]);

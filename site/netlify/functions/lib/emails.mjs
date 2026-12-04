@@ -127,6 +127,51 @@ export function cateringCustomer(d, origin) {
   return { subject, html, text };
 }
 
+// Wholesale inquiry -> the bakery/wholesale inbox. Reply goes to the sender.
+export function wholesaleTeam(d, origin) {
+  const subject = `Wholesale inquiry: ${d.company || d.name || 'the website'}`;
+  const html = layout({
+    origin, title: 'New wholesale inquiry',
+    preheader: `${d.company || d.name || 'Someone'} is asking about wholesale`,
+    intro: `From ${esc(d.name)}${d.company ? ` at ${esc(d.company)}` : ''}. Reply to this email to answer them directly.`,
+    body: rows([
+      ['Business', esc(d.company)],
+      ['Name', esc(d.name)],
+      ['Email', d.email ? `<a href="mailto:${esc(d.email)}" style="color:${GREEN}">${esc(d.email)}</a>` : ''],
+      ['Phone', d.phone ? `<a href="tel:${esc(d.phone)}" style="color:${GREEN}">${esc(d.phone)}</a>` : ''],
+      ['What they need', esc(d.details).replace(/\n/g, '<br>')],
+      ['How often', esc(d.frequency)],
+      ['Pickup or delivery', esc(d.fulfillment)],
+    ]),
+  });
+  const text = [`New wholesale inquiry from ${d.name || ''}${d.company ? ' (' + d.company + ')' : ''}`, '',
+    `Business: ${d.company || ''}`, `Email: ${d.email || ''}`, `Phone: ${d.phone || ''}`,
+    `What they need: ${d.details || ''}`, `How often: ${d.frequency || ''}`,
+    `Pickup or delivery: ${d.fulfillment || ''}`].filter(l => l !== '').join('\n');
+  return { subject, html, text };
+}
+
+// Wholesale inquiry -> confirmation to the sender. Reply goes to the team.
+export function wholesaleCustomer(d, origin) {
+  const subject = 'We got your wholesale inquiry';
+  const html = layout({
+    origin, title: `Thanks, ${esc(firstName(d.name))}!`,
+    preheader: "Your wholesale inquiry is in. The team will come back with pricing.",
+    intro: "Your inquiry is in. The team will come back to you with pricing and what's possible at your volume. Here's what you sent:",
+    body: rows([
+      ['Business', esc(d.company)],
+      ['What you need', esc(d.details).replace(/\n/g, '<br>')],
+      ['How often', esc(d.frequency)],
+      ['Pickup or delivery', esc(d.fulfillment)],
+    ]) + `
+    <tr><td colspan="2" style="padding:18px 0 4px;font:400 14px/1.5 ${BODY};color:${MUTED}">Need to add something? Just reply to this email.</td></tr>`,
+  });
+  const text = [`Thanks, ${firstName(d.name)}! Your wholesale inquiry is in.`, '',
+    `Business: ${d.company || ''}`, `What you need: ${d.details || ''}`, `How often: ${d.frequency || ''}`,
+    `Pickup or delivery: ${d.fulfillment || ''}`, '', 'Need to add something? Reply to this email.'].filter(l => l !== '').join('\n');
+  return { subject, html, text };
+}
+
 // Contact form -> the team. Reply goes straight to the sender.
 export function contactTeam(d, origin) {
   const subject = `${d.topic || 'Message'} from ${d.name || 'the website'}`;

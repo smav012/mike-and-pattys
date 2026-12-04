@@ -105,6 +105,7 @@ def load_content(site):
     site["catering_faq"] = [{"q": f["question"], "a": f["answer"], "email": bool(f.get("add_catering_email"))} for f in cat.get("faq", [])]
     site["catering_items"] = {"groups": [{"title": g["title"], "items": [i for i in g.get("items", []) if not blank(i)]}
                                          for g in cat.get("item_groups", [])]}
+    site["wholesale"] = c.get("wholesale", {})
     r = c.get("rewards", {})
     site["rewards"] = {"title": r.get("title", ""), "lead": r.get("lead", ""), "fine": r.get("fine_print", ""),
                        "perks": [[p["title"], p["text"]] for p in r.get("perks", [])]}
@@ -213,6 +214,7 @@ def main():
         ("menu/index.html", "menu.html", {"page": "menu", "title": "Menu", "menu": full_menu, "core_min": core_min}),
         ("locations/index.html", "locations.html", {"page": "locations", "title": "Locations"}),
         ("catering/index.html", "catering.html", {"page": "catering", "title": "Catering"}),
+        ("wholesale/index.html", "wholesale.html", {"page": "wholesale", "title": "Wholesale"}),
         ("rewards/index.html", "rewards.html", {"page": "rewards", "title": "Rewards"}),
         ("gift-cards/index.html", "gift-cards.html", {"page": "gift-cards", "title": "Gift cards"}),
         ("about/index.html", "about.html", {"page": "about", "title": "About"}),
@@ -222,6 +224,7 @@ def main():
         ("thanks/index.html", "thanks.html", {"page": "thanks", "title": "Thanks"}),
         ("thanks/catering/index.html", "thanks.html", {"page": "thanks", "title": "Request sent", "kind": "catering"}),
         ("thanks/contact/index.html", "thanks.html", {"page": "thanks", "title": "Message sent", "kind": "contact"}),
+        ("thanks/wholesale/index.html", "thanks.html", {"page": "thanks", "title": "Inquiry sent", "kind": "wholesale"}),
         ("404.html", "404.html", {"page": "404", "title": "Not found"}),
     ]
     for loc in locations:

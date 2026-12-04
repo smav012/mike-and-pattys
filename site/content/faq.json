@@ -47,6 +47,12 @@
       "answer": "We require catering orders to be placed 48 hours in advance.",
       "link_text": "Plan a catering order",
       "link_url": "/catering/"
+    },
+    {
+      "question": "Can I buy Mike & Patty's bread wholesale?",
+      "answer": "Yes. Flourhouse bakes in Newton every morning -- the same bread our sandwiches are built on -- and sells it wholesale to cafes, restaurants, offices and shops around Boston, along with English muffins and pastries.",
+      "link_text": "Ask about wholesale",
+      "link_url": "/wholesale/"
     }
   ]
 }
