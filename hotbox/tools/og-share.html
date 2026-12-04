@@ -1,0 +1,37 @@
+<!-- Source for hotbox/static/og/share.png (1200x630 Open Graph card).
+     Not served: it lives outside static/, which build.py copies to dist/ whole.
+     Rebuild it with headless Chrome, from this directory:
+
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+         --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+         --virtual-time-budget=4000 --window-size=1200,630 \
+         --screenshot=../static/og/share.png "file://$PWD/og-share.html"
+
+     virtual-time-budget is not optional: Lato comes from Google Fonts over the
+     network, and without it Chrome shoots the frame before the face arrives and
+     the card renders in Helvetica. -->
+<!doctype html><meta charset=utf-8>
+<link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+  /* 1200x630. WHITE ON HOT BOX RED is 4.30:1 -- AA for LARGE text only
+     (>=18.66px bold). Every piece of type here is far above that and bold, and
+     nothing is set in Pink on Red (2.79:1, under the floor at any size). */
+  html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden}
+  body{background:#ee202e;font-family:Lato,"Helvetica Neue",Arial,sans-serif;
+       position:relative}
+  .pad{position:absolute;inset:0;padding:72px 80px;display:flex;flex-direction:column;
+       justify-content:center;box-sizing:border-box}
+  .grill{width:560px;height:auto;display:block}
+  p{margin:34px 0 0;color:#fff;font-weight:700;font-size:40px;line-height:1.25;max-width:660px}
+  .meta{margin-top:18px;font-size:27px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  /* The mascot bleeds off the right edge, so the composition has somewhere to
+     go when Facebook and iMessage crop the card to a shorter strip. */
+  .mascot{position:absolute;right:-26px;bottom:-54px;height:620px;width:auto}
+</style>
+<img class="mascot" src="../static/brand/mascot-white.svg" style="opacity:.17">
+<div class="pad">
+  <img class="grill" src="../static/brand/grill-white.svg">
+  <p>South Shore bar pizza, subs and burgers.</p>
+  <p class="meta">Bow Market &middot; Somerville</p>
+</div>

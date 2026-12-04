@@ -7,6 +7,24 @@
     <div>
       <a class="label back" href="/locations/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>All locations</a>
       <h1>{{ loc.name }}</h1>
+      {% if loc.cobrand %}
+      {# The shop is a counter inside another business, so its logo belongs in
+         the hero next to the name, not in a card further down.
+         No plate, no panel: the lockup's own background rect is #C2E6DD and the
+         mint hero is #C3E5DD -- one step apart per channel, so it reads as
+         artwork sitting directly on the page. Rendered side by side with the
+         rect stripped out to confirm; identical. That also means this block is
+         only safe on a MINT ground. On green or paper the plate would show as a
+         mint box, and the pennant's knocked-out "MIKE & PATTY'S" lettering is
+         the hero mint showing through, so it is not fixable by recolouring.
+         cobrand.file is a path on THIS site. menu-locations.json is shared with
+         locations.mikeandpattys.com, which uses lockup_alt and ignores this. #}
+      <div class="loc-cobrand">
+        <p class="label">Inside</p>
+        <img src="{{ loc.cobrand.file }}" width="{{ loc.cobrand.width }}" height="{{ loc.cobrand.height }}" alt="{{ loc.cobrand.label }}">
+        {% if loc.cobrand.line %}<p class="small">{{ loc.cobrand.line }}</p>{% endif %}
+      </div>
+      {% endif %}
       <p class="status" style="margin-top:16px">{{ loc.hours_lead }}</p>
       <dl class="facts">
         <div><dt class="label">Hours</dt><dd>{{ loc.hours_line }}</dd></div>
@@ -21,23 +39,7 @@
         {% if loc.rewards != false %}<a class="btn btn-star" href="{{ site.links.rewards }}" data-mp-link="loyalty" data-burst><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> Join Rewards</a>{% endif %}{# HSP: Toast, no Square Rewards #}
       </div>
     </div>
-    {% if loc.photo %}<img src="{{ loc.photo }}" width="720" height="540" alt="Mike &amp; Patty's {{ loc.name }} storefront" fetchpriority="high">
-    {% elif loc.cobrand %}
-    {# Newton. The shop is a counter inside Flourhouse Bakery, so the lockup goes
-       where the storefront photo goes on every other location -- it fills the
-       second grid column, which would otherwise be empty here.
-       cobrand.file is a path on THIS site (/brand/...). menu-locations.json is
-       shared with locations.mikeandpattys.com, which uses lockup_alt instead and
-       ignores this key; if that site ever reads cobrand it needs its own path.
-       The artwork carries its own mint plate (a C2E6DD rect under the green
-       letterforms), so unlike M&P Star or the Rewards pennant it does not
-       dissolve on this mint page-head. #}
-    <div class="loc-cobrand card">
-      <img src="{{ loc.cobrand.file }}" width="{{ loc.cobrand.width }}" height="{{ loc.cobrand.height }}" alt="{{ loc.cobrand.label }}">
-      {% if loc.cobrand.line %}<p class="small" style="margin-top:20px">{{ loc.cobrand.line }}</p>{% endif %}
-      {% if loc.wholesale %}<p style="margin-top:12px"><a class="text-link" href="/wholesale/" data-mp-link="wholesale_cobrand">Wholesale bread &amp; pastries <svg class="icon"><use href="#i-arrow"/></svg></a></p>{% endif %}
-    </div>
-    {% endif %}
+    {% if loc.photo %}<img src="{{ loc.photo }}" width="720" height="540" alt="Mike &amp; Patty's {{ loc.name }} storefront" fetchpriority="high">{% endif %}
   </div>
 </section>
 {% if loc_menu %}

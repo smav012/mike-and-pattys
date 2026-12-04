@@ -94,9 +94,37 @@ def main():
                       autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
 
+    # Icons and the share card. Each tag in base.html is emitted only once its
+    # file is actually in static/, so a missing file is a missing tag rather than
+    # a 404 in every page's <head>. Same shape as site/build.py.
+    #   icon.svg / favicon.ico    the O lifted from brand/mark-white.svg. The
+    #                             full HOTBOX mark is four scattered letters and
+    #                             is unreadable below roughly 48px (measured), so
+    #                             the tab and the home screen carry different art
+    #                             on purpose. Do not "unify" them back.
+    #   apple-touch / 192 / 512   the full mark, which holds at those sizes.
+    #   og/share.png              1200x630; rebuild from hotbox/tools/og-share.html.
+    # share is a content hash so a redesigned card is not served from Facebook's
+    # or iMessage's cache of the old one.
+    st = HERE / "static"
+    def has(p): return (st / p).exists()
+    icons = {"ico": has("favicon.ico"), "svg": has("icon.svg"),
+             "png": has("favicon.png"), "apple": has("apple-touch-icon.png"),
+             "manifest": has("icon-192.png") and has("icon-512.png"),
+             "share": hashlib.sha1((st / "og/share.png").read_bytes()).hexdigest()[:8]
+                      if has("og/share.png") else None}
+
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(HERE / "static", DIST)
+    if icons["manifest"]:
+        (DIST / "site.webmanifest").write_text(json.dumps({
+            "name": "Hot Box", "short_name": "Hot Box",
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                      {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+            "theme_color": "#ee202e", "background_color": "#ee202e",
+            "display": "standalone", "start_url": "/",
+        }, indent=2) + "\n", encoding="utf-8")
 
     pizza = next((s["items"] for s in menu if s["id"] == "pizza"), [])
     # (output, template, path, title, extra context). The thanks pages are where
@@ -117,7 +145,7 @@ def main():
     for out, tpl, path, title, extra in pages:
         html = env.get_template(tpl).render(
             site=site, menu=menu, pizza=pizza, path=path, page_title=title,
-            site_url=site_url, css_v=css_v, live=live,
+            site_url=site_url, css_v=css_v, live=live, icons=icons,
             year=datetime.date.today().year, **extra)
         f = DIST / out
         f.parent.mkdir(parents=True, exist_ok=True)

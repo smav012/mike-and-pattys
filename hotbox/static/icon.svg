@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Hot Box">
+<!-- Hot Box tab icon. The O is lifted VERBATIM from brand/mark-white.svg (its
+     first path), not a redrawn circle, then centred and scaled on its own
+     artboard. The full HOTBOX mark is four scattered letters and turns to mush
+     below roughly 48px, measured. So the home screen icons use the full mark
+     and this file plus favicon.ico use the O, so a 16px tab still reads. -->
+<rect width="192" height="192" fill="#ee202e"/>
+<g transform="translate(96 96) scale(2.25) translate(-94.87 -97.11)">
+<path fill="#fff" d="M65.56,97.11c0,19.84,15.02,30.05,29.31,30.05s29.31-10.21,29.31-30.05-15.02-30.05-29.31-30.05-29.31,10.21-29.31,30.05Zm42.13,0c0,7.76-6.29,12.33-12.82,12.33s-12.82-4.57-12.82-12.33,6.29-12.33,12.82-12.33,12.82,4.57,12.82,12.33Z"/>
+</g></svg>
