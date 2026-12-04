@@ -332,6 +332,14 @@
     bar = doc.createElement('div');
     bar.id = 'hb-nav';
     bar.innerHTML =
+      // Strip FIRST: on M&P it is the slim utility bar above the nav row, on
+      // the Square bar and on the site alike. Stays empty and hidden until
+      // syncStrip has something from Square, so it never flashes blank.
+      '<div class="strip"><div class="wrap">' +
+        '<span class="lbl"></span>' +
+        '<button type="button" class="when"></button>' +
+        '<button type="button" class="swap">Pickup / Delivery</button>' +
+      '</div></div>' +
       '<div class="wrap bar">' +
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
         '<button type="button" class="icon-btn menu-btn" aria-expanded="false" ' +
@@ -344,14 +352,7 @@
       '</div>' +
       '<nav class="panel" id="hb-nav-panel" aria-label="Menu">' + links +
         '<a class="btn" href="' + ORDER + '">Order now</a>' +
-      '</nav>' +
-      // Stays empty and hidden until syncStrip has something from Square to
-      // put in it, so it never flashes as a blank bar.
-      '<div class="strip"><div class="wrap">' +
-        '<span class="lbl"></span>' +
-        '<button type="button" class="when"></button>' +
-        '<button type="button" class="swap">Pickup / Delivery</button>' +
-      '</div></div>';
+      '</nav>';
     doc.body.appendChild(bar);
 
     // --- phone menu --------------------------------------------------------
@@ -428,7 +429,11 @@
     // Never on delivery: that pane wants a real address from the customer.
     if (!document.querySelector('[role=dialog] .location-selector__wrapper')) return;
     if (document.querySelectorAll('[role=dialog] .select-location-tile').length !== 1) return;
-    var b = byText(document.querySelector('[role=dialog]'), /^confirm location$/i);
+    // TWO LABELS, same button. Square writes "Confirm location" when the
+    // selection differs from the current shop and "View menu" when it already
+    // matches -- which is the usual case here, there being one shop. Matching
+    // only the first missed every real first visit (seen live, 2026-12-04).
+    var b = byText(document.querySelector('[role=dialog]'), /^(confirm location|view menu)$/i);
     if (b) { autoTries++; b.click(); }
   }
 

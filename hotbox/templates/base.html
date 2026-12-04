@@ -73,7 +73,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
+  {# Pickup strip above the nav row: the same slim utility bar M&P runs, and
+     the same one header-bar.js paints on order.eathotbox.com, so the Square
+     site and this one read as one site. One shop, so unlike M&P's there is
+     nothing to choose: it states where and when, and links to directions. #}
+  <div class="pickup">
+    <div class="wrap">
+      <a class="where" href="{{ site.maps_url }}" target="_blank" rel="noopener" data-hb-link="directions_strip">
+        <svg class="pin" width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8a5.2 5.2 0 0 0-5.2 5.2c0 3.9 5.2 9.2 5.2 9.2s5.2-5.3 5.2-9.2A5.2 5.2 0 0 0 6 .8Zm0 7.1a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z" fill="currentColor"/></svg>
+        Pickup from <strong>{{ site.address.split(',')[0] }}</strong>
+      </a>
+      <span class="when">{{ site.hours_lead }}</span>
+    </div>
+  </div>
+  <div class="wrap bar">
     <a href="/" aria-label="Hot Box home">
       <img class="header-mark" src="/brand/wordmark-white.svg" alt="Hot Box" width="610" height="114">
     </a>

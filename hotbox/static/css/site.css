@@ -179,10 +179,26 @@ img, svg { max-width: 100%; }
   background: var(--red); color: #fff;
   border-bottom: 3px solid var(--ink);
 }
-.site-header .wrap {
+.site-header .wrap.bar, .site-header > .wrap {
   display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem);
   flex-wrap: wrap; min-height: var(--header-h);
 }
+
+/* Pickup strip: the slim utility bar above the nav row, matching M&P's
+   .pickup and the strip header-bar.js paints on the Square site. INK, not a
+   tint of red: white on ink is 14.6:1, where white on red is 4.30:1 and fails
+   below 18.66px bold -- and this type is 14px. */
+.pickup { background: var(--ink); color: #fff; }
+.pickup .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  min-height: 40px; font-size: .875rem; }
+.pickup .where { display: flex; align-items: center; gap: 9px; min-width: 0; color: #fff; }
+.pickup .where strong { font-weight: 900; }
+.pickup .where:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.pickup .where:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pickup .pin { flex: 0 0 12px; }
+/* #cfcdce on ink is 9.7:1 -- the footer's dim already uses it. */
+.pickup .when { color: #cfcdce; white-space: nowrap; }
+@media (max-width: 600px) { .pickup .when { display: none; } }
 .site-header a { text-decoration: none; }
 .header-mark { display: block; width: clamp(110px, 13vw, 156px); height: auto; }
 .site-nav { display: flex; align-items: center; flex-wrap: wrap;
