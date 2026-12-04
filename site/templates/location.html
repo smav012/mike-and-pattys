@@ -6,24 +6,29 @@
   <div class="wrap loc-detail" data-hours='{{ loc.hours | tojson }}'>
     <div>
       <a class="label back" href="/locations/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>All locations</a>
-      <h1>{{ loc.name }}</h1>
-      {% if loc.cobrand %}
-      {# The shop is a counter inside another business, so its logo belongs in
-         the hero next to the name, not in a card further down.
+      {% if loc.cobrand and loc.hide_name %}
+      {# The shop is a counter inside another business and trades under that
+         business's sign, so the co-brand lockup IS the heading -- the location's
+         own name does not appear here, only in <title>, the description and the
+         address. hide_name is the flag the locations site already uses for
+         exactly this, so the two read the same way.
          No plate, no panel: the lockup's own background rect is #C2E6DD and the
-         mint hero is #C3E5DD -- one step apart per channel, so it reads as
-         artwork sitting directly on the page. Rendered side by side with the
-         rect stripped out to confirm; identical. That also means this block is
-         only safe on a MINT ground. On green or paper the plate would show as a
-         mint box, and the pennant's knocked-out "MIKE & PATTY'S" lettering is
-         the hero mint showing through, so it is not fixable by recolouring.
+         mint hero is #C3E5DD, one step apart per channel, so it reads as artwork
+         sitting directly on the page. Rendered side by side with that rect
+         stripped out to confirm; identical. That also makes this block MINT
+         ONLY. On green or paper the plate would show as a mint box, and the
+         pennant's knocked-out "MIKE & PATTY'S" lettering is the hero mint
+         showing through, so it cannot be fixed by recolouring.
+         The alt text carries what the <h1> would have said, name included --
+         an <img> alone inside an <h1> is the page's heading to a screen reader.
          cobrand.file is a path on THIS site. menu-locations.json is shared with
          locations.mikeandpattys.com, which uses lockup_alt and ignores this. #}
-      <div class="loc-cobrand">
-        <p class="label">Inside</p>
-        <img src="{{ loc.cobrand.file }}" width="{{ loc.cobrand.width }}" height="{{ loc.cobrand.height }}" alt="{{ loc.cobrand.label }}">
-        {% if loc.cobrand.line %}<p class="small">{{ loc.cobrand.line }}</p>{% endif %}
-      </div>
+      <h1 class="loc-lockup">
+        <img src="{{ loc.cobrand.file }}" width="{{ loc.cobrand.width }}" height="{{ loc.cobrand.height }}" alt="Mike &amp; Patty's {{ loc.name }}, at {{ loc.cobrand.label }}">
+      </h1>
+      {% if loc.cobrand.line %}<p class="small loc-lockup-note">{{ loc.cobrand.line }}</p>{% endif %}
+      {% else %}
+      <h1>{{ loc.name }}</h1>
       {% endif %}
       <p class="status" style="margin-top:16px">{{ loc.hours_lead }}</p>
       <dl class="facts">

@@ -303,17 +303,16 @@ h3 .star { font-size: .9em; margin-right: 4px; }
    <img> an effectively nil min-content width. */
 /* .card supplies the ground (a white plate on the mint head) and square
    corners, per the brand sheet. This only widens its padding. */
-/* Co-brand lockup in a location hero (Newton, inside Flourhouse). Sized by
-   WIDTH: the artwork is 1792x531 (3.37:1), and .loc-detail img above would
+/* Co-brand lockup standing in for the <h1> (Newton, inside Flourhouse). Sized
+   by WIDTH: the artwork is 1792x531 (3.37:1), and .loc-detail img above would
    otherwise force it to the photo's 4/3 and object-fit:cover would crop it.
    The explicit width/height pair on the <img> matters too: an <img> with
    width:auto has an effectively nil min-content width, so a tight track
-   squashes the artwork rather than overflowing. */
-.loc-cobrand { margin-top: 26px; }
-.loc-cobrand .label { margin-bottom: 10px; }
-.loc-cobrand img { width: min(250px, 78%); height: auto;
+   squashes the artwork rather than overflowing it. */
+.loc-lockup { margin: 0; }
+.loc-lockup img { width: min(340px, 100%); height: auto;
   aspect-ratio: auto; object-fit: fill; display: block; }
-.loc-cobrand .small { margin-top: 12px; max-width: 42ch; }
+.loc-lockup-note { margin-top: 14px; max-width: 42ch; }
 @media (max-width: 760px) { .loc-detail { grid-template-columns: 1fr; } }
 
 /* Reviews */
