@@ -156,10 +156,11 @@ def main():
     # so the bar can show the next pickup time live (same public API as sync_menu).
     rules = load(HERE / "data" / "menu-rules.json")
     sq = rules["square"]["locations"]
-    # Pickup times come from the Square site the order link points at. BOW
-    # orders on its own Square site (site id below), which applies its 2 PM
-    # breakfast cut-off; the main site's BOW location would show Hot Box
-    # evening slots, so it must not be used for BOW.
+    # Pickup times come from the Square site the order link points at. The two
+    # extra site ids below are kept for any link that still points at them;
+    # BOW moved back to this site on 2026-12-03 (both sites read the same Square
+    # location record, so the pickup hours and category times are identical --
+    # the old "Bow's own site enforces a 2 PM cut-off" note was wrong).
     sites = {"www.mikeandpattys.com": rules["square"]["base"],
              "order.mikeandpattys.com": rules["square"]["base"],   # same Square site after the switch
              "mike-pattys-bow-market.square.site": rules["square"]["base"].replace("260465419236602008", "276970846155761816"),

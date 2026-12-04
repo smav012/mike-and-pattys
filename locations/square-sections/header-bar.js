@@ -164,9 +164,10 @@
     'order.mikeandpattys.com': [
       ['L90YWXKZSV29C', 'Jamaica Plain', '388 Centre Street'],
       ['LFX8SKYCCVBZT', 'Bay Village', '12 Church Street'],
-      // Bow orders on its own Square site (its 2 PM breakfast cut-off); this
-      // site's Bow location would show Hot Box evening slots (site/build.py).
-      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way', 'https://mike-pattys-bow-market.square.site/?location=L53XBTN4HEKNC'],
+      // Bow stays on this site (2026-12-03). Its own Square site reads the same
+      // Square location record -- same pickup hours, same category times -- so
+      // sending people off-site bought nothing and lost the GA tag.
+      ['L53XBTN4HEKNC', 'Bow Market', '5 Bow Market Way'],
       ['L7YN27ECN5BZ7', 'Lexington', '317 Woburn Street'],
       ['LCTZGX9FFMH5Y', 'Newton', '140R Adams Street']
     ]
