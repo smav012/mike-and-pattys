@@ -33,12 +33,19 @@
    Live builds only. A preview deploy and a local build must not report as
    production traffic. #}
 {% if live %}
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLG2FVX8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+{# Google's official GTM snippet, verbatim. Do not "tidy" it into the gtag.js
+   shape -- an async <script src=gtm.js> plus gtag('js', new Date()) is a
+   HYBRID THAT SILENTLY DOES NOTHING. gtm.js starts only when dataLayer
+   contains {'gtm.start': <ts>, event: 'gtm.js'}; gtag('js', ...) does not push
+   that. Without it the container downloads and no trigger ever fires: no
+   Initialization, no Page View, no GA4 destination, no network request. It
+   looks installed in the page source and reports zero. Shipped live once
+   (2026-12-04) and found only by checking google_tag_manager for G- keys. #}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NLG2FVX8');</script>
 {% endif %}
 
 
