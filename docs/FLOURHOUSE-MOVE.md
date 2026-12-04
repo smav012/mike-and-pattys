@@ -49,8 +49,24 @@ turn on **Newton** and the **order.mikeandpattys.com** site.
 - Check Newton's pickup hours and schedule in the order site's location
   settings. They're per location, so they should already match, but confirm.
 
-Then check https://order.mikeandpattys.com/?location=LCTZGX9FFMH5Y against
-the list above.
+Then run the parity check instead of comparing by eye -- it reads both Square
+sites and lists what is still missing:
+
+```
+python3 tools/newton-parity.py
+```
+
+It exits 0 and prints ALL CLEAR when Newton sells nothing on
+flourhousebakery.com that the main site lacks. **Until then step 2 must not
+happen**, or those items become unorderable. As of 2026-12-03 it reports 9
+missing: 4 breads, Box of Cookies, Honey Jar, Black Iced Tea, Iced Chai Latte
+and Side Oh No sauce.
+
+The site side is already prepared: `menu-rules.json` has a `Breads` section
+(inert until the breads exist on the main site). One thing left to decide --
+`Side Oh No sauce` will show as its own Sides line, while the other sauces
+(Side House Mayo, Side Sriracha Ketchup) are in `hide`. Add it to `hide` too if
+it should not be a menu line.
 
 ### 2. Code: point Newton at the order site (Claude, same day as step 3)
 
