@@ -3,6 +3,9 @@
 Seena's design and web work for Mike & Patty's (M&A Food Brands). Each folder
 has its own notes; read them before working there.
 
+**Start with `docs/OPEN-ITEMS.md`**: what's pending, and who it's waiting on.
+It's in git so it follows Seena between machines; local memory doesn't.
+
 - `locations/` — the live site at locations.mikeandpattys.com (opening pages +
   per-location menu pages). **Read `locations/CLAUDE.md`** (brand palette,
   fonts, Square constraints, GA, DNS). Was `openings/` on
