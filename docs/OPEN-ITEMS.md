@@ -32,25 +32,24 @@ them, as they get done.
   URL redirect (unclear whether Square accepts `/s/` paths). Either way our
   script then forwards visitors to www. Old links to www/s/gift-cards already
   redirect.
-- **flourhousebakery.com IS DOWN RIGHT NOW. One DNS change fixes it.**
-  Measured 2026-12-04 20:11 UTC: apex 301s to www, and **www returns 404**,
-  both from Square (`199.34.228.191`, `server: cloudflare`).
-  - **Cause:** the Square domain forward was removed before DNS moved. DNS
-    still points both hosts at Square, and with the forward gone Square has
-    nothing to serve. The two changes were correct individually and in the
-    wrong order together.
-  - **The Netlify side is already right.** Bypassing DNS
-    (`curl --resolve flourhousebakery.com:443:75.2.60.5`) returns a clean 301
-    to `www.mikeandpattys.com/locations/newton/`, and `/wholesale` to
-    `/wholesale/`. The alias and its certificate exist and the rules work.
-  - **Fix, at IONOS:** apex `A` -> `75.2.60.5`, `www` `CNAME` ->
-    `mikeandpattys.netlify.app`. **Do not touch the MX records** -- the domain
-    carries Google Workspace mail.
-  - **`www.flourhousebakery.com` has no Netlify certificate yet, and cannot
-    get one until this is done.** The same bypass returns nothing for www.
-    Netlify validates by HTTP, and www still answers from Square. So the
-    "pending certificate" is not a wait -- it is blocked on the DNS change,
-    and should issue by itself within minutes of it. Check www afterwards.
+- **flourhousebakery.com: DNS is done, the www certificate is not.**
+  Seena moved the records 2026-12-04. All four authoritative nameservers
+  return apex `A` `75.2.60.5` and `www` `CNAME` `mikeandpattys.netlify.app`,
+  and the MX records were left alone. What is left:
+  - **Netlify has no certificate for `www.flourhousebakery.com`.** Read off
+    the live cert, the names are `flourhousebakery.com`, `mikeandpattys.com`
+    and `www.mikeandpattys.com` -- www is missing. So www reaches Netlify
+    (plain HTTP answers `Server: Netlify`) but HTTPS fails the handshake and
+    the visitor gets a security warning instead of a redirect. **This is worse
+    than a 404 and it is the only thing still broken.** Fix: Netlify ->
+    Domain management -> confirm the www alias exists, then Renew certificate.
+    It could not succeed before the DNS move; it can now.
+  - **A wildcard `A * -> 199.34.228.191` is still in the zone**, sending every
+    subdomain that is not explicitly listed to Square, which has nothing left
+    to serve. `@` and `www` have their own records so they are unaffected.
+    Leftover from the Square setup; delete unless a subdomain needs it.
+  - **flourhousebakery.com's DNS is at register.com, NOT IONOS.** The other
+    two brand domains are at IONOS. Check the nameservers before assuming.
 - **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
 
 ## Hot Box (eathotbox.com) — new, 2026-12-04
