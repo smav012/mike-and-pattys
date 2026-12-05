@@ -84,13 +84,16 @@ def knockout(n, aspect):
     return w, h
 
 
-def build(loc, source, mode, background):
-    url = page_url(loc["slug"], source)
+def build(loc, source, mode, background, colour=GREEN, url=None, center_file=None):
+    url = url or page_url(loc["slug"], source)
     qr = segno.make(url, error="h", boost_error=False, micro=False)
     rows = [list(r) for r in qr.matrix]
     n = len(rows)
 
-    (vb, inner), mark_name = center_mark(loc, mode)
+    if center_file:
+        (vb, inner), mark_name = svg_inner(pathlib.Path(center_file)), pathlib.Path(center_file).stem
+    else:
+        (vb, inner), mark_name = center_mark(loc, mode)
     vw, vh = (float(v) for v in vb.split()[2:])
     kw, kh = knockout(n, vw / vh)
     kx, ky = (n - kw) // 2, (n - kh) // 2
@@ -117,7 +120,7 @@ def build(loc, source, mode, background):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {size} {size}" '
            f'width="{size * 4}" height="{size * 4}" shape-rendering="crispEdges">\n'
            f'<title>{url.replace("&", "&amp;")}</title>\n{bg}'
-           f'<path fill="{GREEN}" d="{"".join(d)}"/>\n'
+           f'<path fill="{colour}" d="{"".join(d)}"/>\n'
            f'<svg x="{kx + QUIET + pad}" y="{ky + QUIET + pad}" width="{kw - 2 * pad}" '
            f'height="{kh - 2 * pad}" viewBox="{vb}" '
            f'preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision">{inner}</svg>\n'
@@ -151,7 +154,30 @@ def main():
                     help="each store's A-frame icon (smiley where there is none), or smiley everywhere")
     ap.add_argument("--background", default="none", help="'none' (transparent) or a colour, e.g. #FFFFFF")
     ap.add_argument("--no-check", action="store_true")
+    # One-off codes that are not an M&P location page -- Hot Box, for instance.
+    # Same builder, so the knockout sizing and the scan check are the proven
+    # ones rather than a second implementation.
+    ap.add_argument("--url", help="build ONE code for this exact URL (UTMs included)")
+    ap.add_argument("--out-file", help="where to write it, with --url")
+    ap.add_argument("--colour", default=GREEN, help="module colour, e.g. #231f20")
+    ap.add_argument("--center-file", help="SVG for the centre knockout, with --url")
     a = ap.parse_args()
+
+    if a.url:
+        if not a.out_file:
+            ap.error("--url needs --out-file")
+        url, rows, svg, mark = build(None, a.source, a.center, a.background,
+                                     colour=a.colour, url=a.url, center_file=a.center_file)
+        dest = pathlib.Path(a.out_file)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(svg, encoding="utf-8")
+        status = ""
+        if not a.no_check:
+            ok, got = check(rows, url, dest.with_name(dest.stem + "-check.png"))
+            status = "scans OK" if ok else f"SCAN FAILED ({got!r})"
+        print(f"{dest.name:22} {len(rows)}x{len(rows)} {mark:13} {status}")
+        print(url)
+        return
 
     locs = json.loads(DATA.read_text(encoding="utf-8"))["locations"]
     out = OUT / a.source

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65.56 67.06 58.62 60.1">
+<!-- The O from the HOTBOX mark, lifted verbatim from hotbox/static/brand/
+     mark-white.svg (its first path) and cropped to its own bounds. The full
+     mark is four scattered letters and turns to mush small -- the same reason
+     hotbox/static/icon.svg uses the O. A QR centre knockout is small, so it
+     gets the O too. -->
+<path fill="#231f20" d="M65.56,97.11c0,19.84,15.02,30.05,29.31,30.05s29.31-10.21,29.31-30.05-15.02-30.05-29.31-30.05-29.31,10.21-29.31,30.05Zm42.13,0c0,7.76-6.29,12.33-12.82,12.33s-12.82-4.57-12.82-12.33,6.29-12.33,12.82-12.33,12.82,4.57,12.82,12.33Z"/>
+</svg>
