@@ -29,27 +29,12 @@
         "img": "R3FNNPMY3ONX2W74C2FIFKRE"
       },
       {
-        "name": "San Pellegrino Lemon",
-        "desc": "",
-        "img": "LNFD43GLRJXXN2DP4ULTJWA2"
-      },
-      {
         "name": "Orange Juice",
         "desc": "",
         "img": "WUYD3LKHERIW32EZSL6OFF5R"
       },
       {
-        "name": "San Pellegrino Aranciata",
-        "desc": "",
-        "img": "QDCQXKDLC5I55IBTBXIFQDMK"
-      },
-      {
-        "name": "San Pellegrino Orange",
-        "desc": "",
-        "img": "DDXYWCWICFSELVKR2QSVMJKN"
-      },
-      {
-        "name": "San pellegrino sparkling water",
+        "name": "San Pellegrino",
         "desc": "",
         "img": "JZW2ZEQ6EKW4355M472KT44W"
       },
@@ -75,40 +60,84 @@
       },
       {
         "name": "Coffee Milk",
-        "desc": "",
+        "desc": "Our Family Farms Coffee Milk",
         "img": "IVQZTOUDIQ2O5AMVWT2NUSL7"
       },
       {
         "name": "Root Beer",
-        "desc": "",
+        "desc": "Katalyst Root Beer",
         "img": "IYTR77VT6W2KP4WYX3JIIXKS"
       },
       {
         "name": "Sparkling Water",
-        "desc": "",
+        "desc": "Saratoga Sparkling Water",
         "img": "JCVC4TK3L5PEF6EC7KLFTOMF"
       },
       {
         "name": "Strawberry Milk",
-        "desc": "",
+        "desc": "Our Family Farms Strawberry Milk",
         "img": "4BANKISYGAKIHTHW2NWIRZZF"
       },
       {
         "name": "Chocolate Milk",
-        "desc": "",
+        "desc": "Our Family Farms Chocolate Milk",
         "img": "KFZCCFTFSAMK2FJMQY4ZZCIG"
       },
       {
         "name": "Grape Apple Juice",
-        "desc": "",
+        "desc": "Red Jacket Grape Apple Juice",
         "img": "UBWVWF2GMVWONWA27U47RN5X"
       }
     ],
-    "Hot Box Sides": [
+    "Sweets": [
       {
         "name": "Chocolate Chunk Cookie",
         "desc": "",
         "img": "77XXHCDF3NRUEJFUJQ2A6KAJ"
+      }
+    ],
+    "South Shore Bar Pizza": [
+      {
+        "name": "Tomato Pie",
+        "desc": "Our classic tomato pie, just tomato sauce and garlic (vegan)",
+        "img": "CTEOLNVSEO6QWC3YO3LTQ25S"
+      },
+      {
+        "name": "Roni Pizza",
+        "desc": "House tomato sauce, HotBox cheese blend and pepperoni.",
+        "img": "WFW3WK3YM5VLOBK7TJBMI2BA"
+      },
+      {
+        "name": "Classic Pizza",
+        "desc": "House tomato sauce and HotBox cheese blend.",
+        "img": "KDTKR36SU7HO25C6T5ZRNFVR"
+      },
+      {
+        "name": "Buffalo Chicken Pizza",
+        "desc": "Buffalo sauce, HotBox cheese blend, oven-roasted chicken, ranch drizzle, and scallions.",
+        "img": "3AGZYV7VT24RHNTR5XHVPNIZ"
+      },
+      {
+        "name": "Spicy Pickle Pizza",
+        "desc": "House tomato sauce, HotBox cheese blend, house dill pickles and sambal.",
+        "img": "72JF6ECKYF4D3ZNCG4JUEUD7"
+      },
+      {
+        "name": "Onion & Mushroom Pizza",
+        "desc": "House tomato sauce, HotBox cheese blend, red onions and button mushrooms",
+        "img": "KN2WFBMJFWAUOH7NQK2JKZ57"
+      },
+      {
+        "name": "BBQ Chicken Pizza",
+        "desc": "BBQ sauce, HotBox cheese blend, oven roasted chicken and red onions",
+        "img": "5ZZWUMU4ONSM4ZITXXVKXO6O"
+      }
+    ],
+    "Sides & Sauces": [
+      {
+        "name": "French Fries",
+        "desc": "Our golden crispy french fries",
+        "img": "BTYEIPXDVGFZC635G255JCG4"
       },
       {
         "name": "Side House Mayo",
@@ -119,62 +148,6 @@
         "name": "Side Sriracha Ketchup",
         "desc": "",
         "img": "GKYNZ4X4BS6XB4MSVVMOWOF4"
-      }
-    ],
-    "South Shore Bar Pizza": [
-      {
-        "name": "Tomato Pie",
-        "desc": "",
-        "img": "CTEOLNVSEO6QWC3YO3LTQ25S"
-      },
-      {
-        "name": "Roni Pizza",
-        "desc": "",
-        "img": "WFW3WK3YM5VLOBK7TJBMI2BA"
-      },
-      {
-        "name": "Classic Pizza",
-        "desc": "",
-        "img": "KDTKR36SU7HO25C6T5ZRNFVR"
-      },
-      {
-        "name": "Buffalo Chicken Pizza",
-        "desc": "",
-        "img": "3AGZYV7VT24RHNTR5XHVPNIZ"
-      },
-      {
-        "name": "Spicy Pickle Pizza",
-        "desc": "",
-        "img": "72JF6ECKYF4D3ZNCG4JUEUD7"
-      },
-      {
-        "name": "Onion & Mushroom Pizza",
-        "desc": "",
-        "img": "KN2WFBMJFWAUOH7NQK2JKZ57"
-      },
-      {
-        "name": "BBQ Chicken Pizza",
-        "desc": "",
-        "img": "5ZZWUMU4ONSM4ZITXXVKXO6O"
-      }
-    ],
-    "Hash Browns": [
-      {
-        "name": "Loaded Hash Brown",
-        "desc": "",
-        "img": "CEZY7ZZANRGRCY2XTN55IIMX"
-      },
-      {
-        "name": "Hash Brown",
-        "desc": "",
-        "img": "DBMOVF6HEHYMD6BPRMCVUEQO"
-      }
-    ],
-    "Hot Box": [
-      {
-        "name": "French Fries",
-        "desc": "",
-        "img": "BTYEIPXDVGFZC635G255JCG4"
       },
       {
         "name": "Honey Mustard Dipping Sauce",
@@ -187,50 +160,59 @@
         "img": "GUC7TAGDJUYXWIGSYDMWLU7O"
       },
       {
-        "name": "Smash Burger",
-        "desc": "",
-        "img": "DESR6C44Y3Y4P6LWOMGAIGJU"
-      },
-      {
         "name": "Blue Cheese Dipping Sauce",
         "desc": "",
         "img": "A7RUEQUWT46YKMFOHITBQ57N"
       },
       {
-        "name": "BOGO Cheese",
+        "name": "Buffalo Dipping Sauce",
         "desc": "",
-        "img": null
+        "img": ""
+      }
+    ],
+    "Sandwiches & Burgers": [
+      {
+        "name": "Smash Burger",
+        "desc": "2 smashed beef patties, American cheese, Phuct burger sauce on a griddled potato bun.",
+        "img": "DESR6C44Y3Y4P6LWOMGAIGJU"
+      },
+      {
+        "name": "Caesar Wrap",
+        "desc": "Crispy chicken cutlets, romaine lettuce, Caesar dressing and Parmesan cheese aged 18 months, wrapped in a griddled flour tortilla.",
+        "img": "EZGKR2AOR3U5GVJLZU372FK2"
+      }
+    ],
+    "Deals & Combos": [
+      {
+        "name": "BOGO Cheese",
+        "desc": "2 Cheese Pizzas for the Price of 1",
+        "img": ""
       },
       {
         "name": "Roni Pizza Deal",
-        "desc": "",
-        "img": null
+        "desc": "Get one Roni pizza, get the second for half price.",
+        "img": ""
       },
       {
         "name": "Soda & Sauce",
         "desc": "",
-        "img": null
-      },
-      {
-        "name": "Caesar Wrap",
-        "desc": "",
-        "img": "EZGKR2AOR3U5GVJLZU372FK2"
+        "img": ""
       },
       {
         "name": "Singles Combo",
-        "desc": "",
+        "desc": "A pizza of your choice, a can of soda, and a side of sauce!",
         "img": "ICEOV5V2NX4EMSUF2BTYD3QF"
       }
     ],
     "Seeded Subs": [
       {
         "name": "Steak Bomb",
-        "desc": "",
+        "desc": "Griddled shaved rib eye steak, griddle red onions, green peppers, mushrooms, and pepperoni drizzled with new school American cheese sauce on toasted Flourhouse Bakery sesame seed sub roll",
         "img": "OLUIU3FKIWB57SHG46N2EERL"
       },
       {
         "name": "Philly Cheesesteak",
-        "desc": "",
+        "desc": "Griddled shaved rib eye steak, cooper sharp cheese sauce on toasted Flourhouse Bakery, sesame seed sub roll.",
         "img": "WVP54ZLYNNXHTHV7TCYK7M5H"
       }
     ]

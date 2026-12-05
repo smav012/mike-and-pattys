@@ -23,15 +23,15 @@
       "id": "hotbox",
       "title": "From the Hot Box",
       "from": [
-        "Hot Box"
+        "Sandwiches & Burgers"
       ]
     },
     {
       "id": "sides",
       "title": "Sides",
       "from": [
-        "Hash Browns",
-        "Hot Box Sides"
+        "Sides & Sauces",
+        "Sweets"
       ]
     },
     {
@@ -53,10 +53,13 @@
     "BOGO Cheese",
     "Roni Pizza Deal",
     "Soda & Sauce",
-    "Singles Combo"
+    "Singles Combo",
+    "Buffalo Dipping Sauce"
   ],
-  "_skip_comment": "Nothing skipped wholesale yet.",
-  "skip_categories": [],
+  "_skip_comment": "Deals & Combos is skipped wholesale: every item in it is already in 'hide', and deals change often enough that the page would go stale. Square holds them.",
+  "skip_categories": [
+    "Deals & Combos"
+  ],
   "_photos_comment": "Item name -> file in static/img (without extension). Pulled from Square's own product photos: a product's seo_product_image_id IS the filename on the Weebly CDN, /uploads/1/3/7/6/137609785/<ID>.jpeg, which gives the full-resolution original rather than a thumbnail. An item with no entry here simply renders without a photo.",
   "photos": {
     "Tomato Pie": "pizza-tomato",
@@ -75,9 +78,7 @@
     "Hash Brown": "hash-brown"
   },
   "_rename_comment": "Display name only; Square keeps its own spelling. Fixes casing, not wording.",
-  "rename": {
-    "San pellegrino sparkling water": "San Pellegrino Sparkling Water"
-  },
+  "rename": {},
   "_order_comment": "Square returns a category in no useful order, so each section states its own. Names here are AFTER rename. Anything not listed keeps Square's order and lands at the end -- the build prints it, so a new item gets placed deliberately rather than drifting to the bottom unnoticed.",
   "order": {
     "pizza": [
@@ -95,12 +96,10 @@
     ],
     "hotbox": [
       "Smash Burger",
-      "Caesar Wrap",
-      "French Fries"
+      "Caesar Wrap"
     ],
     "sides": [
-      "Hash Brown",
-      "Loaded Hash Brown",
+      "French Fries",
       "Chocolate Chunk Cookie"
     ],
     "drinks": [
@@ -109,11 +108,8 @@
       "Diet Coke Can",
       "Sprite Can",
       "Root Beer",
-      "San Pellegrino Aranciata",
-      "San Pellegrino Lemon",
-      "San Pellegrino Orange",
-      "San Pellegrino Sparkling Water",
       "Orange Juice",
+      "San Pellegrino",
       "Strawberry Apple Juice",
       "Grape Apple Juice",
       "Chocolate Milk",
@@ -124,5 +120,6 @@
       "Cold Brew",
       "Maple Cream Cold Brew"
     ]
-  }
+  },
+  "_sections_comment": "Square RENAMED its categories in Dec 2026 -- 'Hot Box', 'Hash Browns' and 'Hot Box Sides' became 'Sandwiches & Burgers', 'Sides & Sauces', 'Sweets' and 'Deals & Combos'. A rename is silent: items filed under a name no section claims simply stop appearing. The build reports them as UNCLAIMED, so check that line after a sync."
 }

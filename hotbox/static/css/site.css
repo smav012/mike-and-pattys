@@ -323,9 +323,13 @@ img, svg { max-width: 100%; }
 .menu-list { list-style: none; margin: 0; padding: 0;
              display: grid; gap: 4px 40px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .menu-list li { padding: 12px 0; border-top: 1px solid var(--line); }
-.menu-list .item { font-family: var(--display); font-weight: 900; text-transform: uppercase;
+/* Both are spans, so they need display:block -- the description's margin-top
+   did nothing while they were inline and it ran on from the item name. This
+   only showed up once Square actually had descriptions to sync. */
+.menu-list .item { display: block; font-family: var(--display); font-weight: 900; text-transform: uppercase;
                    letter-spacing: .01em; font-size: 1rem; }
-.menu-list .desc { color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+.menu-list .desc { display: block; color: var(--muted); font-size: .9375rem;
+                   margin-top: 3px; line-height: 1.35; text-wrap: pretty; }
 
 /* ---- Photo grid -------------------------------------------------------------
    Square crops so the row never goes ragged, 16px radius on the image the way
