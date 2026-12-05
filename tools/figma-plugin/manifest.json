@@ -76,6 +76,14 @@
     {
       "name": "16. FHB print back: add catering panel text (adds text only)",
       "command": "fhbCateringText"
+    },
+    {
+      "name": "17. Modifier copy: add bacon / add egg* (run this)",
+      "command": "modifierCopy"
+    },
+    {
+      "name": "18. LEX back: drinks baselines back on the grid",
+      "command": "lexDrinksBaseline"
     }
   ]
 }

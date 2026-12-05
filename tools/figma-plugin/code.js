@@ -1255,6 +1255,147 @@ async function fhbCateringText() {
   figma.closePlugin('Catering panel text added' + (over ? ' — text runs close to the panel bottom, check spacing' : ''));
 }
 
+// Modifier-line copy, document-wide (2026-12-04).
+//
+// Two rules, both decided with Seena:
+//   "add EVEN MORE bacon"  ->  "add bacon"      (the shouty version is gone)
+//   "add egg"              ->  "add egg*"       (asterisk ties to the footnote)
+//
+// This CANNOT be done through the Figma MCP: Benton will not load there
+// ("BentonSans Comp Bold Regular could not be loaded"), and a failed run rolls
+// the whole transaction back. Hence a plugin command.
+//
+// It edits by CHARACTER RANGE -- deleteCharacters / insertCharacters -- not by
+// reassigning .characters. Reassigning collapses a mixed-style line to the
+// style of its first character, and these lines carry per-range colour on the
+// bullets and prices. Ranges preserve it.
+//
+// Text inside an INSTANCE is skipped: those lines come from the masters this
+// pass is editing, so touching them would create a local override that then
+// stops tracking the master.
+async function modifierCopy() {
+  const BACON = /(add\s+)(even\s+more\s+)(bacon)/gi;   // delete group 2
+  // Only a modifier LINE, i.e. "add egg" that is followed by its price, a
+  // bullet, or the end of the line. This deliberately does not fire on prose
+  // like "add egg to any sandwich", which would read as "add egg* to any
+  // sandwich" -- the asterisk has to sit against the price.
+  const EGG = /add\s+egg(?![\w*])(?=\s*(?:[0-9]|\u2022|$))/gi;
+  const touched = [];
+  const errors = [];
+
+  for (const page of figma.root.children) {
+    await page.loadAsync();
+    for (const t of page.findAllWithCriteria({ types: ['TEXT'] })) {
+      if (inInstance(t, page)) continue;
+      const before = t.characters;
+      if (!BACON.test(before) && !EGG.test(before)) { BACON.lastIndex = EGG.lastIndex = 0; continue; }
+      BACON.lastIndex = EGG.lastIndex = 0;
+
+      // Collect edits first, then apply them from the END of the string
+      // backwards so earlier indices stay valid.
+      const edits = [];
+      let m;
+      while ((m = BACON.exec(before)) !== null) {
+        const start = m.index + m[1].length;
+        edits.push({ at: start, del: m[2].length });
+      }
+      while ((m = EGG.exec(before)) !== null) {
+        edits.push({ at: m.index + m[0].length, ins: '*' });
+      }
+      edits.sort((a, b) => b.at - a.at);
+
+      try {
+        await loadFonts(t);
+        for (const e of edits) {
+          if (e.del) t.deleteCharacters(e.at, e.at + e.del);
+          else t.insertCharacters(e.at, e.ins, 'BEFORE');
+        }
+        touched.push(`${t.id} [${page.name}] ${before.trim()} -> ${t.characters.trim()}`);
+      } catch (err) {
+        errors.push(`${t.id} [${page.name}]: ${err.message}`);
+      }
+    }
+  }
+
+  console.log(`modifierCopy: ${touched.length} line(s) changed`);
+  touched.forEach(l => console.log('  ' + l));
+  if (errors.length) { console.log('errors:'); errors.forEach(l => console.log('  ' + l)); }
+  figma.closePlugin(`${touched.length} modifier line(s) updated`
+    + (errors.length ? ` -- ${errors.length} failed, see console` : '')
+    + '. Instances inherit from their masters; run 5 (reflow) if a line now wraps differently.');
+}
+
+// LEX print menu, BACK: the drinks baselines (2026-12-05).
+//
+// Measured, not guessed. The COFFEE & TEA block at the top of that menu is a
+// clean grid -- prices 14.76px at lineHeight 135% (box 20 tall), names 18.45px
+// at AUTO (box 19), price top sitting 0.5px above the name top. The DRINKS
+// block below it drifted off that grid:
+//
+//   prices        lineHeight 153.7% instead of 135%  -> box 23 tall, not 20
+//   descriptions  two sizes for one role, 10.83 and 11.07
+//
+// A 23-tall price box next to a 19-tall name is why the figures look like they
+// sit low, and it is what pushes "3.5" down into "Lemon, Orange, Blood Orange".
+// This restores the grid the top of the same menu already uses.
+//
+// Benton cannot be loaded through the Figma MCP, so this cannot be done there:
+// it has to run here.
+const LEX_BACK = '1893:448';
+const PRICE_SIZE = 14.76, NAME_SIZE = 18.45;
+const PRICE_LH = 135, DESC_SIZE = 10.83, DESC_LH = 127.18;
+
+async function lexDrinksBaseline() {
+  try { await figma.saveVersionHistoryAsync('Before LEX drinks baseline'); } catch (e) { report.errors.push('version save: ' + e.message); }
+  const frame = await figma.getNodeByIdAsync(LEX_BACK);
+  if (!frame) return figma.closePlugin('LEX PRINT MENU - BACK not found');
+  await frame.parent.loadAsync();
+  await figma.setCurrentPageAsync(frame.parent);
+
+  const near = (a, b, t) => typeof a === 'number' && Math.abs(a - b) < t;
+  const texts = frame.findAllWithCriteria({ types: ['TEXT'] }).filter(t => t.characters.trim());
+  const prices = texts.filter(t => near(t.fontSize, PRICE_SIZE, 0.6));
+  const names  = texts.filter(t => near(t.fontSize, NAME_SIZE, 0.6));
+  const descs  = texts.filter(t => typeof t.fontSize === 'number' && t.fontSize > 10.6 && t.fontSize < 11.3);
+  let lh = 0, sz = 0, moved = 0;
+
+  for (const t of prices) {
+    try { await loadFonts(t); t.lineHeight = { unit: 'PERCENT', value: PRICE_LH }; lh++; }
+    catch (e) { report.errors.push(`price ${t.id}: ${e.message}`); }
+  }
+  for (const t of descs) {
+    try {
+      await loadFonts(t);
+      if (t.fontSize !== DESC_SIZE) t.fontSize = DESC_SIZE;
+      t.lineHeight = { unit: 'PERCENT', value: DESC_LH };
+      sz++;
+    } catch (e) { report.errors.push(`desc ${t.id}: ${e.message}`); }
+  }
+
+  // Line each price up with the item it belongs to. A name can carry two
+  // prices (12 oz / 16 oz), so every price in the row gets the same top.
+  const box = n => n.absoluteBoundingBox;
+  for (const pr of prices) {
+    const pb = box(pr); if (!pb) continue;
+    let best = null, bestX = -Infinity;
+    for (const nm of names) {
+      const nb = box(nm); if (!nb) continue;
+      const ov = Math.min(pb.y + pb.height, nb.y + nb.height) - Math.max(pb.y, nb.y);
+      if (ov < Math.min(pb.height, nb.height) * 0.5) continue;   // not the same row
+      if (nb.x >= pb.x || pb.x - nb.x > 300) continue;           // must be the name to its LEFT, same column
+      if (nb.x > bestX) { bestX = nb.x; best = nm; }
+    }
+    if (!best) continue;
+    const nb = box(best), delta = (nb.y - 0.5) - pb.y;           // the grid the top block uses
+    if (Math.abs(delta) > 0.05) { pr.y += delta; moved++; }
+  }
+
+  console.log('LEX drinks baseline', JSON.stringify({ prices: prices.length, names: names.length, descs: descs.length, lh, sz, moved, errors: report.errors }, null, 2));
+  figma.closePlugin(`LEX back: ${lh} price line-heights, ${sz} descriptions, ${moved} price(s) re-aligned`
+    + (report.errors.length ? ` -- ${report.errors.length} error(s), see console` : '')
+    + '. Run 5 (reflow) after this if anything still looks tight.');
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));

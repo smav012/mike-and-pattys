@@ -1,8 +1,12 @@
 # Menus — Figma menu system notes
 
 Working memory for the M&P menu standardization in the Figma file **"Menus"**
-(print menus, register screens, A-frames). Written 2026-11-24, updated 2026-11-30. Prefer this over
+(print menus, register screens, A-frames). Written 2026-11-24, updated 2026-12-04. Prefer this over
 re-deriving; verify node ids still exist before relying on them.
+
+**File key: `bdrughnBgSFvhkIRMp1wjM`**
+(`https://www.figma.com/design/bdrughnBgSFvhkIRMp1wjM/Menus`). This doc carried
+node ids but never the file itself, which cost a search.
 
 ## How the file is organized
 
@@ -76,6 +80,11 @@ Lockup: the location icon sits under the pennant's tail (see SITE-PLAN.md for
 the exact proportions). Still to fix on **LEX**: it carries the BOW MARKET icon
 as a placeholder and has no QR in the yellow banner.
 
+**A-frames still missing a QR: LEX and HOTBOX** (`4184:3722`). See
+`docs/MENU-EDITS.md` section 3b — the Hot Box one needs its destination and GA
+property settled first, because `utm_medium=qr` only resolves on a property
+that carries the "Print / QR" custom channel group.
+
 Lexington icon: drafts in `Projects/M&A/Icons/Lexington/` (tricorn, lantern,
 Eggy-in-tricorn). Seena's own tricorn is `lex-tricorn.svg`. Nothing chosen yet.
 
@@ -144,6 +153,42 @@ and makes equal-count columns end on the same line.
   order**, not array order — the bottom-most layer is the one cut.
 - The MCP screenshot service caches renders; if a screenshot shows an old
   state, request it again at a different `maxDimension`.
+
+## Hot Box at Bow — the colour rules (measured 2026-12-04)
+
+Hot Box surfaces at Bow are pink-ground with red as an ACCENT. The rule that
+matters:
+
+- **Red can never carry text on pink.** Measured `#fe030c` on `#fcb9ba` =
+  **2.44:1**, which fails at every size — the 11px legal line and the 60px
+  header alike. Every word on 2-CL screens 2 and 3 was set this way.
+  This is the same rule as "OG Green can never carry text" for M&P and
+  "pink on red 2.79, never" for Hot Box. Red and pink are not a text pair in
+  either direction.
+- **Type on pink is INK `#231f20` — 9.93:1.** Red is for the wordmark, rules,
+  oval plates and section bars.
+- **A red section bar carries WHITE type at 4.3:1**, which passes large-text
+  only, so bar labels must stay >=24px bold. They are 32px Lato Black.
+- Brand values are `#ee202e` red, `#fac3c1` pink, `#231f20` ink. The Bow
+  screens had drifted to `#fe030c` / `#fcb9ba` / `#fe1419`; corrected
+  2026-12-04 across all five live Hot Box surfaces.
+- **Hot Box is Lato, M&P is Benton.** This also decides tooling: Benton cannot
+  load through the Figma MCP, so Benton text needs the local plugin, while
+  Lato text can be set directly from the MCP.
+
+Live Hot Box surfaces (the catering frames are OLD and out of scope):
+
+| Surface | Node |
+|---|---|
+| BOW 2-CL screen 1 (redesign) | `4286:642` |
+| BOW 2-CL screen 2 | `2178:5944` |
+| BOW 2-CL screen 3 | `4034:17657` |
+| BOW 11-2 screen 3 | `2797:1887` |
+| HB PRINT MENU | `4171:3297` |
+| HOTBOX A-frame | `4184:3722` |
+
+The HOTBOX wordmark + rule assembly is `2178:5945` on screen 2 — clone it
+rather than rebuilding it.
 
 ## Square is the price source (checked 2026-11-27)
 
