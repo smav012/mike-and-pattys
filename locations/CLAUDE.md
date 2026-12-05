@@ -233,24 +233,37 @@ Two things this makes permanent:
 *not* Hover. Hover is Seena's own personal DNS; the M&P domain is separate and
 she was still getting access as of 2026-09-03.
 
-Live records (verified 2026-09-03):
+Live records (all four re-resolved 2026-12-05):
 
 | Record | Value | Note |
 |---|---|---|
-| `A` @ | `199.34.228.171` | Square Online — the live site |
+| `A` @ | `75.2.60.5` | **Netlify** — the live site |
+| `CNAME` www | `mikeandpattys.netlify.app` | |
 | `MX` @ | `aspmx.l.google.com` etc. | **Google Workspace — company email** |
-| `CNAME` www | `mikeandpattys.com` | |
-| `openings` | *unused* | free for the landing pages |
+| `locations` | `smav012.github.io` | these landing pages, served by this repo |
+| `openings` | `smav012.github.io` | the redirect shim, `mp-openings-redirect` |
 
-To move the opening pages onto `openings.mikeandpattys.com`, **add** one CNAME
-(`openings` → `smav012.github.io`), then set the custom domain in the repo's
-Pages settings and enable Enforce HTTPS. Adding a subdomain touches neither the
-apex A record nor MX — do not modify those; an MX mistake takes down company
-email, not just a page.
+**The apex left Square Online.** It is `75.2.60.5`, Netlify's anycast address,
+used because DNS forbids a CNAME at a zone apex. The `199.34.228.171` quoted
+in older notes was Square and is wrong now. Never touch the apex A record or
+MX while adding a subdomain — an MX mistake takes down company email, not just
+a page.
 
-Note GitHub Pages allows **one custom domain per repo**. Locations were moved
-to the repo root before the domain went live, so paths are `/charlestown/`.
-Moving them back would 404 any printed link — don't.
+**IONOS holds DNS only — it does not host or serve anything.** Nothing on the
+site can be changed from the IONOS control panel. A webspace does exist on the
+account (`s616251065.onlinehome.us` → `74.208.236.240`) but serves no site and
+fails TLS, so reaching it means you are in the wrong place.
+
+GitHub Pages allows **one custom domain per repo**, which is why there are two:
+this repo's Pages serves `locations.mikeandpattys.com`, and the separate
+`mp-openings-redirect` repo holds `openings.mikeandpattys.com` and sends every
+path to the same path on `locations`, **keeping the query string** so the UTMs
+on printed QR codes still attribute. Source for it lives in
+`tools/openings-redirect/`.
+
+That redirect is why the printed codes still work — but it is the only thing
+standing between a poster on a wall and a 404. **Never rename a location
+folder, and never retire the redirect repo.**
 
 ## Asset gotchas
 
