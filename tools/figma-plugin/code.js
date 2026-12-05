@@ -285,12 +285,33 @@ async function textFixes() {
 }
 
 // ---------- Command 3: make masters auto-layout, re-link and fix print menus ----------
-const PRINT_FRAMES = [
-  '1810:2412', // JMP PRINT MENU
-  '1811:3045', // BAY PRINT MENU
-  '1893:333',  // LEX PRINT MENU - FRONT
-  '263:3843', '110:4790', '263:3597', '263:6316', '263:3351', '263:4089', // A-frames
-];
+// Frame ids ROT. Figma mints a new id whenever a frame is rebuilt, and on
+// 2026-12-05 ten of the twelve ids hard-coded here had already gone dead --
+// every A-frame, plus JMP, BAY and both FHB menus. A dead id is silent: the
+// loop below just skipped those menus, so commands 3 and 5 had quietly stopped
+// touching most of the file. Resolve by NAME instead; the names are stable and
+// carry the location. Hot Box has its own menu and A-frame on shared pages --
+// they are not M&P surfaces, so they stay out.
+const PRINT_MENU_RE = /PRINT MENU/i;
+const AFRAME_RE = /AFRAME/i;
+const NOT_MP_RE = /^(HB|HOTBOX)\b/i;
+
+async function mpFrames(re) {
+  const out = [];
+  for (const pg of figma.root.children) {
+    if (pg.id === MASTER_PAGE || SKIP_PAGES.test(pg.name) || pg.name === 'ARCHIVE') continue;
+    await pg.loadAsync();
+    for (const f of pg.children) {
+      if (f.type === 'FRAME' && re.test(f.name) && !NOT_MP_RE.test(f.name)) out.push(f);
+    }
+  }
+  return out;
+}
+
+// The print menus and the A-frames, in one list, the way the old constant read.
+async function printFrames() {
+  return [...await mpFrames(PRINT_MENU_RE), ...await mpFrames(AFRAME_RE)];
+}
 const SKIP_PAGES = /^(ARCHIVE|M&P - CATERING|FHB - CATERING|HOTBOX - CATERING)$/;
 const TEXT_FIELDS = new Set(['characters', 'styledTextSegments', 'fontName', 'fontSize', 'lineHeight',
   'letterSpacing', 'textStyleId', 'textCase', 'textDecoration', 'paragraphSpacing', 'paragraphIndent',
@@ -465,9 +486,8 @@ async function fixPrint() {
   }
 
   // 3. Print menus + A-frames: one scale per menu, items fill their column, columns hug.
-  for (const id of PRINT_FRAMES) {
-    const frame = await figma.getNodeByIdAsync(id);
-    if (!frame) { report.errors.push('print frame missing ' + id); continue; }
+  const printed = await printFrames();
+  for (const frame of printed) {
     const insts = [];
     for (const i of frame.findAllWithCriteria({ types: ['INSTANCE'] })) {
       const mc = await i.getMainComponentAsync();
@@ -503,7 +523,7 @@ async function fixPrint() {
   }
 
   console.log('M&P print fix', JSON.stringify({ live, reset, changes: fx, errors: report.errors }, null, 2));
-  figma.closePlugin(`Masters auto-layout · ${reset}/${live} instances re-linked · ${PRINT_FRAMES.length} print menus` +
+  figma.closePlugin(`Masters auto-layout · ${reset}/${live} instances re-linked · ${printed.length} print menus` +
     (report.errors.length ? ` — ${report.errors.length} error(s), see console` : ''));
 }
 
@@ -557,9 +577,7 @@ async function finishPrint() {
 
   // 4. Print menus: Print/* style overrides (copy stays linked), fill column, hug height.
   let styled = 0;
-  for (const id of PRINT_FRAMES) {
-    const frame = await figma.getNodeByIdAsync(id);
-    if (!frame) { report.errors.push('print frame missing ' + id); continue; }
+  for (const frame of await printFrames()) {
     let n = 0;
     for (const i of frame.findAllWithCriteria({ types: ['INSTANCE'] })) {
       const mc = await i.getMainComponentAsync();
@@ -635,10 +653,20 @@ async function reflowText(keepOpen) {
 // loose text on the print menus that were just resized for bleed).
 const PASTRY_DESC = {
   'SIDE / Blueberry Muffin': 'Local milled flour, Vermont butter, Maine blueberries baked with a blueberry sugar crumble topping',
-  'SIDE / Chocolate Chunk Cookie': 'Local milled flour, Vermont butter, Vital Farm eggs, brown sugar, dark and milk chocolate, sea salt',
+  'SIDE / Chocolate Chunk Cookie': 'Local milled flour, Vermont butter, Vital Farms eggs, brown sugar, dark and milk chocolate, sea salt',
 };
-const SHOW_DESC_IN = new Set(['1893:333', '1893:448']); // LEX print front/back
-const LOOSE_TEXT_FRAMES = ['1810:2412', '1811:3045', '1893:333', '1893:448', '3854:233', '3854:429'];
+// Pastry descriptions show on EVERY M&P print menu, not just LEX. The review
+// notes asked for them menu by menu -- Bay, Bow, JMP, HSP and both FHB sides,
+// six mentions, with LEX named as the reference to match (docs/MENU-EDITS.md
+// §3.2). Seena confirmed 2026-12-05: leave them in. They stay off the
+// screen menus and the A-frames, which list sandos only.
+function showDescIn(frame) {
+  return !!frame && PRINT_MENU_RE.test(frame.name) && !NOT_MP_RE.test(frame.name);
+}
+
+// Loose (non-instance) text that has to be re-measured after a resize: the
+// print menus. Resolved by name for the same reason printFrames() is.
+async function looseTextFrames() { return mpFrames(PRINT_MENU_RE); }
 
 async function drinksSides() {
   try { await figma.saveVersionHistoryAsync('Before M&P drinks/sides fix'); } catch (e) { report.errors.push('version save: ' + e.message); }
@@ -675,7 +703,7 @@ async function drinksSides() {
         let top = inst; while (top.parent && top.parent.type !== 'PAGE') top = top.parent;
         if (top.parent && top.parent.id === MASTER_PAGE) continue;
         const it = inst.findAll(n => n.type === 'TEXT').find(t => t.characters === copy);
-        if (it) it.visible = SHOW_DESC_IN.has(top.id);
+        if (it) it.visible = showDescIn(top);
       }
     } catch (e) { report.errors.push(`${name}: ${e.message}`); }
   }
@@ -690,9 +718,7 @@ async function drinksSides() {
 
   // 3. Loose text on the resized print menus and concept screens.
   let loose = 0;
-  for (const id of LOOSE_TEXT_FRAMES) {
-    const f = await figma.getNodeByIdAsync(id);
-    if (!f) continue;
+  for (const f of await looseTextFrames()) {
     for (const t of f.findAll(n => n.type === 'TEXT')) {
       let a = t.parent, inInst = false; while (a && a !== f) { if (a.type === 'INSTANCE') { inInst = true; break; } a = a.parent; }
       if (inInst) continue;
@@ -859,8 +885,9 @@ async function bowLex() {
   if (cLegal) { await loadFonts(cLegal); cLegal.textAutoResize = 'HEIGHT'; cLegal.resize(1780, cLegal.height); cLegal.y = 1080 - 88 - 14 - cLegal.height; }
 
   // F. Re-measure loose text everywhere we touched, then masters + items.
-  for (const id of [...LOOSE_TEXT_FRAMES, ...EXTRA_LOOSE]) {
-    const f = await figma.getNodeByIdAsync(id); if (!f) continue;
+  const extra = [];
+  for (const id of EXTRA_LOOSE) { const n = await figma.getNodeByIdAsync(id); if (n) extra.push(n); }
+  for (const f of [...await looseTextFrames(), ...extra]) {
     for (const t of f.findAll(n => n.type === 'TEXT')) {
       let a = t.parent, inInst = false; while (a && a !== f) { if (a.type === 'INSTANCE') { inInst = true; break; } a = a.parent; }
       if (inInst) continue;

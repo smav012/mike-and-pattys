@@ -108,6 +108,12 @@ than by eye. Two notes need no work at all, and the third has a precise cause.
    olive oil, sugar, salt and cornmeal"*. That line is a wording decision, not
    an override reset.
 
+   **Settled 2026-12-05: the descriptions stay in.** Seena asked whether the
+   print menus need them; the six review mentions above say they were asked
+   for, menu by menu, so they stay. `showDescIn()` in the plugin now shows them
+   on every M&P print menu instead of LEX alone, so command 6 no longer strips
+   them. Screen menus and A-frames are unaffected -- A-frames list sandos only.
+
    **Order of operations.** Both masters claim Vermont butter, so a reset
    pushes that claim onto five more printed menus — and it is already live in
    Square's Blueberry Muffin description. Ask the kitchen, fix the master if it
@@ -245,6 +251,27 @@ no "both sides" there and that half of the note does not apply.
 Confirmed in the file: the Caesar Wrap carries **"swap tortilla for sesame
 bread +2"**. No edit needed. Worth checking it is also an option in Square —
 the sync does not carry modifiers.
+
+## 3d. Frame ids rot — the plugin had quietly stopped touching most of the file
+
+Found 2026-12-05 while wiring up the pastry descriptions. Figma mints a **new
+id whenever a frame is rebuilt**, and ten of the twelve ids hard-coded in
+`tools/figma-plugin/code.js` had already gone dead: every A-frame, plus JMP,
+BAY and both FHB print menus. Only the two LEX frames still resolved.
+
+A dead id is **silent**. The loops just skipped those menus, so commands 3 and
+5 had stopped doing anything to most of the file — including the FHB front
+reflow that was sitting in the queue waiting on command 5. It would not have
+worked.
+
+Both lists now resolve by **name** (`printFrames()`, `looseTextFrames()`),
+which survives a rebuild: 8 M&P print menus and 7 A-frames, verified against
+the live file. Hot Box has its own `HB PRINT MENU` and `HOTBOX - AFRAME` on
+shared pages and is excluded — those are not M&P surfaces.
+
+Also fixed here: the Chocolate Chunk Cookie master said **"Vital Farm eggs"**.
+Every other use in the file says "Vital Farms". It is now consistent — worth
+catching, because that copy was about to go onto five more printed menus.
 
 ## 4. Scope note
 
