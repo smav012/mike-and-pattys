@@ -16,6 +16,7 @@ Netlify runs this same script (netlify.toml) and publishes dist/.
 """
 import hashlib
 import os
+import datetime as _dt
 import json
 import pathlib
 import shutil
@@ -113,6 +114,17 @@ ORIGIN = "https://www.mikeandpattys.com"
 LIVE_URLS = {"https://www.mikeandpattys.com", "https://mikeandpattys.com"}
 
 
+# The gift-card promo's words and artwork. They are NOT in the CMS on purpose:
+# the percentage is drawn into brand/gc-promo.svg, and "20% off" has to keep
+# matching Square's own label inside the checkout frame, which we cannot edit
+# (docs/OPEN-ITEMS.md). The CMS owns only the on/off switch and the end date.
+# Changing the offer means new artwork AND this line, together.
+GIFT_PROMO = {
+    "text": "20% off every digital gift card. No minimum purchase.",
+    "sticker": "gc-promo.svg",
+}
+
+
 def load_content(site):
     """Page copy edited in Pages CMS (site/content/*.json, fields in .pages.yml at
     the repo root), reshaped into what the templates expect."""
@@ -128,6 +140,15 @@ def load_content(site):
     site["catering_items"] = {"groups": [{"title": g["title"], "items": [i for i in g.get("items", []) if not blank(i)]}
                                          for g in cat.get("item_groups", [])]}
     site["wholesale"] = c.get("wholesale", {})
+    # Gift-card promo badge. Dropped from the HTML once the end date has
+    # passed, so a rebuild retires it; the template ALSO hides it client-side
+    # on that date, because nothing guarantees a rebuild happens that day.
+    gp = c.get("gift-cards", {}).get("promo", {})
+    ends = str(gp.get("ends", "")).strip()
+    site["gift_promo"] = (dict(GIFT_PROMO, ends=ends)
+                          if gp.get("show") and ends and ends >= _dt.date.today().isoformat()
+                          else None)
+
     r = c.get("rewards", {})
     site["rewards"] = {"title": r.get("title", ""), "lead": r.get("lead", ""), "fine": r.get("fine_print", ""),
                        "perks": [[p["title"], p["text"]] for p in r.get("perks", [])]}

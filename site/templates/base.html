@@ -401,5 +401,18 @@
   });
 })();
 </script>
+{%- if site.gift_promo %}
+{# The build drops the promo after its end date, but only if something rebuilds
+   the site that day. This retires it in the browser too, on every page. #}
+<script>
+(function () {
+  var today = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD, local
+  document.querySelectorAll('[data-promo-ends]').forEach(function (el) {
+    var ends = el.getAttribute('data-promo-ends');
+    if (!ends || today > ends) el.remove();
+  });
+})();
+</script>
+{%- endif %}
 </body>
 </html>

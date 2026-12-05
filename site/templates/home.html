@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_deco.html" import stars, smiley %}
+{% from "_deco.html" import stars, smiley, promo_line, promo_sticker %}
 {% block main %}
 {# Same split hero as Catering: headline left, the Breakfast Grilled Crack
    cut-out zoomed in and cropped by the band's edges, so it stays apart from
@@ -14,6 +14,7 @@
         <a class="btn btn-primary" href="{{ site.links.order }}" data-order data-mp-link="order">Order now</a>
         <a class="btn" href="/locations/">Explore our locations</a>
       </div>
+      {{ promo_line(site, "home_hero") }}
     </div>
     <img class="split-hero-sando" src="/img/sandos/grilled-crack.webp" width="1200" height="715" alt="" fetchpriority="high">
   </div>
@@ -121,6 +122,9 @@
       <a class="gift-art" href="/gift-cards/" tabindex="-1" aria-hidden="true">
         <img class="gift-card gift-back" src="/brand/gift-card-eggy.svg" alt="" width="320" height="200" loading="lazy">
         <span class="gift-card gift-front"><img src="/brand/gift-card-star.svg" alt="" width="320" height="200" loading="lazy"></span>
+        {# The promo seal, slapped on the corner of the stack. It rides inside
+           .gift-art so it fans with the cards on hover. #}
+        {{ promo_sticker(site, "promo-card") }}
       </a>
     </div>
   </div>

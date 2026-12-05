@@ -26,6 +26,26 @@ content:
             type: string
             description: 'A page like /menu/ or a full https:// address. Type "order" for the online ordering page.'
 
+  - name: gift-cards
+    label: Gift cards page
+    type: file
+    path: site/content/gift-cards.json
+    format: json
+    fields:
+      - name: promo
+        label: Gift-card promo
+        type: object
+        fields:
+          - name: show
+            label: Show the gift-card promo
+            type: boolean
+            description: 'Turns the mustard badge on the gift cards page and the homepage, and the line of text under the homepage hero, on and off together. The wording and the "20% off" artwork are not editable here on purpose -- the number has to keep matching Square''s own label inside the checkout, and it is drawn into the artwork. A different offer means new artwork; ask Seena.'
+          - name: ends
+            label: Last day to show it
+            type: date
+            description: 'YYYY-MM-DD. The promo disappears by itself after this date, even if nobody rebuilds the site and even if the switch above is still on.'
+
+
   - name: catering
     label: Catering page
     type: file

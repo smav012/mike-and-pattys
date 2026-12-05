@@ -1,0 +1,7 @@
+{
+  "_comment": "The gift-card promo is a SWITCH, not copy. The wording and the percentage live with the artwork in site/build.py (GIFT_PROMO) and brand/gc-promo.svg, because Square's own '20% off' label inside the checkout frame is on app.squareup.com and cannot be changed from here (docs/OPEN-ITEMS.md) -- if the words here drift from Square's, the customer reads two different claims. It retires on its own TWICE OVER: build.py drops it from the HTML once 'ends' has passed, and the page also removes it in the browser on that date, so a site that has not rebuilt stops showing it. Turn 'show' off to kill it immediately.",
+  "promo": {
+    "show": true,
+    "ends": "2026-12-31"
+  }
+}

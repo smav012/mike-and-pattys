@@ -171,3 +171,48 @@ left is not code:
   `build_cards.py`, PNG exports are in `PNG/`, and `board.html` compares them.
   To export, use headless **Chrome**, not Edge: Edge fails silently. The
   installed Benton Cond Black registers as "BentonSans Condensed".
+
+
+## The gift-card promo label cannot be changed from our side (measured 2026-12-05)
+
+Asked whether Square's auto-generated **"20% off"** on `/gift-cards/` could be
+forced to read "20% more", possibly via IONOS. It cannot, and the reason is
+structural rather than a permissions problem.
+
+- `/gift-cards/` is **our** page (Netlify). The widget on it is an
+  **iframe to `https://app.squareup.com/gift/MLFN6KEBSCFV2/order`**.
+- That is a **different origin**, so `iframe.contentDocument` is `null` —
+  verified live. No script on mikeandpattys.com can read or rewrite a single
+  character inside it. This is NOT the same as the Square Online embeds
+  described in `locations/CLAUDE.md`, which are same-origin and scriptable.
+- **IONOS holds DNS only.** `mikeandpattys.com` A → `75.2.60.5` (Netlify) and
+  `www` → `mikeandpattys.netlify.app`. Nothing is served from IONOS hosting.
+  The `s616251065.onlinehome.us` SSL error is an unused IONOS webspace
+  (`74.208.236.240`) that serves no site — a dead end, correctly.
+
+**The label is also arithmetically right as configured.** The tiles read
+$75/pay $60, $100/pay $80, $150/pay $120, $200/pay $160 — exactly 20% off face
+value. "20% more" would mean pay $100 get $120, which is a different promo.
+Getting $100 of value for $80 is **25% more**, not 20%. Changing the words to
+"20% more" would both contradict the tiles and understate the offer.
+
+Three real options, in order of preference:
+
+1. **Say it in our own copy, above the widget.** The surrounding page is ours
+   and fully editable (`site/templates/`). A line like "Right now: pay $80,
+   get $100" is unambiguous, needs no Square change, and outranks the small
+   auto label.
+2. **Reconfigure the promotion in Square** as bonus-value rather than
+   percentage-off, if Square offers that type — then its own label follows.
+3. Leave it. The label is accurate.
+
+**Built (2026-12-05).** The promo runs off Seena's own `brand/gc-promo.svg` --
+mustard burst, "20% OFF / GIFT CARDS" in outlined Benton, so no webfont. It
+appears as a corner seal on the gift-cards page head, a seal on the top-right
+corner of the homepage card stack, and a mustard line of text under the
+homepage hero. In the CMS it is a **switch, not copy**: an on/off toggle and a
+last-day date, nothing else. The wording and the percentage live in
+`site/build.py` (`GIFT_PROMO`) beside the artwork, because "20% off" has to
+keep matching Square's own label in the checkout frame, which we cannot edit.
+It retires twice over -- build.py drops it after the date, and the page removes
+it client-side, so an un-rebuilt site still stops showing it.

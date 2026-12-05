@@ -822,3 +822,32 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 /* Catering thank-you: the smiley, as a sticker like the home badge. */
 .thanks-art.thanks-smiley { width: clamp(120px, 12vw, 170px); height: auto; aspect-ratio: 1; filter: drop-shadow(0 4px 8px rgba(2, 38, 32, .55)); }
 @media (max-width: 700px) { .thanks-art.thanks-smiley { width: 104px; } }
+
+
+/* ---- Gift-card promo -------------------------------------------------------
+   Mustard field with Mike's Green type measures 4.90:1 -- the only brand pair
+   that carries small type (OG Green is 2.41:1 and is a fill colour only).
+   Square corners per the house rule. Both pieces retire by date: see
+   site/content/gift-cards.json and the script in base.html. */
+.gc-promo { display: inline-block; margin: 0 0 10px; padding: 7px 13px;
+  background: var(--mustard); color: var(--green);
+  font-weight: 700; font-size: .9375rem; line-height: 1.25; border-radius: 0; }
+.split-hero-text .gc-promo { margin: 14px 0 0; }
+
+/* The corner seal: brand/gc-promo.svg, Seena's own artwork with the offer set
+   as outlined type. Decorative -- .gc-promo states the offer in real text.
+   Explicit width/height are on the <img> so it cannot be squashed by a track. */
+.promo-sticker { position: absolute; right: clamp(8px, 5vw, 72px); top: 50%;
+  translate: 0 -50%; width: clamp(104px, 12vw, 168px); height: auto;
+  rotate: -8deg; pointer-events: none; z-index: 2; }
+/* On the homepage gift panel the seal rides on the card stack itself, so it
+   keeps the fan-out on hover. Top-right corner, overhanging the front card. */
+.promo-card { right: -8%; top: -20%; left: auto; bottom: auto; translate: none;
+  width: 58%; rotate: 11deg; filter: drop-shadow(0 6px 14px rgba(2, 38, 32, .45)); }
+/* The panel clips its overflow, so the seal must not overhang further than the
+   gap between .gift-art and the panel edge at any width. */
+@media (max-width: 1140px) { .promo-card { width: 62%; right: -6%; top: -23%; } }
+/* On phones the stack is small enough that a 62% seal buries Eggy's face. */
+@media (max-width: 760px) { .promo-card { width: 52%; right: -4%; top: -17%; } }
+/* Only the page-head seal goes away on phones; the card one scales with the art. */
+@media (max-width: 760px) { .promo-head { display: none; } }

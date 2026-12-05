@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_deco.html" import stars %}
+{% from "_deco.html" import stars, promo_line, promo_sticker %}
 {% block description %}Mike & Patty's gift cards: send one to a friend, buy in bulk, reload a card or check a balance. Good at every Mike & Patty's.{% endblock %}
 {% block main %}
 {# Square's gift card page, framed. Square allows framing (no X-Frame-Options or
@@ -7,6 +7,7 @@
    there; the "new tab" link above the frame is the way out. #}
 <section class="page-head has-stars">
   {{ stars([("right:12%;top:30%", 26, 12, "m"), ("right:6%;top:58%", 16, -10, "g!"), ("right:20%;top:66%", 12, 20, "m!")]) }}
+  {{ promo_sticker(site, "promo-head") }}
   <div class="wrap">
     <h1>Gift cards</h1>
     <p class="lead">Good eats ahead. Send one to a friend, buy a stack for the team, reload a card or check your balance.</p>
@@ -14,6 +15,7 @@
 </section>
 <section class="gc">
   <div class="wrap">
+{{ promo_line(site, "gift_cards") }}
     <p class="gc-note">Checkout runs on Square. Trouble paying? <a class="text-link" href="{{ site.links.gift_cards }}" target="_blank" rel="noopener" data-mp-link="gift_cards_new_tab">Open it in a new tab <svg class="icon"><use href="#i-arrow"/></svg></a></p>
   </div>
   <div class="gc-frame">
