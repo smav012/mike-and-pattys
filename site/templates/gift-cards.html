@@ -5,12 +5,20 @@
 {# Square's gift card page, framed. Square allows framing (no X-Frame-Options or
    frame-ancestors). Safari blocks cookies inside frames, so a checkout can fail
    there; the "new tab" link above the frame is the way out. #}
-<section class="page-head has-stars">
-  {{ stars([("right:12%;top:30%", 26, 12, "m"), ("right:6%;top:58%", 16, -10, "g!"), ("right:20%;top:66%", 12, 20, "m!")]) }}
-  {{ promo_sticker(site, "promo-head") }}
+<section class="page-head has-stars gc-head">
+  {{ stars([("left:4%;bottom:14%", 26, 12, "m"), ("right:6%;top:12%", 16, -10, "g!"), ("left:16%;top:18%", 12, 20, "m!")]) }}
   <div class="wrap">
     <h1>Gift cards</h1>
     <p class="lead">Good eats ahead. Send one to a friend, buy a stack for the team, reload a card or check your balance.</p>
+  </div>
+  {# The same fanned stack as the homepage, but here the cards ARE the subject,
+     so they fan on arrival instead of waiting for a hover the page may never
+     get -- and a touch device never gets at all. Decorative: the page's own
+     heading and promo_line say everything this shows. #}
+  <div class="gift-art" aria-hidden="true">
+    <img class="gift-card gift-back" src="/brand/gift-card-eggy.svg" alt="" width="320" height="200">
+    <span class="gift-card gift-front"><img src="/brand/gift-card-star.svg" alt="" width="320" height="200"></span>
+    {{ promo_sticker(site, "promo-card") }}
   </div>
 </section>
 <section class="gc">
