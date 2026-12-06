@@ -51,7 +51,9 @@
    no webfont and cannot reflow. Served as <img> rather than inlined -- its
    Illustrator .cls-1/.cls-2 names would collide with any other inlined SVG on
    the page. The percentage lives IN the artwork, so changing the offer means
-   new artwork, not just new JSON. aria-hidden because promo_line says it in text.
+   new artwork, not just new JSON. It is aria-hidden WHERE promo_line states the
+   offer in text; pass label=true where the seal stands alone (the homepage card
+   stack), so the offer is still announced rather than being image-only.
 
    Both carry data-promo-ends; base.html removes them client-side after that
    date, so an un-rebuilt page still retires the offer. #}
@@ -59,10 +61,11 @@
 {% if site.gift_promo %}<p class="gc-promo" data-promo-ends="{{ site.gift_promo.ends }}" data-where="{{ where }}">{{ site.gift_promo.text }}</p>{% endif %}
 {%- endmacro %}
 
-{% macro promo_sticker(site, cls="") -%}
+{% macro promo_sticker(site, cls="", label=false) -%}
 {% if site.gift_promo and site.gift_promo.sticker %}
 <img class="promo-sticker {{ cls }}" src="/brand/{{ site.gift_promo.sticker }}"
-     data-promo-ends="{{ site.gift_promo.ends }}" alt="" aria-hidden="true"
+     data-promo-ends="{{ site.gift_promo.ends }}"
+     {% if label %}alt="{{ site.gift_promo.text }}"{% else %}alt="" aria-hidden="true"{% endif %}
      width="297" height="294">
 {% endif %}
 {%- endmacro %}
