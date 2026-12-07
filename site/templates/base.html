@@ -34,12 +34,20 @@
 <link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+{# GA only on the real domain. Netlify sets URL to the primary domain on deploy
+   previews too, so the build-time `live` flag can't tell a preview apart: GA
+   was collecting from localhost and <hash>--mikeandpattys.netlify.app. gtag()
+   is always defined so the click/submit tracking below never throws. #}
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ site.ga_id }}');
+  if (/(^|\.)mikeandpattys\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_id }}');
+  }
 </script>
 </head>
 <body{% if loc and loc.order_url %} data-shop="{{ loc.slug }}"{% endif %}>
@@ -239,6 +247,9 @@
     var a = e.target.closest('a[data-mp-link]');
     if (!a || typeof window.gtag !== 'function') return;
     window.gtag('event', 'site_link_click', { link_name: a.dataset.mpLink, destination_url: a.href, transport_type: 'beacon' });
+    // order_click: its own event so GA can mark it a key event. GA's
+    // "create event" can no longer derive it from site_link_click + link_name.
+    if (a.dataset.mpLink === 'order') window.gtag('event', 'order_click', { link_location: location.pathname, transport_type: 'beacon' });
   }, false);
   // Email sign-up forms post to Square: count the submit (not the address).
   document.addEventListener('submit', function (e) {
