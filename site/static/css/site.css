@@ -559,6 +559,20 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 .faq summary::before { content: "▶"; position: absolute; left: 0; top: .32em; font-size: .55em; line-height: 1; transition: transform .15s ease; }
 .faq details[open] summary::before { transform: rotate(90deg); }
 .faq details p { color: var(--muted); max-width: 40rem; }
+
+/* Privacy policy (/privacy/): long-form text. Headings carry margin:0 site-wide,
+   so the spacing between sections lives here. Sizes step down from the
+   display scale -- a policy reads as a document, not a poster. */
+.page-head + .legal-section { padding-top: 0; }   /* the head already pads its bottom */
+.legal > * { max-width: 46rem; }   /* cap the text, not the .wrap, so it lines up with the page head */
+.legal > :first-child { margin-top: 0; }
+.legal h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1; margin: 56px 0 0; }
+.legal h3 { margin: 32px 0 0; }
+.legal h2 + h3 { margin-top: 24px; }
+.legal p { margin: 12px 0 0; }
+.legal ul { margin: 12px 0 0; padding-left: 1.25em; }
+.legal li + li { margin-top: 8px; }
+.legal a { text-decoration: underline; text-underline-offset: 2px; }
 .prose p { max-width: 40rem; }
 .two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }

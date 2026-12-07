@@ -393,6 +393,20 @@ img, svg { max-width: 100%; }
 .faq details[open] summary::before { content: "–"; }
 .faq summary:hover { color: var(--red); }
 
+/* Privacy policy (/privacy/): long-form text. Headings carry margin:0 site-wide,
+   so the spacing between sections lives here. Sizes step down from the
+   display scale -- a policy reads as a document, not a poster. */
+.page-head + .legal-section { padding-top: 0; }   /* the head already pads its bottom */
+.legal > * { max-width: 46rem; }   /* cap the text, not the .wrap, so it lines up with the page head */
+.legal > :first-child { margin-top: 0; }
+.legal h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1; margin: 56px 0 0; }
+.legal h3 { margin: 32px 0 0; }
+.legal h2 + h3 { margin-top: 24px; }
+.legal p { margin: 12px 0 0; }
+.legal ul { margin: 12px 0 0; padding-left: 1.25em; }
+.legal li + li { margin-top: 8px; }
+.legal a { text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---- Footer ------------------------------------------------------------------ */
 .site-footer { background: var(--ink); color: #fff; padding: clamp(48px, 6vw, 80px) 0 32px; }
 .site-footer a { text-decoration: none; }
