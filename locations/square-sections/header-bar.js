@@ -69,6 +69,23 @@
     document.documentElement.classList.add('mp-full');
   }
   var FULL = document.documentElement.classList.contains('mp-full');
+
+  // ANALYTICS on Bow's own Square site, whose analytics field is empty
+  // (docs/HOTBOX-GA.md). Same property as www and order.mikeandpattys.com.
+  // Skipped if the page already loads this id, so pasting the tag into
+  // Square later cannot double-count.
+  var GA_ID = 'G-8YPWVHZ04H';
+  if (location.hostname === 'mike-pattys-bow-market.square.site' &&
+      !document.querySelector('script[src*="' + GA_ID + '"]')) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(ga);
+  }
   var BAR_H = 104, BAR_H_SM = 72;   // .bar min-height, desktop / phones
   // Partner shops order on their own Square sites, so the bar there shows
   // that shop's lockup instead of the wordmark. h / hSm: logo height in px on
