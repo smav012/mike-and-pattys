@@ -6,9 +6,15 @@ them, as they get done.
 
 ## Waiting on Seena (Square, domains, GA)
 
-- **Bow Market's own Square site has no analytics tag at all.** Its field is
-  empty, so `mike-pattys-bow-market.square.site` is invisible in every GA
-  property. Decide which property it belongs to, then paste.
+- **GA: start with `docs/GA-REPORTS.md`** (2026-12-07). In order: the Hot Box
+  container sends every pageview twice (two Google tags, same property); then
+  fix Unassigned (set the custom channel group as *primary*, configure domains,
+  unwanted referrals); then the brand comparisons, the M&A report collection
+  and the `order_click` key event.
+- **Bow Market's own Square site now reports to `G-8YPWVHZ04H`** through
+  `header-bar.js` (2026-12-07), since its Square analytics field is empty.
+  Pasting the tag into Square later is harmless: the script skips loading it
+  when the page already has it.
 - **Flourhouse is on its own GA property, `G-M6NVLRF5HN`** — not
   `G-8YPWVHZ04H`. `docs/FLOURHOUSE-MOVE.md` says the *order site's* Newton
   menu reports to the M&P property, which is true, but flourhousebakery.com
@@ -27,13 +33,19 @@ them, as they get done.
   itself on order.mikeandpattys.com, the Bow Square site and
   flourhousebakery.com. The early `mp-full` snippet only stops Square's
   header from flashing before the bar loads.
-- **order.mikeandpattys.com/s/gift-cards is still a Square 404.** To fix it,
-  either turn on Square eGift "Sell online", or add a hidden page plus an SEO
-  URL redirect (unclear whether Square accepts `/s/` paths). Either way our
+- **order.mikeandpattys.com/s/gift-cards is still a Square 404** (re-checked
+  2026-12-07; `/gift-cards` and `/s/gift-card` too). Square's 404 page runs no
+  header code, so only a Square change fixes it. First choice: Square Online
+  → Items → Gift cards → turn on selling eGift cards on the site, which brings
+  back Square's own `/s/gift-cards` page, then hide it from the site menu.
+  Fallback: a hidden page plus Website → SEO → URL redirects
+  `/s/gift-cards` → that page (unclear whether Square accepts `/s/` paths). Either way our
   script then forwards visitors to www. Old links to www/s/gift-cards already
   redirect.
 - **flourhousebakery.com: one leftover DNS record, nothing broken.**
-  A wildcard `A * -> 199.34.228.191` is still in the zone, so every subdomain
+  At register.com, the record with host `*` (type A, value
+  `199.34.228.191`, Square's old address; any made-up subdomain still
+  resolves there, checked 2026-12-07) is still in the zone, so every subdomain
   without an explicit record goes to Square, which has nothing left to serve.
   `@` and `www` have their own records and are unaffected. Leftover from the
   Square setup; delete unless a subdomain needs it.
