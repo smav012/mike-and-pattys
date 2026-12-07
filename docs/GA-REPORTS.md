@@ -34,44 +34,36 @@ M&P sharing one property is fine, and it's what makes the comparisons below
 possible. The old property keeps its history up to 2026-12-05 for anything
 older.
 
-## B. Unassigned: what feeds it and how to stop it
+## B. Unassigned: what it actually is (checked 2026-12-07)
 
-"Unassigned" means GA got a session whose source/medium matches none of its
-default channel rules. Three things here cause it.
+Read in Traffic acquisition, last 28 days (Nov 9 – Dec 6, 2026):
 
-1. **QR scans (`utm_medium=qr`).** Every A-frame and poster uses it: 35 links,
-   with `utm_source=aframe` or `poster`. GA has no default channel for `qr`.
-   If a "QR / Print" channel group was already made and Unassigned is still
-   growing, the likely reason is that **standard reports still use the
-   Default channel group**. A custom group only takes over once it's primary.
-   - **Admin → Data display → Channel groups.** Create a group (or copy the
-     default) called **M&A channels**. Add **QR / Print**: Session medium
-     *exactly matches* `qr`. Drag it **above** Unassigned.
-   - Then use the ⋮ menu on that group to **Set as primary channel group**.
-     Primary means it's the one standard reports use. It also applies to past
-     data.
-2. **The Square checkout hop.** Ordering goes through squareup.com and
-   app.squareup.com (gift cards). Coming back starts a new session from
-   "squareup.com / referral", or loses its source. Bow's site
-   (`mike-pattys-bow-market.square.site`) also had no tag until today, and
-   now reports to this property.
-   - **Admin → Data streams → (www stream) → Configure tag settings →
-     Configure your domains:** add `mikeandpattys.com`, `eathotbox.com` and
-     `square.site`. Bow's site and the eathotbox.com ordering pages then pass
-     the visitor along instead of starting a new session. (A subdomain such
-     as order.* is already covered by its parent domain.)
-   - **Same page → List unwanted referrals:** add `squareup.com` and
-     `square.site`.
-   - Do both on the **Hot Box stream** (G-84D1MBKFME) too. These settings are
-     per stream.
-3. **Whatever is left:** in **Reports → Acquisition → Traffic acquisition**,
-   filter Session primary channel group = Unassigned. Then add **Session
-   source / medium** as a second dimension. Each row names its own cause:
-   - `(not set)`: a session with no page_view. Usually an event that fired
-     after a 30-minute timeout. A small number of these is normal.
-   - A source with no medium: a tagged link missing `utm_medium`. Fix the
-     link.
-   - Anything else: add a rule for it in the M&A channels group.
+- A custom group, **M&P Channel Group**, already exists, already has a
+  **Print / QR** channel (27 sessions), and is **already the primary** group.
+  So QR is *not* what's in Unassigned.
+- **Unassigned is 281 sessions (0.8%), and 280 of them are source/medium
+  `(not set)`.** Those sessions have 0 engaged sessions, but 66 purchases
+  and $1,976 in revenue (1.8% of revenue).
+
+`(not set)` isn't a channel-rule problem, so no rule in the channel group can
+fix it. GA got events, here mostly Square's purchase and checkout events,
+in a session with no `session_start` or `page_view` to say where the visitor
+came from. Typical reasons: the order confirmation fires after the 30-minute
+session timeout, or Square's checkout sends the event without our session
+cookie. Square owns that tag, so the site code can't change it.
+
+What's worth doing:
+
+1. **Configure your domains** on each web stream (Admin → Data streams →
+   stream → Configure tag settings): `mikeandpattys.com`, `eathotbox.com`,
+   `square.site`, `squareup.com`. It costs nothing and can keep the session
+   across the hop into checkout, where Square's tag reads the linker.
+2. **List unwanted referrals** on the same page: `squareup.com`,
+   `square.site`, so a return from checkout doesn't start a "referral"
+   session.
+3. **Accept the rest.** At 0.8% of sessions, it doesn't skew any comparison.
+   The revenue is still counted in totals, just not credited to a channel.
+   To see it, filter Session source / medium = `(not set)`.
 
 ## C. Comparisons: brand vs. brand, site vs. ordering
 
