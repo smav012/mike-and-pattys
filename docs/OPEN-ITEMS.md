@@ -33,15 +33,9 @@ them, as they get done.
   itself on order.mikeandpattys.com, the Bow Square site and
   flourhousebakery.com. The early `mp-full` snippet only stops Square's
   header from flashing before the bar loads.
-- **order.mikeandpattys.com/s/gift-cards is still a Square 404** (re-checked
-  2026-12-07; `/gift-cards` and `/s/gift-card` too). Square's 404 page runs no
-  header code, so only a Square change fixes it. First choice: Square Online
-  → Items → Gift cards → turn on selling eGift cards on the site, which brings
-  back Square's own `/s/gift-cards` page, then hide it from the site menu.
-  Fallback: a hidden page plus Website → SEO → URL redirects
-  `/s/gift-cards` → that page (unclear whether Square accepts `/s/` paths). Either way our
-  script then forwards visitors to www. Old links to www/s/gift-cards already
-  redirect.
+- **order.mikeandpattys.com/s/gift-cards: fixed 2026-12-07.** Gift cards are
+  on in Square, so the page exists again and our header script forwards it to
+  www/gift-cards. Nothing left to do.
 - **flourhousebakery.com: one leftover DNS record, nothing broken.**
   At register.com, the record with host `*` (type A, value
   `199.34.228.191`, Square's old address; any made-up subdomain still
@@ -143,8 +137,11 @@ left is not code:
   dance — it needs a second step, and the build's UNCLAIMED line watched after
   the first few runs in case Square renames categories again.
 
-- **Privacy policy** for both sites. Neither has one, and both now run
-  analytics and a form that collects a name, an email and a phone number.
+- **Privacy policy: done 2026-12-07.** `/privacy/` on both sites
+  (`site/templates/privacy.html`, `hotbox/templates/privacy.html`), linked in
+  each footer. It states GA4 with Google signals ON and 14-month user-data
+  retention, Netlify + Resend for forms, Square for ordering/gift cards/rewards
+  (and M&P's email list). If any of that changes, update the page and its date.
 - **Four UNCONFIRMED facts in `hotbox/content/site.json`** are live on the
   site. They are marked in the file. Each needs a yes or a rewrite.
 

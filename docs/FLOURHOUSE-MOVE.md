@@ -1,6 +1,6 @@
 # Flourhouse move: Newton ordering to order.mikeandpattys.com
 
-Plan written 2026-12-03. Nothing below has been done yet.
+Plan written 2026-12-03. The domain move and step 2 were done on 2026-12-06; see OPEN-ITEMS.md for what is left.
 
 **Goal:** Newton orders on order.mikeandpattys.com, the same Square site as the
 other shops. flourhousebakery.com stops being a Square site and redirects to

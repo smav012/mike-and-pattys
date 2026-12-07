@@ -265,6 +265,7 @@ def main():
         ("press/index.html", "press.html", {"page": "press", "title": "Press & Collabs"}),
         ("faq/index.html", "faq.html", {"page": "faq", "title": "FAQ"}),
         ("contact/index.html", "contact.html", {"page": "contact", "title": "Contact"}),
+        ("privacy/index.html", "privacy.html", {"page": "privacy", "title": "Privacy policy"}),
         ("thanks/index.html", "thanks.html", {"page": "thanks", "title": "Thanks"}),
         ("thanks/catering/index.html", "thanks.html", {"page": "thanks", "title": "Request sent", "kind": "catering"}),
         ("thanks/contact/index.html", "thanks.html", {"page": "thanks", "title": "Message sent", "kind": "contact"}),

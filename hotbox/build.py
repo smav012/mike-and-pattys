@@ -138,6 +138,7 @@ def main():
         ("gift-cards/index.html", "gift-cards.html", "/gift-cards/", "Gift cards", {}),
         ("faq/index.html",        "faq.html",        "/faq/",        "FAQ", {}),
         ("contact/index.html",    "contact.html",    "/contact/",    "Contact", {}),
+        ("privacy/index.html",    "privacy.html",    "/privacy/",    "Privacy policy", {}),
         ("thanks/contact/index.html",    "thanks.html", "/thanks/contact/",    "Message sent",  {"kind": "contact"}),
         ("thanks/newsletter/index.html", "thanks.html", "/thanks/newsletter/", "You're signed up", {"kind": "newsletter"}),
         ("404.html",              "404.html",        "/404",         "Page not found", {}),

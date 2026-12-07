@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block description %}How eathotbox.com handles your information.{% endblock %}
+{# Privacy policy. Keep it true to what the site actually does: if a form,
+   tracker or third party is added or removed, update this page and the
+   "Last updated" date. Facts checked 2026-12-07: GA4 via GTM (Google signals
+   on, user data kept 14 months), Netlify Forms -> Resend email, the
+   newsletter form only emails the team (no mailing list), Square for
+   ordering / gift cards / rewards. #}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="lead" style="margin-top:16px">What we collect on this site, why, and what you can do about it.</p>
+    <p class="muted" style="margin-top:8px">Last updated December 7, 2026</p>
+  </div>
+</section>
+<section class="section legal">
+  <div class="wrap" style="max-width:46rem">
+    <p>This policy covers eathotbox.com, run by Hot Box, part of M&amp;A Brands ("we", "us"). Ordering, gift cards and rewards run on Square, which has its own policy (below).</p>
+
+    <h2>What we collect</h2>
+    <h3>Things you send us</h3>
+    <ul>
+      <li><strong>Contact messages:</strong> your name, email and message.</li>
+      <li><strong>Email sign-up:</strong> your email address.</li>
+    </ul>
+    <p>We use this only to answer you and, if you signed up, to send you occasional news. We don't sell it.</p>
+
+    <h3>Things collected automatically</h3>
+    <p>We use Google Analytics (through Google Tag Manager) to see how the site is used: which pages are visited, how people arrive (a search, a link, a QR code), roughly where they are (city level), what device and browser they use, and which buttons they click, such as "Order now". Google Analytics sets cookies to tell visits apart. It does not give us your name or email.</p>
+    <p>We have Google signals turned on. If you're signed in to a Google account and have allowed ad personalization, Google may link your visit to that account to give us combined, anonymous reports across devices. You control this in your <a href="https://myadcenter.google.com/" rel="noopener">Google ad settings</a>.</p>
+
+    <h2>Who else handles it</h2>
+    <ul>
+      <li><strong>Netlify</strong> hosts the site and receives form submissions.</li>
+      <li><strong>Resend</strong> delivers form submissions to our inbox, and sends you a copy of your contact message.</li>
+      <li><strong>Square</strong> runs online ordering (order.eathotbox.com), gift cards and rewards. When you order, buy a gift card or join rewards, Square collects that information under the <a href="https://squareup.com/us/en/legal/general/privacy" rel="noopener">Square privacy notice</a>.</li>
+      <li><strong>Google</strong> provides Google Analytics and Tag Manager. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from sites that use its services</a>.</li>
+    </ul>
+    <p>Links to other sites, like Instagram or our sister restaurants, are covered by those sites' own policies.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Google Analytics keeps data tied to a visitor for 14 months, then deletes it. Form emails stay in our inbox as long as we need them to run the business. To stop getting email from us, reply and ask, or write to the address below.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Block or clear cookies in your browser, or use Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</li>
+      <li>Ask us what we have about you, or ask us to correct or delete it, by writing to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</li>
+    </ul>
+
+    <h2>Kids</h2>
+    <p>This site isn't aimed at children under 13, and we don't knowingly collect their information.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update it here and change the date at the top.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> or {{ site.contact.phone }}.</p>
+  </div>
+</section>
+{% endblock %}
