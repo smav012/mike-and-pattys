@@ -5,6 +5,42 @@ locations, order) and Hot Box. Everything here is in the GA4 or GTM UI;
 nothing needs code. Do the sections in order: A and B change the numbers
 everything else reads.
 
+## Status, 2026-12-07 (built in GA by Claude)
+
+Done:
+- **Saved comparisons** (Admin → Data display → Comparisons; in every report
+  under *Add comparison*): M&P website, M&P ordering, Locations pages,
+  Hot Box website, Hot Box ordering (all Hostname exactly matches), and
+  QR / Print (Session medium = `qr`). Seena's Dec 5 "Mike & Patty's" and
+  "Hot Box" (Hostname contains) are still there for brand totals.
+- **`generate_lead` is a key event.** Before this, only `purchase` was.
+- **GA now loads only on the real domains** (commit 84ca1da). Netlify sets
+  `URL` to the primary domain on deploy previews, so the build-time `live`
+  flag never kept previews out. GA had hostnames `localhost`, `127.0.0.1`,
+  `*.netlify.app`. Old preview rows stay in past data; filter Hostname to
+  exclude `netlify.app` / `localhost` when that matters.
+- **`order_click`** is now sent by the M&P site's own code on every
+  `data-mp-link="order"` click. GA's "Create event" now only builds events
+  from page views or form submits, so the rule below (F) isn't possible
+  any more.
+
+Left for Seena (GA's embedded tag panels wouldn't take Claude's input):
+1. **Star `order_click`** under Admin → Events → Recent events once it shows
+   up, about a day after real clicks.
+2. **Hot Box double counting (A).** Confirmed: the M&P stream lists two Google
+   tags ("Mike & Patty's" and "Hot Box"), and `hb_link_click` shows on 2
+   streams. Hot Box order clicks stay as `hb_link_click`, `link_name` starts
+   with `order_`. A GTM tag would be needed to also send `order_click`.
+3. **Configure your domains** on the Mike & Patty's Google tag
+   (Data streams → Mike & Patty's → Configure tag settings → Configure your
+   domains). The existing `contains mike-pattys.square.site` rule doesn't
+   match Bow's actual site, `mike-pattys-bow-market.square.site`. Change it
+   to `contains square.site`, and add `contains eathotbox.com`. Ignore the
+   suggested `*.netlify.app` domains.
+4. **`email_signup`** hasn't fired in 28 days, so it can't be starred yet.
+   Check that the Square signup form still submits normally.
+5. Library collection (D) and explorations (E): not built yet.
+
 ## A. Hot Box is counted twice. Fix this first.
 
 The published Hot Box container (`GTM-NLG2FVX8`, read 2026-12-07) has **two
