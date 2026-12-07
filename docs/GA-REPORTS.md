@@ -39,7 +39,29 @@ Left for Seena (GA's embedded tag panels wouldn't take Claude's input):
    suggested `*.netlify.app` domains.
 4. **`email_signup`** hasn't fired in 28 days, so it can't be starred yet.
    Check that the Square signup form still submits normally.
-5. Library collection (D) and explorations (E): not built yet.
+5. Segments (E) weren't built; the saved comparisons cover brand vs. brand.
+   An "Untitled exploration" from 10:37 AM on Dec 7 is in Explore. Delete it
+   if it's not yours.
+
+Built later on Dec 7:
+- **Library → collection "M&A"**, published to all, so it shows in the
+  Reports nav. Its topic "Websites" holds four custom detail reports:
+  - **Pages by brand:** Pages and screens with Hostname as the default
+    dimension. Switch to Page path to drill in.
+  - **Leads:** Events filtered to `generate_lead`, by page path and hostname.
+  - **QR scans:** Traffic acquisition filtered to Session medium `qr`, by
+    source. Campaign is one dimension switch away.
+  - **Outbound clicks:** Events filtered to names ending in `_link_click`,
+    by link name and hostname.
+- **Explore → "Ordering funnel"**: view_item_list → add_to_cart →
+  begin_checkout → purchase, broken down by device. Last 28 days: 19K menu
+  viewers, 21% add to cart, 91% of those start checkout, 82% of those buy.
+  The big drop is menu to cart.
+- **Explore → "QR scans by campaign"** (free form): rows are campaign and
+  source; values are users, sessions and transactions; filtered to medium
+  `qr`. In the last 28 days there were only 4 users and 27 sessions, so GA
+  hides the rows for privacy until there's more traffic. Widen the date
+  range, or use the older shared "Openings — QR code results".
 
 ## A. Hot Box is counted twice. Fix this first.
 
