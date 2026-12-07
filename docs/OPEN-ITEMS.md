@@ -1,7 +1,7 @@
 # Open items
 
 Read this first when picking up M&P work on another machine. Updated
-2026-12-04. Each line says who acts on it. Check items off here, or delete
+2026-12-07. Each line says who acts on it. Check items off here, or delete
 them, as they get done.
 
 ## Waiting on Seena (Square, domains, GA)
@@ -52,16 +52,22 @@ them, as they get done.
 The site is built (`hotbox/`, a second Netlify site from this repo). What is
 left is not code:
 
-- **Analytics: pageviews yes, events no.** Container `GTM-NLG2FVX8` already
-  has a Google tag pointing at `G-MEJ4HMQ7WM`, a GA4 property named "Hot Box",
-  so pageviews land today. What is missing is the two event tags for
-  `hb_link_click` and `generate_lead` (the site pushes both already), and the
-  three custom dimensions. Decision 2026-12-04: Hot Box is a **stream on `G-8YPWVHZ04H`**,
-  measurement id `G-84D1MBKFME`, so `link_name` and `destination_url` are already
-  registered and only `form_name` is new. **Add** the new stream as a second
-  destination on the container's Google tag rather than replacing
-  `G-MEJ4HMQ7WM` — GA4 cannot merge properties, so replacing it strands every
-  bit of Hot Box history since 2023. Walkthrough: `docs/HOTBOX-GA.md`.
+- **Analytics: DONE 2026-12-05, two loose ends.** Both event tags
+  (`hb_link_click`, `generate_lead`) are published and all three parameters
+  map correctly; the custom dimensions are registered event-scope on
+  `G-8YPWVHZ04H`. Verified by reading the published container itself, not the
+  GTM UI — three earlier publishes each looked right and were wrong. What is
+  left, both small and both in `docs/HOTBOX-GA.md`:
+  - `G-MEJ4HMQ7WM` is **no longer a firing destination** — it was replaced
+    rather than added to. Nothing is lost (its history is still in it and GA4
+    could never have merged it anyway); it simply stopped growing on
+    2026-12-05. Add it back as a second destination if dual collection was
+    the intent. Confirm either way.
+  - `hb_link_click` lands on the `G-8YPWVHZ04H` stream while `generate_lead`
+    lands on `G-84D1MBKFME`. Same property, so no data is missing and every
+    report works — but it means a Hot Box outbound click files under the M&P
+    *stream*. **Separate the brands on `Hostname`, not on stream**: it is
+    automatic, needs no registration, and is retroactive.
 - **`order.eathotbox.com` move: in progress 2026-12-04.** Steps, DNS facts
   and the rollback are in `docs/HOTBOX-ORDER-MOVE.md`. No code changes are
   needed — the links were written pointing forward. The trap is Netlify's
@@ -96,6 +102,16 @@ left is not code:
   on the contact page behind `hello@mabrands.co`.
 - **Delivery:** which apps are live at Bow? The FAQ question was removed
   rather than published with a non-answer.
+- **Hash Brown and Loaded Hash Brown are gone from Square** (found by the
+  first `hotbox/sync_menu.py` run, 2026-12-05). Kitchen decision, or did
+  somebody unpublish them by mistake? Their photo mappings are deliberately
+  left in `hotbox/data/menu-rules.json` so the build keeps reporting them as
+  a reminder — delete those two lines once this is answered.
+- **French Fries now sits under Sides, not "From the Hot Box."** That follows
+  from Square's category rename, not from a decision anyone made. One line in
+  `hotbox/data/menu-rules.json` moves it back if it should be back.
+- **Square folded the four San Pellegrino flavours into one item.** Probably
+  intentional; noting it because the menu reads differently now.
 - **The opening year, and who runs the kitchen** — the missing line on About.
 - **Gift card art is all M&P-branded.** Nine designs in Square, two of which
   carry all three logos. Hot Box designs are a separate job.
@@ -107,6 +123,13 @@ left is not code:
   both options written up in `docs/HOTBOX-GA.md`.
 
 ## Ready for Claude
+
+- **Wire `hotbox/sync_menu.py` into `.github/workflows/menu-sync.yml`.** M&P's
+  menu re-syncs from Square nightly; Hot Box's only moves when someone
+  remembers. That is how `hotbox/data/menu.json` drifted far enough that every
+  description was blank. The workflow already does the commit-if-changed
+  dance — it needs a second step, and the build's UNCLAIMED line watched after
+  the first few runs in case Square renames categories again.
 
 - **Privacy policy** for both sites. Neither has one, and both now run
   analytics and a form that collects a name, an email and a phone number.

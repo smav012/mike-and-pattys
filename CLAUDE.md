@@ -10,7 +10,10 @@ It's in git so it follows Seena between machines; local memory doesn't.
   per-location menu pages). **Read `locations/CLAUDE.md`** (brand palette,
   fonts, Square constraints, GA, DNS). Was `openings/` on
   openings.mikeandpattys.com until 2026-12-01 (`docs/DOMAIN-SWITCH.md`).
-- `site/` — the new mikeandpattys.com, not live yet. Jinja2 templates + data
+- `site/` — **the live mikeandpattys.com** (Netlify: apex A `75.2.60.5`, www
+  CNAME `mikeandpattys.netlify.app`; verified serving this build 2026-12-07).
+  It left Square Online — older notes quoting the Square apex `199.34.228.171`
+  are wrong. Jinja2 templates + data
   files; `python site/build.py` writes `site/dist/` (gitignored). Locations
   come from `locations/_menu/menu-locations.json`, so both sites share one
   source. Plan and decisions: `docs/SITE-PLAN.md` section 2.
@@ -22,6 +25,12 @@ It's in git so it follows Seena between machines; local memory doesn't.
   **Read `hotbox/CLAUDE.md`** before touching that script: Square's DOM has
   several traps there that each cost a wrong conclusion, and its first-visit
   popup must not be suppressed (it is the only route to delivery).
+  Its menu mirrors Square the same way M&P's does — `python hotbox/sync_menu.py`
+  (`--check` to preview) writes `hotbox/data/menu.json`; never hand-edit that,
+  change `hotbox/data/menu-rules.json`. Unlike M&P's it is **not** wired into
+  `.github/workflows/menu-sync.yml` yet, so it only runs when someone runs it.
+  Hot Box is a separate Square *site* (`322825820143721025`) that happens to
+  share M&P Bow's location id, which is why it needs its own script.
 - `tools/openings-redirect/` — source of `smav012/mp-openings-redirect`, which
   keeps openings.mikeandpattys.com forwarding to locations.
 - `docs/MENUS.md` — Figma "Menus" file: masters, A-frames, the local plugin,

@@ -423,6 +423,31 @@ no equivalent: its ordering page stays Toast's.
 - Who does the Square and IONOS changes on switch day (needs both logins)?
 - Does `catering@mikeandpattys.com` exist as a mailbox or alias yet?
 
+### CSS gotchas in the shared card/hero art (2026-12-05)
+
+The gift-card stack (`.gift-art` / `.gift-card` / `.gift-back` / `.gift-front`)
+is used by **both** the homepage panel and the gift-cards hero, deliberately,
+so the two stay in step. Three things cost real time there:
+
+- **An animation with `fill: both` outranks every ordinary declaration while
+  it is applied.** The gift-cards hero fans its cards on arrival; parking them
+  with `fill: both` meant the back card could never answer a hover again, so
+  the page's hover silently stopped matching the homepage's. Declare the end
+  position as the resting state and animate only *from* the closed one with
+  `fill: backwards` — it lands in the same place and leaves the cascade free.
+- **`.page-head > .wrap` is positioned and spans the full band**, so it paints
+  over absolutely-positioned hero art and swallows its hover. The cards were
+  not hoverable at all; `document.elementFromPoint()` at the middle of the
+  stack returned `.wrap`. Hero art that needs pointer events wants a
+  `z-index` above it. A hover that "feels wrong" may not be firing — check
+  `el.matches(':hover')` before tuning numbers.
+- **A fanned/rotated stack paints well outside its own box**, roughly half the
+  art's width to the left here. Centring the *box* in a stacked mobile layout
+  therefore leaves the artwork visibly off-centre and bleeding off-screen, and
+  a band with `overflow: hidden` will slice the top corner. Measure painted
+  extents (`getBoundingClientRect()` on each card) rather than trusting the
+  container, and offset by a share of the art's own width so it scales.
+
 ## Hosting reminder
 
 The monorepo must stay **public** for GitHub Pages on the free plan. Making it

@@ -1,6 +1,91 @@
 # Hot Box analytics — what exists, and how to finish it
 
-Checked against the live sites and DNS on 2026-12-04.
+Checked against the live sites and DNS on 2026-12-04. **Steps 1–4 were carried
+out on 2026-12-05 and verified from the published container — see "Where this
+actually stands" directly below, which overrides the "What is missing" and
+"Steps" sections further down wherever the two disagree.**
+
+## Where this actually stands (verified 2026-12-07)
+
+Everything below was read out of the **published** container, not out of the
+GTM UI:
+
+```
+curl -s "https://www.googletagmanager.com/gtm.js?id=GTM-NLG2FVX8"
+```
+
+That URL is public and needs no account. It is the only check that shows what
+visitors are really running, and it is how every error in this setup was
+found. `cache-control` is `private, max-age=900`, so allow ~15 minutes after a
+publish before re-reading.
+
+**"I saw no `/collect` request" is not evidence of anything.** A browser
+preview pane does not necessarily log analytics requests at all — running
+mikeandpattys.com as a control showed no collect request either, on a site
+that is definitely measuring. The reliable in-page check is
+`Object.keys(window.google_tag_manager)` and looking for the `G-` keys.
+
+**Do not verify a container by eye.** Parameter names and their values sit in
+separate positions of the same `vtp_eventSettingsTable` list, and the macro
+numbers are indices into a separate `macros` array. Three rounds of this setup
+were published with faults that all looked fine when skimmed: the measurement
+id pointed at the wrong property, a parameter's name and value were swapped,
+and `link_name` was wired to the `destination_url` macro. Bracket-match the
+`macros` and `tags` arrays and print the pairs.
+
+### What the container fires today
+
+| Tag | Event | Lands on | Parameters |
+|---|---|---|---|
+| `__gct` ×2 | pageview / Google tag | `G-8YPWVHZ04H` **and** `G-84D1MBKFME` | — |
+| `__gaawe` | `hb_link_click` | `G-8YPWVHZ04H` | `link_name`, `destination_url` ✓ |
+| `__gaawe` | `generate_lead` | `G-84D1MBKFME` | `form_name` ✓ |
+
+Both events are wired correctly and all three parameters now map to their own
+macro. Custom dimensions are registered event-scope on `G-8YPWVHZ04H`
+(`link_name` and `destination_url` since 2026-09-02 from the opening pages,
+plus `form_name` and `opening_location`) — so Hot Box inherited two of the
+three for free, which was the payoff for putting it on the M&A property.
+
+### Two things to settle
+
+**1. `G-MEJ4HMQ7WM` is no longer a firing destination.** The plan below was to
+*add* the new stream and keep the old Hot Box property collecting alongside
+it. In the published container the two Google tags carry `G-8YPWVHZ04H` and
+`G-84D1MBKFME`; `G-MEJ4HMQ7WM` survives only in container metadata, not as a
+destination. So it was replaced rather than added to.
+
+Nothing is lost — GA4 cannot merge properties either way, and everything the
+old property collected up to the switch is still sitting in it and still
+queryable. The only consequence is that it stopped *growing* on 2026-12-05.
+That may be exactly what was wanted. If the dual-destination arrangement was
+the intent, add `G-MEJ4HMQ7WM` back as a second destination on the Google tag.
+
+**2. The two events land on different streams.** `hb_link_click` goes to
+`G-8YPWVHZ04H` (the M&P www stream) and `generate_lead` to `G-84D1MBKFME` (the
+Hot Box stream). Both are streams of the *same* property, so every report and
+every custom dimension works either way and no data is missing.
+
+It matters for one thing only: separating the brands by stream. A Hot Box
+outbound click currently files under the M&P stream. If you want stream to be
+the thing that tells the brands apart, change the `hb_link_click` tag's
+measurement id override to `G-84D1MBKFME` so it matches `generate_lead`.
+
+### Telling Hot Box and M&P apart in one property
+
+This is the question the shared property raises, and there are three answers
+in increasing order of effort. **Hostname is the reliable one** — it is
+collected automatically on every event, needs no registration, and is not
+affected by the stream mismatch above.
+
+- **Filter or compare on `Hostname`** (`eathotbox.com` vs `mikeandpattys.com`).
+  In any report: add a comparison, dimension `Hostname`. This is the
+  recommendation, and it is retroactive.
+- **Filter on `Stream name`** in reports — correct for pageviews and
+  `generate_lead` today, but wrong for `hb_link_click` until item 2 is fixed.
+- **A second custom dimension** (`brand`) pushed on every event. More work,
+  more to maintain, and it earns nothing that `Hostname` does not already
+  give. Only worth it if a single host ever serves both brands.
 
 ## What is actually running (the whole M&A estate)
 
@@ -29,6 +114,9 @@ from the site to checkout. Nothing to add.
 
 ## What is missing
 
+> **Largely done as of 2026-12-05** — both event tags exist and all three
+> dimensions are registered. Read this as the rationale, not as a to-do list.
+
 Pageviews are not the same as measurement. What the Hot Box property does
 **not** have yet is the behaviour the new site already reports:
 
@@ -49,6 +137,9 @@ parameter arriving before it is registered is collected but unreportable for
 those days, so finish this before launch.
 
 ## Steps (all in the Google UI — none of this is code)
+
+> **Done 2026-12-05.** Kept for reference and for the next brand that needs
+> the same wiring. Verified state is in "Where this actually stands" above.
 
 ### 1. GTM: variables for the event parameters
 
