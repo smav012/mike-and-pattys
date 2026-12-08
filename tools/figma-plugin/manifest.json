@@ -84,6 +84,10 @@
     {
       "name": "18. LEX back: drinks baselines back on the grid",
       "command": "lexDrinksBaseline"
+    },
+    {
+      "name": "19. Egg advisory: new wording (already run)",
+      "command": "eggFix"
     }
   ]
 }

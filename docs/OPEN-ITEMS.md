@@ -1,7 +1,7 @@
 # Open items
 
 Read this first when picking up M&P work on another machine. Updated
-2026-12-07. Each line says who acts on it. Check items off here, or delete
+2026-12-08. Each line says who acts on it. Check items off here, or delete
 them, as they get done.
 
 ## Waiting on Seena (Square, domains, GA)
@@ -127,6 +127,32 @@ left is not code:
   a container with the same destination double-counts every pageview,
   silently. Either leave it, or migrate M&P to GTM in one complete change —
   both options written up in `docs/HOTBOX-GA.md`.
+
+## Figma menus (2026-12-08)
+
+Done: Hot Box A-frame rebuilt at A-frame type scale (one `menu content`
+column: pizza, lunch specials, dipping sauces + sides); HB PRINT MENU rebuilt
+from the same structure (old layout hidden as "OLD content (hidden)"); egg
+advisory reworded everywhere outside ARCHIVE (plugin #19 + direct Noto edits on
+the catering menus). Hot Box fine print keeps the meats/poultry wording,
+because the asterisks mark the Philly and the Smash Burger.
+
+Waiting on Seena:
+- **Buffalo dipping sauce** is on the A-frame and print menu, but Square has
+  no Buffalo dipping sauce. Keep or drop?
+- **Tomato Pie (10)** is on HB PRINT MENU only, not the A-frame or screens.
+  Still on the menu?
+- **Swap in the two new Figma frames?** `4433:727` (2-CL screen 5, type pass)
+  and `4434:592` (11-2 Screen 3, new styles) sit beside the live ones,
+  untouched.
+- **BOW M&P 8-11AM fine print** now wraps to two lines and sits right on the
+  bottom edge.
+- **From Rusty's email, not started:** Loaded Hash Brown add-on wording
+  differs between locations; LEX A-frame and menu need the pennant logo and
+  location image.
+- Hot Box red in the A-frame is `#E31826`, not the brand `#ee202e`.
+- The node table in `docs/MENUS.md` is stale (redesigned screen 1 is now
+  `4297:2400`).
 
 ## Ready for Claude
 

@@ -106,6 +106,14 @@ desktop: **"M&P Screen Styles"**, at
 lives at `Projects/M&A/Figma Plugins/M&P Screen Styles/` until Figma is
 pointed at the repo copy.
 
+**Keep the two copies in sync.** Figma loads the OneDrive folder, so a command
+added only there never reaches the repo (and the other machine), and vice versa:
+on 2026-12-08 the Windows copy was missing 17-18 while the repo was missing the
+egg fix. Edit the repo copy, then copy `code.js` + `manifest.json` over.
+
+**Lato (Hot Box) and Noto Sans (print, A-frame fine print) DO load through the
+MCP**, so those can be edited directly. Only Benton needs the plugin.
+
 | # | Command | Notes |
 |---|---|---|
 | 1–4 | screen styles, text fixes, print fixes, finish masters | already run |
@@ -119,6 +127,11 @@ pointed at the repo copy.
 | 12 | FHB: short prices + reflow | already run |
 | 13 | LEX: short prices + reflow | already run |
 | 14 | LEX screen 2: one type scale (30 / 24 / 18) | re-run after adding items to LEX Screen 2 |
+| 15 | LEX register + print: even text sizes | makes copies, originals untouched |
+| 16 | FHB print back: catering panel text | adds text only |
+| 17 | Modifier copy: add bacon / add egg* | see manifest |
+| 18 | LEX back: drinks baselines on the grid | see manifest |
+| 19 | Egg advisory: new wording | already run 2026-12-08; swaps the old sentence, keeps each layer's font |
 
 Command 11 re-measures loose labels, keeps each price on its title line (a
 title too long for its column fills the space left of the price and wraps),

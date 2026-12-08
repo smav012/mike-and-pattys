@@ -1423,6 +1423,40 @@ async function lexDrinksBaseline() {
     + '. Run 5 (reflow) after this if anything still looks tight.');
 }
 
+// Egg advisory: swap the old sentence for the corrected wording, keeping each
+// text layer's own font and size. Skips ARCHIVE and the catering pages.
+async function eggFix() {
+  try { await figma.saveVersionHistoryAsync('Before egg advisory fix'); } catch (e) { report.errors.push('version save: ' + e.message); }
+  const FIXES = [
+    ['Eggs can be cooked to order. Consuming raw or undercooked eggs may increase your risk in foodborne illness.',
+     'Eggs can be cooked to order and may be served raw or undercooked. Consuming raw or undercooked eggs may increase your risk of foodborne illness.'],
+    ['ptlease inform', 'please inform'],
+    ['Eggs can be cooked to order. Consuming raw or undercooked eggs  may increase your risk in foodborne illness.',
+     'Eggs can be cooked to order and may be served raw or undercooked. Consuming raw or undercooked eggs may increase your risk of foodborne illness.'],
+  ];
+  let n = 0;
+  for (const page of figma.root.children) {
+    if (SKIP_PAGES.test(page.name)) continue;
+    await page.loadAsync();
+    for (const t of page.findAllWithCriteria({ types: ['TEXT'] })) {
+      if (!FIXES.some(([from]) => t.characters.includes(from))) continue;
+      try {
+        await loadFonts(t);
+        for (const [from, to] of FIXES) {
+          let i;
+          while ((i = t.characters.indexOf(from)) >= 0) {
+            t.insertCharacters(i + from.length, to, 'BEFORE');
+            t.deleteCharacters(i, i + from.length);
+          }
+        }
+        n++;
+      } catch (e) { report.errors.push(t.id + ': ' + e.message); }
+    }
+  }
+  if (report.errors.length) console.log('egg fix errors', JSON.stringify(report.errors));
+  figma.closePlugin(`Egg advisory updated in ${n} text layer(s)` + (report.errors.length ? ` — ${report.errors.length} error(s), see console` : ''));
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline, eggFix };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));
