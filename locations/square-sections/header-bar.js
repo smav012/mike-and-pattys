@@ -191,6 +191,8 @@
     // on as a pickup location, 2026-12-03; that is a Square setting.)
   }[location.hostname] || null;
   var STRIP_H = 40;
+  var DLV_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17.5" cy="17.5" r="1.75"/></svg>';
   var CHEV = '<svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">' +
     '<path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -286,7 +288,7 @@
       '#mp-nav .strip .chev{flex-shrink:0;transition:transform .15s ease}',
       '#mp-nav .strip .where[aria-expanded=true] .chev{transform:rotate(180deg)}',
       '#mp-nav .strip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '@media(max-width:600px){#mp-nav .strip .when{display:none}#mp-nav .strip .where{font-size:13px;max-width:100%}}',
+      '@media(max-width:600px){#mp-nav .strip .when{display:none}#mp-nav .strip .where{font-size:13px;max-width:100%}#mp-nav .strip .wrap{gap:10px}}',
       // Our shop list: the site's .pickup-list (site.css), under the strip.
       '#mp-nav .strip .wrap{position:relative}',
       '#mp-nav .picks{display:none;position:absolute;left:clamp(24px,5vw,64px);top:100%;z-index:2;',
@@ -309,6 +311,19 @@
       '#mp-nav .picks .more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:4px;padding:12px;',
         'border-top:1px solid rgba(7,78,68,.2);font:900 14px/1.3 ' + COND + ';color:#074E44;text-decoration:underline;text-underline-offset:.2em}',
       '#mp-nav .picks .more:hover,#mp-nav .picks .more:focus-visible{background:rgba(7,78,68,.07)}',
+      // Delivery, offered outright (guests read the pickup default as "no
+      // delivery", 2026-12-08): a button in the strip and one in the list.
+      '#mp-nav .picks .alt{display:flex;align-items:center;gap:8px;margin-top:4px;padding:12px;border-top:1px solid rgba(7,78,68,.2)}',
+      '#mp-nav .picks .alt .more{margin:0;border:0;padding:12px}',
+      '#mp-nav .picks .dlv-go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;',
+        'background:#074E44;color:#C3E5DD;font:900 15px/1 ' + COND + '}',
+      '#mp-nav .picks .dlv-go:hover,#mp-nav .picks .dlv-go:focus-visible{background:#E3B23A;color:#074E44}',
+      '#mp-nav .picks .dlv-go:focus-visible{outline:3px solid #074E44;outline-offset:2px}',
+      '#mp-nav .strip .dlv{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:6px;',
+        'min-height:28px;padding:0 12px;border:1.5px solid #C3E5DD;color:#C3E5DD;white-space:nowrap;font:900 13px/1 ' + COND + '}',
+      '#mp-nav .strip .dlv:hover,#mp-nav .strip .dlv:focus-visible{background:#E3B23A;border-color:#E3B23A;color:#074E44}',
+      '#mp-nav .strip .dlv:focus-visible{outline:3px solid #E3B23A;outline-offset:2px}',
+      'html.mp-delivery #mp-nav .strip .dlv{display:none}',
       '@media(max-width:600px){#mp-nav .picks{left:16px;width:calc(100% - 32px)}#mp-nav .picks .pick{grid-template-columns:1fr}}',
       // First visit: Square's forced popup is hidden and our list stands in,
       // over a veil, until a shop is picked.
@@ -393,6 +408,7 @@
       '<div class="strip"><div class="wrap">' +
         '<button type="button" class="where" aria-controls="mp-picks" aria-expanded="false">' + icon('pin') + '<span class="lbl"></span>' + CHEV + '</button>' +
         '<button type="button" class="when"></button>' +
+        '<button type="button" class="dlv">' + DLV_ICON + '<span>Delivery</span></button>' +
         '<div class="picks" id="mp-picks" role="group" aria-label="Pickup location"></div>' +
       '</div></div>' +
       '<div class="wrap bar">' +
@@ -601,7 +617,8 @@
       p.innerHTML = '<p class="hd">Choose a pickup location</p>' + list.map(function (s) {
         return '<button type="button" class="pick" data-id="' + s.id + '"' + (s.url ? ' data-url="' + esc(s.url) + '"' : '') + (s.id === cur ? ' aria-current="true"' : '') + '>' +
           '<span class="n">' + esc(s.name) + '</span><span class="a">' + esc(s.street) + '</span></button>';
-      }).join('') + '<button type="button" class="more">Delivery, or a later pickup time</button>';
+      }).join('') + '<div class="alt"><button type="button" class="dlv-go">' + DLV_ICON + '<span>Get it delivered</span></button>' +
+        '<button type="button" class="more">Pick up later</button></div>';
     }
     p.classList.toggle('open', open);
     bar.querySelector('.strip .where').setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -623,6 +640,20 @@
     var b = document.querySelector('header .site-wide-fulfillment__edit');
     if (b) b.click();
   }
+  // Square's popup, straight to its Delivery tab: time view -> "Pickup at
+  // ..." -> location view -> Delivery. m-segment--delivery is Square's own
+  // stable class (the rest are regenerated per release).
+  function openSquareDelivery() {
+    openSquarePicker();
+    var t0 = Date.now();
+    (function step() {
+      var seg = document.querySelector('[role=dialog] .m-segment--delivery');
+      if (seg) { seg.click(); return; }
+      var loc = document.querySelector('[role=dialog] .fulfillment-location-button');
+      if (loc && !loc.mpClicked) { loc.mpClicked = true; loc.click(); }
+      if (Date.now() - t0 < 6000) setTimeout(step, 120);
+    })();
+  }
   function setChoosing(on) {
     choosing = on;
     var html = document.documentElement;
@@ -634,7 +665,15 @@
     if (!FULL || !bar) return;
     var sqOpen = document.querySelector('[role=dialog] .select-location-modal, [role=dialog] .modal__fixed-height');
     if (!sqOpen) sqAllowed = false;   // Square's popup has closed
-    var forced = !sqAllowed && !!document.querySelector('[role=dialog] .select-location-modal');
+    // Square's time view is open: the customer is in Square's own popup (the
+    // strip's time, or the cart's "How to get it · Edit"). Its "Pickup at ..."
+    // button leads to the location view, where pickup/delivery is switched;
+    // that is theirs, not the forced first-visit popup. Before 2026-12-08 we
+    // hid it and showed our list in a strip the cart page doesn't have, which
+    // left a blank page (reported from the cart's Edit -> switch to delivery).
+    if (document.querySelector('[role=dialog] .modal__fixed-height')) sqAllowed = true;
+    var stripShown = document.documentElement.classList.contains('mp-strip') && !/^\/s\//.test(location.pathname);
+    var forced = !sqAllowed && stripShown && !!document.querySelector('[role=dialog] .select-location-modal');
     if (forced && !choosing && setPicks(true)) setChoosing(true);
     else if (!forced && choosing) { setChoosing(false); setPicks(false); }
   }
@@ -672,6 +711,7 @@
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
     html.classList.add('mp-strip');
+    html.classList.toggle('mp-delivery', !!m && /^delivery/i.test(m[1]));
   }
   function syncReady() {
     var html = document.documentElement;
@@ -695,10 +735,12 @@
         if (b) b.click();
       });
       bar.querySelector('.strip .when').addEventListener('click', openSquarePicker);
+      bar.querySelector('.strip .dlv').addEventListener('click', openSquareDelivery);
       bar.querySelector('.picks').addEventListener('click', function (e) {
         var t = e.target.closest ? e.target.closest('button') : null;
         if (!t) return;
         if (t.classList.contains('more')) openSquarePicker();
+        else if (t.classList.contains('dlv-go')) openSquareDelivery();
         else if (t.getAttribute('data-url')) location.href = t.getAttribute('data-url');
         else if (t.getAttribute('data-id')) pickShop(t.getAttribute('data-id'));
       });
