@@ -8,7 +8,7 @@
       "items": [
         {
           "name": "Classic",
-          "desc": "Vital Farms pasture-raised fried egg and American cheese on our Flourhouse English muffin.",
+          "desc": "Vital Farms fried egg and American cheese on our house-made English muffin",
           "fave": true,
           "notes": [
             "Vegan version available"
@@ -23,7 +23,7 @@
         },
         {
           "name": "Baller",
-          "desc": "Acorn-fed Ibérico de Bellota bacon imported from Spain, Vital Farms pasture-raised fried egg and Vermont cheddar aged 24 months on our Flourhouse English muffin.",
+          "desc": "Ibérico de Bellota bacon, Vital Farms fried egg and 24-month Vermont cheddar on our house-made English muffin",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -34,7 +34,7 @@
         },
         {
           "name": "Carolina Caviar",
-          "desc": "Vital Farms pasture-raised fried egg, sausage and our housemade pimento cheese spread on our Flourhouse English muffin.",
+          "desc": "Vital Farms fried egg, sausage and pimento cheese on our house-made English muffin",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -44,8 +44,8 @@
           ]
         },
         {
-          "name": "McLustin",
-          "desc": "Vital Farms pasture-raised fried egg, bacon, American cheese, golden hash brown and sriracha ketchup on our Flourhouse English muffin.",
+          "name": "McLustin'",
+          "desc": "Vital Farms fried egg, bacon, American, golden hash brown and sriracha ketchup on our house-made English muffin",
           "at": [
             "jamaica-plain",
             "bow-market",
@@ -55,7 +55,7 @@
         },
         {
           "name": "Mission Breakfast Burrito",
-          "desc": "Vital Farms pasture-raised scrambled eggs, sharp cheddar cheese, golden hash brown, smashed avocado, pico de gallo, salsa verde, salsa roja and crema on a supersized flour tortilla",
+          "desc": "Vital Farms scrambled eggs, sharp cheddar, hash brown, avocado, pico de gallo, salsas and crema in a supersized flour tortilla",
           "fave": true,
           "notes": [
             "Vegan version available"
@@ -70,7 +70,7 @@
         },
         {
           "name": "Patz Turkey",
-          "desc": "Roasted turkey piled high with lettuce, honey mustard and house mayo on toasted Flourhouse multigrain.",
+          "desc": "Roasted turkey piled high with lettuce, honey mustard and house mayo on our toasted house-made multigrain",
           "notes": [
             "Also as a Jr."
           ],
@@ -84,7 +84,7 @@
         },
         {
           "name": "BLT",
-          "desc": "Bacon, lettuce, tomato and house mayo on our toasted Flourhouse sourdough bread",
+          "desc": "Bacon, lettuce, tomato, and house mayo on our griddled house-made sourdough bread",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -95,7 +95,7 @@
         },
         {
           "name": "Fancy",
-          "desc": "Vital Farms pasture-raised fried eggs, bacon, cheddar cheese, smashed avocado, red onions and house mayo on our toasted Flourhouse multigrain",
+          "desc": "Vital Farms fried eggs, bacon, cheddar, avocado, red onion and house mayo on toasted house-made multigrain",
           "fave": true,
           "at": [
             "jamaica-plain",
@@ -107,7 +107,7 @@
         },
         {
           "name": "Breakfast Grilled Crack",
-          "desc": "Vital Farms pasture-raised fried egg, bacon, American, cheddar, Monterey & gruyere cheese on our buttered Flourhouse sourdough",
+          "desc": "Vital Farms fried eggs, extra bacon, American, cheddar, Monterey and Gruyère on buttered house-made sourdough",
           "fave": true,
           "at": [
             "jamaica-plain",
@@ -119,7 +119,7 @@
         },
         {
           "name": "Ruby",
-          "desc": "Vital Farms pasture-raised fried egg, griddled beef pastrami, melted cheddar, Gruyère and Monterey cheese, Oh No Sauce on our Flourhouse English muffin",
+          "desc": "Vital Farms fried egg, griddled pastrami, cheddar, Monterey, Gruyère and Oh No Sauce on our house-made English muffin",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -130,7 +130,7 @@
         },
         {
           "name": "Ruby Melt",
-          "desc": "Griddled beef pastrami, sauerkraut and melted American, cheddar, Monterey and Gruyère cheeses on buttered Flourhouse sourdough. Served with a side of Oh No Sauce.",
+          "desc": "Griddled pastrami, sauerkraut, American, cheddar, Monterey and Gruyère on buttered house-made sourdough, with Oh No Sauce on the side",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -141,7 +141,7 @@
         },
         {
           "name": "Grilled Cheese",
-          "desc": "Griddled Flourhouse Sourdough bread with American and a shredded mix of Cheddar, Monterey & Gruyère cheese",
+          "desc": "American, cheddar, Monterey and Gruyère on griddled house-made sourdough",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -158,14 +158,14 @@
       "items": [
         {
           "name": "Smash Burger",
-          "desc": "2 smashed beef patties, American cheese, Phuct burger sauce on a griddled potato bun.",
+          "desc": "Two smashed beef patties, American cheese and phuct burger sauce on a griddled potato bun",
           "at": [
             "bow-market"
           ]
         },
         {
           "name": "Steak Bomb",
-          "desc": "Griddled shaved rib eye steak, griddle red onions, green peppers, mushrooms, and pepperoni drizzled with new school American cheese sauce on toasted Flourhouse Bakery sesame seed sub roll",
+          "desc": "Shaved ribeye, griddled onions, peppers, mushrooms, pepperoni and Cooper cheese sauce on a house-made sesame sub roll",
           "at": [
             "bow-market",
             "lexington"
@@ -173,7 +173,7 @@
         },
         {
           "name": "Philly Cheesesteak",
-          "desc": "Griddled shaved rib eye steak, cooper sharp cheese sauce on toasted Flourhouse Bakery, sesame seed sub roll.",
+          "desc": "Shaved ribeye and Cooper Sharp cheese sauce on our toasted house-made sesame sub roll",
           "at": [
             "bow-market",
             "lexington"
@@ -195,6 +195,7 @@
       "items": [
         {
           "name": "Chocolate Chunk Cookie",
+          "desc": "Local milled flour, butter, Vital Farms eggs, brown sugar, dark and milk chocolate, sea salt",
           "at": [
             "jamaica-plain",
             "bay-village",
@@ -205,7 +206,7 @@
         },
         {
           "name": "Loaded Hash Brown",
-          "desc": "Crispy golden hash brown topped with melted cheddar, Monterey and Gruyère cheeses, sour cream, crispy chopped bacon and fresh scallions.",
+          "desc": "Melted cheddar, Monterey and Gruyère, sour cream, bacon and scallions",
           "at": [
             "jamaica-plain",
             "bow-market",
@@ -215,20 +216,12 @@
         },
         {
           "name": "Blueberry Muffin",
-          "desc": "Local milled flour, vermont butter, maine blueberries baked with a blueberry sugar crumble topping",
+          "desc": "Local milled flour, butter, Maine blueberries, sugar crumble topping",
           "at": [
             "jamaica-plain",
             "bay-village",
             "bow-market",
             "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "Almond Bostock",
-          "desc": "Our Milk Bread dipped in almond syrup then baked topped with almond cream and almonds",
-          "at": [
-            "jamaica-plain",
             "newton"
           ]
         },
@@ -244,7 +237,7 @@
         },
         {
           "name": "Hash Brown",
-          "desc": "Our crispy, golden hash brown",
+          "desc": "Crispy, golden hash brown",
           "at": [
             "jamaica-plain",
             "bow-market",
@@ -261,17 +254,16 @@
           ]
         },
         {
-          "name": "English Muffins (vegan)",
-          "desc": "One order includes 4 English muffins",
+          "name": "Potato Chips",
           "at": [
             "lexington",
             "newton"
           ]
         },
         {
-          "name": "Potato Chips",
+          "name": "Almond Bostock",
+          "desc": "Our Milk Bread dipped in almond syrup then baked topped with almond cream and almonds",
           "at": [
-            "lexington",
             "newton"
           ]
         },
@@ -403,7 +395,6 @@
           "at": [
             "jamaica-plain",
             "bay-village",
-            "bow-market",
             "lexington",
             "newton"
           ]
@@ -416,6 +407,12 @@
         },
         {
           "name": "Iced Tea",
+          "at": [
+            "lexington"
+          ]
+        },
+        {
+          "name": "Hot Chocolate",
           "at": [
             "lexington"
           ]
@@ -471,6 +468,7 @@
           "at": [
             "jamaica-plain",
             "bay-village",
+            "bow-market",
             "lexington",
             "newton"
           ]
@@ -524,12 +522,6 @@
           "at": [
             "lexington",
             "newton"
-          ]
-        },
-        {
-          "name": "Hot Chocolate",
-          "at": [
-            "lexington"
           ]
         },
         {
