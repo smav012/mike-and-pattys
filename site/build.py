@@ -166,7 +166,9 @@ def load_content(site):
     return site
 
 
-VARIANT_WIDTHS = (400, 800)
+# 240: the 120px lineup thumbs on phones (2x). 1000: the hero sandwich on phones,
+# where it is drawn 112vw wide and 800 falls just short at 2x.
+VARIANT_WIDTHS = (240, 400, 800, 1000)
 
 
 def make_variants():
