@@ -40,7 +40,7 @@
  *     auto-confirming the single shop rather than by standing in front of it.
  *     It is never suppressed: its Delivery tab is the only way to order
  *     delivery on this site (checked live -- it opens a real address form),
- *     so the strip carries a "Pickup / Delivery" switcher that reopens it.
+ *     so the strip carries a Pickup | Delivery switch that reopens it.
  *  2. NO SEARCH HANDOFF. On M&P's Square site the search field is rendered
  *     inside the sticky bar, so hiding that bar hides search, and the button
  *     needs an un-hide / click / re-hide dance. Here the search button is
@@ -264,11 +264,14 @@
       '#hb-nav .strip .when:hover,#hb-nav .strip .when:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:.2em}',
       // The switcher. Named for both states, because it is the only route to
       // delivery once Square's first-visit popup stops appearing.
-      '#hb-nav .strip .swap{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;white-space:nowrap;',
-        'padding:6px 12px;border:1.5px solid rgb(255 255 255 / .55);',
-        'font:900 12px/1 ' + DISPLAY + ';text-transform:uppercase;letter-spacing:.06em;color:#fff}',
-      '#hb-nav .strip .swap:hover{background:' + RED + ';border-color:' + RED + '}',
-      '#hb-nav .strip :is(.when,.swap):focus-visible{outline:3px solid ' + RED + ';outline-offset:2px}',
+      // Pickup | Delivery (the site's .pickup .mode): the one in use filled,
+      // the other greyed until hovered.
+      '#hb-nav .strip .mode{margin-left:auto;display:inline-flex;flex-shrink:0;border:1px solid rgb(255 255 255 / .35)}',
+      '#hb-nav .strip .mode button{all:unset;box-sizing:border-box;cursor:pointer;min-height:26px;padding:0 11px;display:inline-flex;align-items:center;',
+        'white-space:nowrap;font:900 12px/1 ' + DISPLAY + ';text-transform:uppercase;letter-spacing:.06em;color:rgb(255 255 255 / .55)}',
+      '#hb-nav .strip .mode button:hover{color:#fff;background:rgb(255 255 255 / .1)}',
+      '#hb-nav .strip .mode button[aria-pressed=true]{background:#fff;color:' + INK + ';cursor:default}',
+      '#hb-nav .strip :is(.when,.mode button):focus-visible{outline:3px solid ' + RED + ';outline-offset:2px}',
       '@media(max-width:600px){#hb-nav .strip .when{display:none}}',
 
       // Footer waits for Square's own first paint, so it does not flash in
@@ -359,7 +362,9 @@
       '<div class="strip"><div class="wrap">' +
         '<span class="lbl"></span>' +
         '<button type="button" class="when"></button>' +
-        '<button type="button" class="swap">Pickup / Delivery</button>' +
+        '<div class="mode" role="group" aria-label="How to get it">' +
+          '<button type="button" data-mode="pickup" aria-pressed="true">Pickup</button>' +
+          '<button type="button" data-mode="delivery" aria-pressed="false">Delivery</button></div>' +
       '</div></div>' +
       '<div class="wrap bar">' +
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
@@ -398,7 +403,21 @@
     // further into the location/delivery chooser. Both are Square's own
     // controls, clicked for the customer -- nothing here reimplements them.
     bar.querySelector('.strip .when').addEventListener('click', function () { openFulfilment(false); });
-    bar.querySelector('.strip .swap').addEventListener('click', function () { openFulfilment(true); });
+    bar.querySelector('.strip .mode').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.getAttribute('aria-pressed') !== 'true') openMode(b.getAttribute('data-mode'));
+    });
+    // Arriving from the site's "Delivery" switch (?hb=delivery): open
+    // Square's delivery form once its row is there, then drop the flag.
+    if (/[?&]hb=delivery(&|$)/.test(location.search)) {
+      var q = location.search.replace(/^[?]/, '').split('&').filter(function (kv) { return kv && kv !== 'hb=delivery'; }).join('&');
+      try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+      var t1 = Date.now();
+      (function wait() {
+        if (document.querySelector('.site-wide-fulfillment__edit') || sqOpen()) openMode('delivery');
+        else if (Date.now() - t1 < 15000) setTimeout(wait, 200);
+      })();
+    }
 
     // --- outbound tracking -------------------------------------------------
     bar.addEventListener('click', function (e) {
@@ -448,6 +467,20 @@
       var b = document.querySelector('.fulfillment-location-button');
       if (b) return b.click();
       if (n++ < 20) setTimeout(step, 100);
+    })();
+  }
+
+  // Square's popup straight onto one tab: schedule -> location -> the
+  // Pickup or Delivery segment (m-segment--* is Square's own stable class).
+  // If Square's first-visit popup is already up, the segment is right there.
+  function openMode(mode) {
+    askedEver = true;
+    if (!sqOpen()) openFulfilment(true);
+    var n = 0;
+    (function step() {
+      var seg = document.querySelector('[role=dialog] .m-segment--' + mode);
+      if (seg) return seg.click();
+      if (n++ < 50) setTimeout(step, 120);
     })();
   }
 
@@ -503,6 +536,11 @@
     var when = ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
+    var dlv = !!m && /^delivery/i.test(m[1]);
+    [].forEach.call(bar.querySelectorAll('.strip .mode button'), function (b) {
+      var on = (b.getAttribute('data-mode') === 'delivery') === dlv ? 'true' : 'false';
+      if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+    });
     html.classList.add('hb-strip');
   }
 

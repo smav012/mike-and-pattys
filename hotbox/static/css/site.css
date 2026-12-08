@@ -199,6 +199,29 @@ img, svg { max-width: 100%; }
 /* #cfcdce on ink is 9.7:1 -- the footer's dim already uses it. */
 .pickup .when { color: #cfcdce; white-space: nowrap; }
 @media (max-width: 600px) { .pickup .when { display: none; } }
+/* The shop dropdown (one shop: its address, hours and directions). */
+.pickup .wrap { position: relative; }
+.pickup .shop summary { list-style: none; cursor: pointer; }
+.pickup .shop summary::-webkit-details-marker { display: none; }
+.pickup .shop .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pickup .shop .chev { flex: 0 0 10px; transition: transform .15s ease; }
+.pickup .shop[open] .chev { transform: rotate(180deg); }
+.shop-panel { position: absolute; left: var(--gutter); top: 100%; z-index: 11; width: min(26rem, calc(100% - 2 * var(--gutter)));
+  padding: 18px 20px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+.shop-panel p { margin: 0; }
+.shop-panel .n { font-weight: 900; font-size: 1rem; }
+.shop-panel .a, .shop-panel .h { margin-top: 4px; font-size: .875rem; color: var(--grey); }
+.shop-panel .go { margin-top: 14px; display: flex; align-items: center; gap: 18px; }
+.shop-panel .go a:not(.btn) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+/* Pickup | Delivery: the one in use filled, the other greyed until hovered.
+   Same as the strip header-bar.js paints on order.eathotbox.com. */
+.pickup .mode { margin-left: auto; display: inline-flex; flex-shrink: 0; border: 1px solid rgb(255 255 255 / .35); }
+.pickup .mode > * { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; white-space: nowrap;
+  font: 900 .75rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; color: rgb(255 255 255 / .55); }
+.pickup .mode .on { background: #fff; color: var(--ink); }
+.pickup .mode a:hover { color: #fff; background: rgb(255 255 255 / .1); }
+.pickup .mode a:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+@media (max-width: 600px) { .pickup .wrap { gap: 10px; flex-wrap: nowrap; } .pickup .shop { min-width: 0; } }
 .site-header a { text-decoration: none; }
 .header-mark { display: block; width: clamp(110px, 13vw, 156px); height: auto; }
 .site-nav { display: flex; align-items: center; flex-wrap: wrap;

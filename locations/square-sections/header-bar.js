@@ -315,15 +315,18 @@
       // delivery", 2026-12-08): a button in the strip and one in the list.
       '#mp-nav .picks .alt{display:flex;align-items:center;gap:8px;margin-top:4px;padding:12px;border-top:1px solid rgba(7,78,68,.2)}',
       '#mp-nav .picks .alt .more{margin:0;border:0;padding:12px}',
-      '#mp-nav .picks .dlv-go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;',
-        'background:#074E44;color:#C3E5DD;font:900 15px/1 ' + COND + '}',
-      '#mp-nav .picks .dlv-go:hover,#mp-nav .picks .dlv-go:focus-visible{background:#E3B23A;color:#074E44}',
+      '#mp-nav .picks .dlv-go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;',
+        'border:1.5px solid rgba(7,78,68,.35);color:rgba(7,78,68,.7);font:900 15px/1 ' + COND + '}',
+      '#mp-nav .picks .dlv-go:hover,#mp-nav .picks .dlv-go:focus-visible{border-color:#074E44;color:#074E44;background:rgba(7,78,68,.07)}',
       '#mp-nav .picks .dlv-go:focus-visible{outline:3px solid #074E44;outline-offset:2px}',
-      '#mp-nav .strip .dlv{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:6px;',
-        'min-height:28px;padding:0 12px;border:1.5px solid #C3E5DD;color:#C3E5DD;white-space:nowrap;font:900 13px/1 ' + COND + '}',
-      '#mp-nav .strip .dlv:hover,#mp-nav .strip .dlv:focus-visible{background:#E3B23A;border-color:#E3B23A;color:#074E44}',
-      '#mp-nav .strip .dlv:focus-visible{outline:3px solid #E3B23A;outline-offset:2px}',
-      'html.mp-delivery #mp-nav .strip .dlv{display:none}',
+      // Pickup | Delivery switch (the site's .pickup .mode, site.css): the
+      // one in use filled, the other greyed until hovered.
+      '#mp-nav .strip .mode{margin-left:auto;display:inline-flex;flex-shrink:0;border:1px solid rgba(195,229,221,.35)}',
+      '#mp-nav .strip .mode button{all:unset;box-sizing:border-box;cursor:pointer;min-height:26px;padding:0 11px;display:inline-flex;align-items:center;',
+        'white-space:nowrap;font:900 12.5px/1 ' + COND + ';color:rgba(195,229,221,.55)}',
+      '#mp-nav .strip .mode button:hover{color:#C3E5DD;background:rgba(195,229,221,.1)}',
+      '#mp-nav .strip .mode button[aria-pressed=true]{background:#C3E5DD;color:#074E44;cursor:default}',
+      '#mp-nav .strip .mode button:focus-visible{outline:3px solid #E3B23A;outline-offset:1px}',
       '@media(max-width:600px){#mp-nav .picks{left:16px;width:calc(100% - 32px)}#mp-nav .picks .pick{grid-template-columns:1fr}}',
       // First visit: Square's forced popup is hidden and our list stands in,
       // over a veil, until a shop is picked.
@@ -408,7 +411,9 @@
       '<div class="strip"><div class="wrap">' +
         '<button type="button" class="where" aria-controls="mp-picks" aria-expanded="false">' + icon('pin') + '<span class="lbl"></span>' + CHEV + '</button>' +
         '<button type="button" class="when"></button>' +
-        '<button type="button" class="dlv">' + DLV_ICON + '<span>Delivery</span></button>' +
+        '<div class="mode" role="group" aria-label="How to get it">' +
+          '<button type="button" data-mode="pickup" aria-pressed="true">Pickup</button>' +
+          '<button type="button" data-mode="delivery" aria-pressed="false">Delivery</button></div>' +
         '<div class="picks" id="mp-picks" role="group" aria-label="Pickup location"></div>' +
       '</div></div>' +
       '<div class="wrap bar">' +
@@ -617,7 +622,7 @@
       p.innerHTML = '<p class="hd">Choose a pickup location</p>' + list.map(function (s) {
         return '<button type="button" class="pick" data-id="' + s.id + '"' + (s.url ? ' data-url="' + esc(s.url) + '"' : '') + (s.id === cur ? ' aria-current="true"' : '') + '>' +
           '<span class="n">' + esc(s.name) + '</span><span class="a">' + esc(s.street) + '</span></button>';
-      }).join('') + '<div class="alt"><button type="button" class="dlv-go">' + DLV_ICON + '<span>Get it delivered</span></button>' +
+      }).join('') + '<div class="alt"><button type="button" class="dlv-go">' + DLV_ICON + '<span>Switch to delivery</span></button>' +
         '<button type="button" class="more">Pick up later</button></div>';
     }
     p.classList.toggle('open', open);
@@ -643,11 +648,12 @@
   // Square's popup, straight to its Delivery tab: time view -> "Pickup at
   // ..." -> location view -> Delivery. m-segment--delivery is Square's own
   // stable class (the rest are regenerated per release).
-  function openSquareDelivery() {
+  function openSquareDelivery() { openSquareMode('delivery'); }
+  function openSquareMode(mode) {
     openSquarePicker();
     var t0 = Date.now();
     (function step() {
-      var seg = document.querySelector('[role=dialog] .m-segment--delivery');
+      var seg = document.querySelector('[role=dialog] .m-segment--' + mode);
       if (seg) { seg.click(); return; }
       var loc = document.querySelector('[role=dialog] .fulfillment-location-button');
       if (loc && !loc.mpClicked) { loc.mpClicked = true; loc.click(); }
@@ -711,7 +717,12 @@
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
     html.classList.add('mp-strip');
-    html.classList.toggle('mp-delivery', !!m && /^delivery/i.test(m[1]));
+    var dlv = !!m && /^delivery/i.test(m[1]);
+    html.classList.toggle('mp-delivery', dlv);
+    [].forEach.call(bar.querySelectorAll('.strip .mode button'), function (b) {
+      var on = (b.getAttribute('data-mode') === 'delivery') === dlv ? 'true' : 'false';
+      if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+    });
   }
   function syncReady() {
     var html = document.documentElement;
@@ -735,7 +746,21 @@
         if (b) b.click();
       });
       bar.querySelector('.strip .when').addEventListener('click', openSquarePicker);
-      bar.querySelector('.strip .dlv').addEventListener('click', openSquareDelivery);
+      bar.querySelector('.strip .mode').addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button') : null;
+        if (b && b.getAttribute('aria-pressed') !== 'true') openSquareMode(b.getAttribute('data-mode'));
+      });
+      // Arriving from the site's "Delivery" switch (?mp=delivery): open
+      // Square's delivery form once its row is there, then drop the flag.
+      if (/[?&]mp=delivery(&|$)/.test(location.search)) {
+        var q = location.search.replace(/^\?/, '').split('&').filter(function (kv) { return kv && kv !== 'mp=delivery'; }).join('&');
+        try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+        var t1 = Date.now();
+        (function wait() {
+          if (document.querySelector('header .site-wide-fulfillment__edit') || choosing) openSquareDelivery();
+          else if (Date.now() - t1 < 15000) setTimeout(wait, 200);
+        })();
+      }
       bar.querySelector('.picks').addEventListener('click', function (e) {
         var t = e.target.closest ? e.target.closest('button') : null;
         if (!t) return;

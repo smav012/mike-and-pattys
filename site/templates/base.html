@@ -78,6 +78,13 @@
           {% for p in pickup %}<button type="button" role="listitem" data-pick="{{ p.slug }}"><span class="n">{{ p.name }}</span><span class="a">{{ p.addr1 }}</span></button>{% endfor %}
         </div>
       </details>
+      {# Pickup | Delivery. The site has no delivery state of its own, so Pickup
+         is always the one in use; Delivery opens the ordering site with Square's
+         delivery form up (?mp=delivery, handled by header-bar.js there). #}
+      <div class="mode" role="group" aria-label="How to get it">
+        <span class="on" aria-current="true">Pickup</span>
+        <a id="pickup-delivery" href="https://order.mikeandpattys.com/?mp=delivery" data-mp-link="delivery_switch">Delivery</a>
+      </div>
     </div>
   </div>
   <div class="wrap bar">
@@ -181,6 +188,12 @@
     var strong = document.createElement('strong'); strong.textContent = s.name; label.appendChild(strong);
     document.getElementById('pickup-change').textContent = 'Change';
     [].forEach.call(document.querySelectorAll('[data-order]'), function (a) { a.href = s.order_url; });
+    // Delivery runs through the Square ordering site; a shop on another
+    // system (High Street Place, Toast) gets the ordering site's default.
+    var dl = document.getElementById('pickup-delivery');
+    if (dl) dl.href = /^https:\/\/order\.mikeandpattys\.com\//.test(s.order_url)
+      ? s.order_url + (s.order_url.indexOf('?') > -1 ? '&' : '?') + 'mp=delivery'
+      : 'https://order.mikeandpattys.com/?mp=delivery';
     var when = document.getElementById('pickup-when'); when.textContent = '';
     if (s.sq) {
       var now = Math.floor(Date.now() / 1000);
