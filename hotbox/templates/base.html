@@ -89,7 +89,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <details class="shop" id="hb-shop">
         <summary class="where">
           <svg class="pin" width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 .8a5.2 5.2 0 0 0-5.2 5.2c0 3.9 5.2 9.2 5.2 9.2s5.2-5.3 5.2-9.2A5.2 5.2 0 0 0 6 .8Zm0 7.1a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z" fill="currentColor"/></svg>
-          <span class="lbl">Pickup from <strong>{{ site.address.split(',')[0] }}</strong></span>
+          <span class="lbl"><strong>Bow Market</strong></span>
           <svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         </summary>
         <div class="shop-panel">
@@ -101,12 +101,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </details>
       <span class="when">{{ site.hours_lead }}</span>
-      {# Pickup | Delivery. Delivery opens the ordering site with Square's
+      {# Delivery, offered outright: opens the ordering site with Square's
          delivery form up (?hb=delivery, handled by its header-bar.js). #}
-      <div class="mode" role="group" aria-label="How to get it">
-        <span class="on" aria-current="true">Pickup</span>
-        <a href="{{ site.order_url }}?hb=delivery" data-hb-link="delivery_switch">Delivery</a>
-      </div>
+      <a class="dlv" href="{{ site.order_url }}?hb=delivery" data-hb-link="delivery_switch">Order delivery</a>
     </div>
   </div>
   <div class="wrap bar">

@@ -69,7 +69,7 @@
   <div class="pickup">
     <div class="wrap">
       {# The whole "Pickup from …" line opens the shop list too, not just Change. #}
-      <button type="button" class="where" id="pickup-where" aria-controls="pickup-menu"><svg class="icon"><use href="#i-pin"/></svg><span id="pickup-label">Choose a pickup location</span><svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button type="button" class="where" id="pickup-where" aria-controls="pickup-menu"><svg class="icon"><use href="#i-pin"/></svg><span id="pickup-label">Choose a location</span><svg class="chev" width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1.5 5 5.5 9 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       <span class="when" id="pickup-when"></span>
       <details class="change" id="pickup-menu">
         {# No visible summary: the "Pickup from" line opens the list. #}
@@ -78,13 +78,11 @@
           {% for p in pickup %}<button type="button" role="listitem" data-pick="{{ p.slug }}"><span class="n">{{ p.name }}</span><span class="a">{{ p.addr1 }}</span></button>{% endfor %}
         </div>
       </details>
-      {# Pickup | Delivery. The site has no delivery state of its own, so Pickup
-         is always the one in use; Delivery opens the ordering site with Square's
-         delivery form up (?mp=delivery, handled by header-bar.js there). #}
-      <div class="mode" role="group" aria-label="How to get it">
-        <span class="on" aria-current="true">Pickup</span>
-        <a id="pickup-delivery" href="https://order.mikeandpattys.com/?mp=delivery" data-mp-link="delivery_switch">Delivery</a>
-      </div>
+      {# Delivery, offered outright (guests read the pickup default as "no
+         delivery"). Opens the ordering site with Square's delivery form up
+         (?mp=delivery, handled by header-bar.js there). A quiet link, not a
+         switch: nothing is being ordered here, so there is no mode to show. #}
+      <a class="dlv" id="pickup-delivery" href="https://order.mikeandpattys.com/?mp=delivery" data-mp-link="delivery_switch">Order delivery</a>
     </div>
   </div>
   <div class="wrap bar">
@@ -183,8 +181,8 @@
     var s = shop(slug); if (!s) return;
     if (remember) { try { localStorage.setItem(KEY, slug); } catch (e) {} }
     var label = document.getElementById('pickup-label');
-    label.textContent = 'Pickup from ';
     // Shop name only; addresses show in the list when it's opened.
+    label.textContent = '';
     var strong = document.createElement('strong'); strong.textContent = s.name; label.appendChild(strong);
     document.getElementById('pickup-change').textContent = 'Change';
     [].forEach.call(document.querySelectorAll('[data-order]'), function (a) { a.href = s.order_url; });

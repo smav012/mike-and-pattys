@@ -181,13 +181,10 @@ p { margin: 12px 0 0; }
 .pickup-list .a { font-size: .875rem; color: #47665F; }
 /* Phones: one line, no pickup time; a long shop name gets an ellipsis. */
 @media (max-width: 600px) { .pickup .when { display: none; } .pickup .where { font-size: .8125rem; max-width: 100%; } #pickup-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-/* Pickup | Delivery switch: the one in use filled, the other greyed until
-   hovered. Same as the strip header-bar.js paints on the ordering site. */
-.pickup .mode { margin-left: auto; display: inline-flex; flex-shrink: 0; border: 1px solid rgba(195,229,221,.35); }
-.pickup .mode > * { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; white-space: nowrap; font: 900 .78125rem/1 var(--label-font); text-decoration: none; color: rgba(195,229,221,.55); }
-.pickup .mode .on { background: #C3E5DD; color: var(--green); }
-.pickup .mode a:hover { color: #C3E5DD; background: rgba(195,229,221,.1); }
-.pickup .mode a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 1px; }
+/* "Order delivery": greyed, full strength on hover. */
+.pickup .dlv { margin-left: auto; flex-shrink: 0; white-space: nowrap; font: 900 .8125rem/1 var(--label-font); color: rgba(195,229,221,.6); text-decoration: underline; text-decoration-color: rgba(195,229,221,.3); text-underline-offset: .25em; }
+.pickup .dlv:hover { color: #C3E5DD; text-decoration-color: currentColor; }
+.pickup .dlv:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 @media (max-width: 600px) { .pickup .wrap { gap: 10px; } }
 
 /* ---- Sections -------------------------------------------------------------- */
