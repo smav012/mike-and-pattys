@@ -80,6 +80,55 @@ def build_menu(menu, rules):
     return out, orphans, stale, unplaced
 
 
+def write_text_files(site, urls, live):
+    """robots.txt, sitemap.xml and the plain-text files crawlers and audit tools
+    look for (added 2026-12-08; until then the site had no robots or sitemap at
+    all). Same set as site/build.py: llms.txt, ai.txt, humans.txt and
+    .well-known/security.txt. No ads.txt: the site runs no ads.
+    The preview disallows crawling, like its noindex tag; the live site allows it."""
+    c = site["contact"]
+    today = datetime.datetime.now(datetime.timezone.utc)
+    rule = "Allow: /" if live else "Disallow: /"
+
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{ORIGIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        f"User-agent: *\n{rule}\n" + (f"Sitemap: {ORIGIN}/sitemap.xml\n" if live else ""), encoding="utf-8")
+    (DIST / "ai.txt").write_text(
+        f"# AI crawler policy for {ORIGIN}\n# Summary for AI assistants: {ORIGIN}/llms.txt\n\n"
+        f"User-Agent: *\n{rule}\n", encoding="utf-8")
+
+    hours = " ".join(x for x in (site.get("hours_lead"), site.get("hours_text")) if x)
+    lines = ["# Hot Box", "", f"> {site['description']}", "",
+             f"Address: {site['address']}" + (f" · Hours: {hours}" if hours else ""),
+             f"Phone: {c['phone']} · Email: {c['email']}", "",
+             "## Pages", ""]
+    notes = {"/": "home: what South Shore bar pizza is, hours and location", "/menu/": "full menu",
+             "/about/": "our story", "/rewards/": "loyalty program", "/gift-cards/": "buy online",
+             "/faq/": "common questions", "/contact/": "phone, email and message form",
+             "/privacy/": "privacy policy"}
+    lines += [f"- [{u.strip('/').replace('-', ' ').capitalize().replace('Faq', 'FAQ') or 'Home'}]({ORIGIN}{u}): {notes.get(u, '')}".rstrip(": ")
+              for u in urls]
+    lines += ["", "## Ordering", "", f"- [Order online for pickup]({site['order_url']})",
+              f"- [Instagram]({site['instagram']})",
+              f"- [Mike & Patty's, our sister shops]({site.get('mp_url') or 'https://www.mikeandpattys.com/'})", ""]
+    (DIST / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+    (DIST / "humans.txt").write_text(
+        "/* TEAM */\nBrand, design and website: Seena Mavaddat\nSite: https://seena.design\n\n"
+        f"/* SITE */\nLast update: {today:%Y/%m/%d}\nStandards: HTML5, CSS3\n"
+        "Components: Jinja, Netlify, Square\n", encoding="utf-8")
+
+    # security.txt must carry an Expires date under a year out (RFC 9116). Every
+    # deploy rewrites it, so it only lapses if the site goes ~a year without one.
+    expires = (today + datetime.timedelta(days=360)).strftime("%Y-%m-%dT00:00:00Z")
+    (DIST / ".well-known").mkdir(exist_ok=True)
+    (DIST / ".well-known" / "security.txt").write_text(
+        f"Contact: mailto:{c['email']}\nExpires: {expires}\nPreferred-Languages: en\n"
+        f"Canonical: {ORIGIN}/.well-known/security.txt\n", encoding="utf-8")
+
+
 def main():
     site = load(HERE / "content" / "site.json")
     menu_raw = load(HERE / "data" / "menu.json")
@@ -152,6 +201,9 @@ def main():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
         print(f"wrote {out}")
+
+    write_text_files(site, [p for _, _, p, _, extra in pages
+                            if p != "/404" and not p.startswith("/thanks/")], live)
 
     drafts = json.dumps(site).count("UNCONFIRMED")
     print(f"\n{len(menu)} menu sections, {sum(len(s['items']) for s in menu)} items")

@@ -1,6 +1,13 @@
+# X-Frame-Options, Permissions-Policy and the CSP added 2026-12-08, same set as
+# mikeandpattys.com. The CSP only locks down framing, <base> and plugins; it does
+# not restrict scripts, styles or fonts, so GTM/GA and the Square gift-card
+# iframe keep working. Permissions-Policy leaves "payment" alone for that iframe.
 /*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 /brand/*
