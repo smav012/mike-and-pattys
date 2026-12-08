@@ -257,36 +257,36 @@
       "addr2": "Newton, MA 02458",
       "maps_google": "https://maps.app.goo.gl/CXLqW43cuu4qX229A",
       "maps_apple": "https://maps.apple/p/BkAQmVA.g6p~UW",
-      "hours_text": "8 AM – 1:30 PM",
+      "hours_text": "8 AM – 2 PM",
       "hours_lead": "Every day",
       "hours": [
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ],
         [
           480,
-          810
+          840
         ]
       ],
       "order_url": "https://order.mikeandpattys.com/?location=LCTZGX9FFMH5Y",

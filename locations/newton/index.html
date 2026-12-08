@@ -219,7 +219,7 @@ body::before {
   <h1 class="place visually-hidden">Newton</h1>
   <p class="where">
     <span class="open" id="open-now">Every day</span>
-    <span class="hours">8 AM – 1:30 PM</span>
+    <span class="hours">8 AM – 2 PM</span>
     <a class="addr" href="https://maps.app.goo.gl/CXLqW43cuu4qX229A" data-apple="https://maps.apple/p/BkAQmVA.g6p~UW" data-mp-link="directions">140R Adams Street<br>Newton, MA 02458</a>
   </p>
 
@@ -317,7 +317,7 @@ body::before {
 /* Open / closed label from Boston time. HOURS[0..6] = Sun..Sat, [open, close]
    in minutes after midnight, or null when closed. Static text stays if JS is off. */
 (function () {
-  var HOURS = [[480, 810], [480, 810], [480, 810], [480, 810], [480, 810], [480, 810], [480, 810]];
+  var HOURS = [[480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840], [480, 840]];
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function fmt(min) {
     var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'PM' : 'AM';

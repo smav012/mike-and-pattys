@@ -93,7 +93,7 @@ The domain is live (2026-12-01). Scan a proof on a real phone before printing.
 | Jamaica Plain | 388 Centre Street, Jamaica Plain, MA 02130 | Every day 8 AM – 2 PM | `order.mikeandpattys.com/?location=L90YWXKZSV29C` |
 | Somerville (Bow Market) | 5 Bow Market Way, Somerville, MA 02143 | Sun–Thu 8 AM – 9 PM, Fri–Sat 8 AM – 11 PM | `order.mikeandpattys.com/?location=L53XBTN4HEKNC` |
 | High Street Place | 100 High Street, Boston, MA 02110 | Mon–Fri 7 AM – 2 PM, Sat 9 AM – 3 PM, Sun closed | `order.toasttab.com/online/mike-and-pattys-100-high-street-usbpp` (Toast) |
-| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 1:30 PM | `order.mikeandpattys.com/?location=LCTZGX9FFMH5Y` |
+| Newton (Flourhouse) | 140R Adams Street, Newton, MA 02458 | Every day 8 AM – 2 PM | `order.mikeandpattys.com/?location=LCTZGX9FFMH5Y` |
 | Lexington | 317 Woburn Street, Lexington, MA 02420 | Every day 7 AM – 2 PM | `order.mikeandpattys.com/?location=L7YN27ECN5BZ7` |
 
 Open questions (also as TODO comments in the generated pages):
