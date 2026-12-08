@@ -44,7 +44,7 @@
         {% if loc.rewards != false %}<a class="btn btn-star" href="{{ site.links.rewards }}" data-mp-link="loyalty" data-burst><svg class="star" aria-hidden="true"><use href="#i-star"/></svg> Join Rewards</a>{% endif %}{# HSP: Toast, no Square Rewards #}
       </div>
     </div>
-    {% if loc.photo %}<img src="{{ loc.photo }}" width="720" height="540" alt="Mike &amp; Patty's {{ loc.name }} storefront" fetchpriority="high">{% endif %}
+    {% if loc.photo %}<img src="{{ loc.photo }}" srcset="{{ srcset(loc.photo) }}" sizes="(max-width: 760px) 100vw, 50vw" width="720" height="540" alt="Mike &amp; Patty's {{ loc.name }} storefront" fetchpriority="high">{% endif %}
   </div>
 </section>
 {% if loc_menu %}

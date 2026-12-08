@@ -13,8 +13,8 @@
     </div>
     {% set bay = locations | selectattr("slug", "equalto", "bay-village") | first %}
     {% if bay and bay.photo %}<figure class="about-pair">
-      <img class="about-store" src="{{ bay.photo }}" width="720" height="540" alt="The original Mike &amp; Patty's on Church Street, Bay Village">
-      <img class="about-stack" src="/img/sandos/stack-mural.webp" width="1000" height="1500" alt="A stacked breakfast sandwich in front of the pennant mural" loading="lazy">
+      <img class="about-store" src="{{ bay.photo }}" srcset="{{ srcset(bay.photo) }}" sizes="(max-width: 760px) 88vw, 44vw" width="720" height="540" alt="The original Mike &amp; Patty's on Church Street, Bay Village">
+      <img class="about-stack" src="/img/sandos/stack-mural.webp" srcset="{{ srcset('/img/sandos/stack-mural.webp') }}" sizes="(max-width: 760px) 50vw, 25vw" width="1000" height="1500" alt="A stacked breakfast sandwich in front of the pennant mural" loading="lazy">
       <figcaption class="small">The original shop, 12 Church Street</figcaption>
     </figure>{% endif %}
   </div>

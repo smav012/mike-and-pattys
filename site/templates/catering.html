@@ -1,11 +1,11 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% from "_deco.html" import stars %}
 {% block description %}Mike & Patty's catering: breakfast and lunch sandwiches for a crowd, picked up or delivered. Order 48 hours ahead.{% endblock %}
 {% block main %}
 {# Hero and shop picker follow the Square "Catering-1" draft:
    big mint type on green, the Carolina Caviar cut-out running off the edge. #}
 <section class="split-hero theme-green has-stars">
-  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true">
+  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true" width="460" height="440">
   {{ stars([("left:2%;top:12%", 18, -12, "m!"), ("left:46%;top:14%", 14, 10, "t!"), ("left:40%;bottom:14%", 22, 16, "m!")]) }}
   <div class="wrap">
     <div class="split-hero-text">
@@ -17,7 +17,7 @@
         <a class="btn" href="#catering-faq">Catering FAQ</a>
       </div>
     </div>
-    <img class="split-hero-sando" src="/img/sandos/carolina-caviar.webp" width="900" height="590" alt="" fetchpriority="high">
+    <img class="split-hero-sando" src="/img/sandos/carolina-caviar.webp" srcset="{{ srcset('/img/sandos/carolina-caviar.webp') }}" sizes="(max-width: 760px) 112vw, min(62vw, 920px)" width="900" height="590" alt="" fetchpriority="high">
   </div>
 </section>
 

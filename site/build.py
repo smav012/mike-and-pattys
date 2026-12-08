@@ -166,6 +166,49 @@ def load_content(site):
     return site
 
 
+VARIANT_WIDTHS = (400, 800)
+
+
+def make_variants():
+    """Smaller WebP copies of every photo in dist/img, for srcset (added 2026-12-08:
+    PageSpeed found the hero sandwich, 1200px wide, shown at ~400px on phones, and
+    the lineup photos, 900px wide, shown at 120px). Made at build time, not
+    committed, so a photo replaced in Pages CMS gets fresh variants on its deploy.
+    Returns {"/img/x.webp": {"size": (w, h), "widths": {400: "/img/x-400w.webp", ...}}}.
+    Without Pillow (a bare local build) it returns {} and pages fall back to the
+    single original file."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow not installed: no responsive image variants")
+        return {}
+    out = {}
+    for f in sorted((DIST / "img").rglob("*")):
+        if f.suffix.lower() not in (".webp", ".jpg", ".jpeg", ".png") or re.search(r"-\d+w$", f.stem):
+            continue
+        src = "/" + f.relative_to(DIST).as_posix()
+        with Image.open(f) as im:
+            entry = {"size": im.size, "widths": {}}
+            for w in VARIANT_WIDTHS:
+                if w >= im.width * 0.85:      # not worth a file that's barely smaller
+                    continue
+                dest = f.with_name(f"{f.stem}-{w}w.webp")
+                im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB") \
+                  .resize((w, round(im.height * w / im.width)), Image.LANCZOS) \
+                  .save(dest, "WEBP", quality=80, method=6)
+                entry["widths"][w] = "/" + dest.relative_to(DIST).as_posix()
+        out[src] = entry
+    return out
+
+
+def srcset_for(src, variants):
+    """srcset value for an /img/ path: its variants plus the original at full width."""
+    v = variants.get(src)
+    if not v or not v["widths"]:
+        return ""
+    return ", ".join([f"{u} {w}w" for w, u in sorted(v["widths"].items())] + [f"{src} {v['size'][0]}w"])
+
+
 def write_text_files(site, locations, live):
     """The plain-text files crawlers and audit tools look for (added 2026-12-08):
     llms.txt (a short summary for AI assistants, from the same data as the pages),
@@ -296,6 +339,9 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(HERE / "static", DIST)
+    variants = make_variants()
+    env.globals["srcset"] = lambda src: srcset_for(src, variants)
+    env.globals["img_size"] = lambda src: variants.get(src, {}).get("size", (None, None))
     if icons["manifest"]:
         # Android home-screen icon + name; uses the 192 and 512 PNGs (and a
         # maskable 512 if one is added).

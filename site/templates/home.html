@@ -1,11 +1,11 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% from "_deco.html" import stars, smiley, promo_sticker %}
 {% block main %}
 {# Same split hero as Catering: headline left, the Breakfast Grilled Crack
    cut-out zoomed in and cropped by the band's edges, so it stays apart from
    the line-up below. A faint star sits behind; the smiley is a badge on the sandwich. #}
 <section class="split-hero home-hero theme-green">
-  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true">
+  <img class="hero-bg hero-bg-star" src="/brand/star.svg" alt="" aria-hidden="true" width="460" height="440">
   <div class="wrap">
     <div class="split-hero-text">
       <p class="label">Meet Mike &amp; Patty's</p>
@@ -15,7 +15,7 @@
         <a class="btn" href="/locations/">Explore our locations</a>
       </div>
     </div>
-    <img class="split-hero-sando" src="/img/sandos/grilled-crack.webp" width="1200" height="715" alt="" fetchpriority="high">
+    <img class="split-hero-sando" src="/img/sandos/grilled-crack.webp" srcset="{{ srcset('/img/sandos/grilled-crack.webp') }}" sizes="(max-width: 760px) 112vw, min(60vw, 920px)" width="1200" height="715" alt="" fetchpriority="high">
   </div>
 </section>
 {# Smiley badge at the sandwich's bottom-right corner, straddling the edge into
@@ -41,7 +41,7 @@
     <div class="lineup">
       {% for img, name in lineup %}
       <figure>
-        <img src="/img/sandos/{{ img }}.webp" alt="{{ name }}" loading="lazy">
+        {% set src = "/img/sandos/" ~ img ~ ".webp" %}{% set wh = img_size(src) %}<img src="{{ src }}" srcset="{{ srcset(src) }}" sizes="(max-width: 760px) 120px, (max-width: 1100px) 45vw, 22vw"{% if wh[0] %} width="{{ wh[0] }}" height="{{ wh[1] }}"{% endif %} alt="{{ name }}" loading="lazy">
         <figcaption><h3>{% if by_name.get(name, {}).fave %}<svg class="star" aria-hidden="true"><use href="#i-star"/></svg>{% endif %}{{ name }}</h3><p>{{ by_name.get(name, {}).desc }}</p></figcaption>
       </figure>
       {% endfor %}
