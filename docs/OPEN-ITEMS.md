@@ -147,9 +147,13 @@ Waiting on Seena:
   untouched.
 - **BOW M&P 8-11AM fine print** now wraps to two lines and sits right on the
   bottom edge.
-- **From Rusty's email, not started:** Loaded Hash Brown add-on wording
-  differs between locations; LEX A-frame and menu need the pennant logo and
-  location image.
+- **Loaded Hash Brown: run plugin #20.** It sets one add-on line
+  ("add bacon 3 • add avocado 2.5 • add egg* 2 • add extra hash brown 3")
+  and the master description on every instance; FHB's two menus had "Topped
+  with..." and a forced line break. Check the FHB vertical menu and print
+  back afterwards. (Other masters still vary: some say "add bacon 3 •
+  avocado 2.5" without the second "add".)
+- **LEX:** pennant logo done (Seena); Seena is drawing a LEX icon.
 - Hot Box red in the A-frame is `#E31826`, not the brand `#ee202e`.
 - The node table in `docs/MENUS.md` is stale (redesigned screen 1 is now
   `4297:2400`).

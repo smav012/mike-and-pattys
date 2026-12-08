@@ -88,6 +88,10 @@
     {
       "name": "19. Egg advisory: new wording (already run)",
       "command": "eggFix"
+    },
+    {
+      "name": "20. Loaded Hash Brown: one wording everywhere + reflow (run this)",
+      "command": "loadedHashBrown"
     }
   ]
 }

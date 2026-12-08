@@ -132,6 +132,7 @@ MCP**, so those can be edited directly. Only Benton needs the plugin.
 | 17 | Modifier copy: add bacon / add egg* | see manifest |
 | 18 | LEX back: drinks baselines on the grid | see manifest |
 | 19 | Egg advisory: new wording | already run 2026-12-08; swaps the old sentence, keeps each layer's font |
+| 20 | Loaded Hash Brown: one wording everywhere | master add-on spacing + resets FHB's own description / line break to the master copy, then reflows |
 
 Command 11 re-measures loose labels, keeps each price on its title line (a
 title too long for its column fills the space left of the price and wraps),

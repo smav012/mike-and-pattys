@@ -1457,6 +1457,42 @@ async function eggFix() {
   figma.closePlugin(`Egg advisory updated in ${n} text layer(s)` + (report.errors.length ? ` — ${report.errors.length} error(s), see console` : ''));
 }
 
+// Loaded Hash Brown: one wording everywhere. Fixes the master's add-on
+// spacing, then puts every instance's description and add-on line back to the
+// master's copy (FHB had its own "Topped with..." text and a forced line
+// break). Keeps each layer's font and size, then reflows.
+async function loadedHashBrown() {
+  try { await figma.saveVersionHistoryAsync('Before Loaded Hash Brown copy'); } catch (e) { report.errors.push('version save: ' + e.message); }
+  const ADDONS = 'add bacon 3  •  add avocado 2.5  •  add egg* 2  •  add extra hash brown 3';
+  const comp = await figma.getNodeByIdAsync('3854:662');
+  if (!comp) return figma.closePlugin('SIDE / Loaded Hash Brown master not found');
+  const replaceAll = async (t, to) => {
+    if (!t || t.characters === to) return false;
+    await loadFonts(t);
+    const len = t.characters.length;
+    t.insertCharacters(len, to, 'BEFORE');   // new text takes the style of the old last character
+    t.deleteCharacters(0, len);
+    return true;
+  };
+  const masterTexts = comp.findAll(n => n.type === 'TEXT');
+  const mAdd = masterTexts.find(t => /^add /.test(t.characters));
+  const mDesc = masterTexts.find(t => /cheddar/i.test(t.characters));
+  let n = 0;
+  try { if (await replaceAll(mAdd, ADDONS)) n++; } catch (e) { report.errors.push('master: ' + e.message); }
+  for (const inst of await comp.getInstancesAsync()) {
+    let top = inst; while (top.parent && top.parent.type !== 'PAGE') top = top.parent;
+    if (top.parent && SKIP_PAGES.test(top.parent.name)) continue;
+    for (const t of inst.findAll(x => x.type === 'TEXT')) {
+      try {
+        if (/^add /.test(t.characters.trim())) { if (await replaceAll(t, ADDONS)) n++; }
+        else if (/cheddar/i.test(t.characters) && mDesc) { if (await replaceAll(t, mDesc.characters)) n++; }
+      } catch (e) { report.errors.push(`${top.name} ${t.id}: ${e.message}`); }
+    }
+  }
+  console.log('Loaded Hash Brown', JSON.stringify({ updated: n, errors: report.errors }));
+  await reflowText();
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline, eggFix };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline, eggFix, loadedHashBrown };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));
