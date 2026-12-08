@@ -697,7 +697,7 @@
     var row = document.querySelector('header .site-wide-fulfillment__text');
     var ps = row ? row.querySelectorAll('p') : [];
     var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
-    var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
+    var m = main.match(/^(Pickup from|Deliver(?:y)? to|Shipping to|Dine in at)\s+(.+)$/i);
     var html = document.documentElement;
     // No row: on the cart page that means no strip. Elsewhere Square drops
     // the row once the page scrolls (and re-renders it while its picker is
@@ -717,7 +717,7 @@
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
     html.classList.add('mp-strip');
-    var dlv = !!m && /^delivery/i.test(m[1]);
+    var dlv = !!m && /^deliver/i.test(m[1]);   // Square writes "Deliver to ..."
     html.classList.toggle('mp-delivery', dlv);
     [].forEach.call(bar.querySelectorAll('.strip .mode button'), function (b) {
       var on = (b.getAttribute('data-mode') === 'delivery') === dlv ? 'true' : 'false';

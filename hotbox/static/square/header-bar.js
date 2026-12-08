@@ -529,14 +529,14 @@
     var ps = row.querySelectorAll('p');
     var main = ps[0] ? ps[0].textContent.replace(/\s+/g, ' ').trim() : '';
     if (!main) return;
-    var m = main.match(/^(Pickup from|Delivery to|Shipping to|Dine in at)\s+(.+)$/i);
+    var m = main.match(/^(Pickup from|Deliver(?:y)? to|Shipping to|Dine in at)\s+(.+)$/i);
     var lbl = m ? m[1] + ' <strong>' + m[2] + '</strong>' : main;
     var el = bar.querySelector('.strip .lbl');
     if (el.innerHTML !== lbl) el.innerHTML = lbl;
     var when = ps[1] ? ps[1].textContent.replace(/\s+/g, ' ').trim() : '';
     var w = bar.querySelector('.strip .when');
     if (w.textContent !== when) w.textContent = when;
-    var dlv = !!m && /^delivery/i.test(m[1]);
+    var dlv = !!m && /^deliver/i.test(m[1]);   // Square writes "Deliver to ..."
     [].forEach.call(bar.querySelectorAll('.strip .mode button'), function (b) {
       var on = (b.getAttribute('data-mode') === 'delivery') === dlv ? 'true' : 'false';
       if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
