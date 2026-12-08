@@ -95,7 +95,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="shop-panel">
           <p class="n">Hot Box at Bow Market</p>
           <p class="a">{{ site.address }}</p>
-          <p class="h">{{ site.hours_text }}</p>
+          <ul class="h">{% for line in site.hours_text.split(" · ") %}<li>{{ line }}</li>{% endfor %}</ul>
           <p class="go"><a class="btn btn-primary" href="{{ site.order_url }}" data-hb-link="order_strip">Order pickup</a>
             <a href="{{ site.maps_url }}" target="_blank" rel="noopener" data-hb-link="directions_strip">Directions</a></p>
         </div>

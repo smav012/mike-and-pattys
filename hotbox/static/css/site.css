@@ -210,7 +210,10 @@ img, svg { max-width: 100%; }
   padding: 18px 20px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
 .shop-panel p { margin: 0; }
 .shop-panel .n { font-weight: 900; font-size: 1rem; }
-.shop-panel .a, .shop-panel .h { margin-top: 4px; font-size: .875rem; color: var(--grey); }
+.shop-panel .a { margin-top: 4px; font-size: .9375rem; color: var(--ink); }
+/* Hours one group per line, in ink: the grey run-on line was hard to read. */
+.shop-panel .h { margin: 10px 0 0; padding: 10px 0 0; list-style: none; border-top: 1px solid var(--line);
+  font-size: .9375rem; line-height: 1.55; color: var(--ink); }
 .shop-panel .go { margin-top: 14px; display: flex; align-items: center; gap: 18px; }
 .shop-panel .go a:not(.btn) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
 /* "Order delivery": greyed, full strength on hover. */
