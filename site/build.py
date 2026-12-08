@@ -166,6 +166,59 @@ def load_content(site):
     return site
 
 
+def write_text_files(site, locations, live):
+    """The plain-text files crawlers and audit tools look for (added 2026-12-08):
+    llms.txt (a short summary for AI assistants, from the same data as the pages),
+    ai.txt (AI crawler policy), humans.txt (credits) and .well-known/security.txt.
+    ads.txt is left out on purpose: the site runs no ads."""
+    c, L = site["contact"], site["links"]
+    today = _dt.datetime.now(_dt.timezone.utc)
+    lines = [f"# {site['name']}", "",
+             f"> {site.get('tagline') or 'Breakfast sandwiches in Boston since 2008'}. "
+             f"{len(locations)} shops around Boston serving breakfast sandwiches on house-made "
+             "bread, plus lunch, catering and online ordering for pickup.", "",
+             f"Phone: {c['phone']} · Email: {c['email']} · Catering: {c['catering_email']}", "",
+             "## Pages", ""]
+    for path, name, note in [("/menu/", "Menu", "breakfast sandwiches, lunch and drinks"),
+                             ("/locations/", "Locations", "addresses, hours and directions"),
+                             ("/catering/", "Catering", "order form and FAQ"),
+                             ("/wholesale/", "Wholesale", "inquiries from businesses"),
+                             ("/rewards/", "Rewards", "loyalty program"),
+                             ("/gift-cards/", "Gift cards", "buy online"),
+                             ("/about/", "About", "our story"),
+                             ("/faq/", "FAQ", "common questions"),
+                             ("/contact/", "Contact", "phone, email and message form")]:
+        lines.append(f"- [{name}]({ORIGIN}{path}): {note}")
+    lines += ["", "## Locations", ""]
+    for l in locations:
+        hours = l.get("hours_line") or l.get("hours_text") or ""
+        lines.append(f"- [{l['name']}]({ORIGIN}/locations/{l['slug']}/): {l['addr1']}, {l['addr2']}"
+                     + (f". {hours}" if hours else "") + (f". {l['phone']}" if l.get("phone") else ""))
+    lines += ["", "## Ordering", "",
+              f"- [Order online for pickup]({L['order']})",
+              f"- [Instagram]({L['instagram']})", ""]
+    (DIST / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+    # Crawling is open on the live site, closed on the preview (same as robots.txt).
+    rule = "Allow: /" if live else "Disallow: /"
+    (DIST / "ai.txt").write_text(
+        f"# AI crawler policy for {ORIGIN}\n# Summary for AI assistants: {ORIGIN}/llms.txt\n\n"
+        f"User-Agent: *\n{rule}\n", encoding="utf-8")
+
+    (DIST / "humans.txt").write_text(
+        "/* TEAM */\nBrand, design and website: Seena Mavaddat\nSite: https://seena.design\n\n"
+        f"/* SITE */\nLast update: {today:%Y/%m/%d}\nStandards: HTML5, CSS3\n"
+        "Components: Jinja, Netlify, Square\n", encoding="utf-8")
+
+    # security.txt must carry an Expires date under a year out (RFC 9116). Every
+    # deploy rewrites it, so it only lapses if the site goes ~a year without one.
+    expires = (today + _dt.timedelta(days=360)).strftime("%Y-%m-%dT00:00:00Z")
+    (DIST / ".well-known").mkdir(exist_ok=True)
+    (DIST / ".well-known" / "security.txt").write_text(
+        f"Contact: mailto:{c['email']}\nExpires: {expires}\nPreferred-Languages: en\n"
+        f"Canonical: {ORIGIN}/.well-known/security.txt\n", encoding="utf-8")
+
+
 def main():
     site = load_content(load(HERE / "data" / "site.json"))
     full_menu = load(HERE / "data" / "menu.json")
@@ -296,6 +349,7 @@ def main():
                                       + sitemap + "</urlset>\n", encoding="utf-8")
     robots = f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n" if live else "User-agent: *\nDisallow: /\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    write_text_files(site, locations, live)
     print("live build" if live else "preview build (noindex)")
 
 

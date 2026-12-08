@@ -5,6 +5,19 @@
 # name, e.g. from Pages CMS) shows up for returning visitors within a day.
 # CSS is versioned (site.css?v=…) and pages must stay fresh, so neither is listed.
 
+# Security headers on every response (added 2026-12-08 after an SEO/security
+# audit flagged them missing; Netlify already sends HSTS).
+# The CSP only locks down framing, <base> and plugins. It does not restrict
+# scripts, styles or fonts, so GA, the Square font CDN, the gift-card iframe and
+# the pickup-time fetches keep working with no list of hosts to maintain.
+# Permissions-Policy leaves "payment" alone: the Square gift-card iframe needs it.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
 /img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
@@ -16,8 +29,8 @@
 # broken-looking to notice. Found 2026-12-04, after it had been live here
 # unnoticed. Needs a JSON type explicitly.
 # (On eathotbox.com the same file also had X-Content-Type-Options: nosniff on
-# it, which makes the refusal unconditional. This site sets no nosniff at all --
-# worth adding a global one, but that is a separate change.)
+# it, which makes the refusal unconditional. This site now sends nosniff on
+# everything (the /* block above), so this type must stay correct.)
 /site.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
   Cache-Control: public, max-age=86400
