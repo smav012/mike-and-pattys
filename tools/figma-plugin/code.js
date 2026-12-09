@@ -1463,7 +1463,12 @@ async function eggFix() {
 // break). Keeps each layer's font and size, then reflows.
 async function loadedHashBrown() {
   try { await figma.saveVersionHistoryAsync('Before Loaded Hash Brown copy'); } catch (e) { report.errors.push('version save: ' + e.message); }
-  const ADDONS = 'add bacon 3  •  add avocado 2.5  •  add egg* 2  •  add extra hash brown 3';
+  // Non-breaking spaces inside each add-on so a line never wraps mid-item
+  // (e.g. "add" / "extra hash brown 3"); normal spaces around the bullets.
+  const NBSP = String.fromCharCode(0xA0);
+  const ADD_RE = /^add[ \xA0]/;
+  const ADDONS = ['add bacon 3', 'add avocado 2.5', 'add egg* 2', 'add extra hash brown 3']
+    .map(s => s.replace(/ /g, NBSP)).join('  •  ');
   const comp = await figma.getNodeByIdAsync('3854:662');
   if (!comp) return figma.closePlugin('SIDE / Loaded Hash Brown master not found');
   const replaceAll = async (t, to) => {
@@ -1475,7 +1480,7 @@ async function loadedHashBrown() {
     return true;
   };
   const masterTexts = comp.findAll(n => n.type === 'TEXT');
-  const mAdd = masterTexts.find(t => /^add /.test(t.characters));
+  const mAdd = masterTexts.find(t => ADD_RE.test(t.characters));
   const mDesc = masterTexts.find(t => /cheddar/i.test(t.characters));
   let n = 0;
   try { if (await replaceAll(mAdd, ADDONS)) n++; } catch (e) { report.errors.push('master: ' + e.message); }
@@ -1484,7 +1489,7 @@ async function loadedHashBrown() {
     if (top.parent && SKIP_PAGES.test(top.parent.name)) continue;
     for (const t of inst.findAll(x => x.type === 'TEXT')) {
       try {
-        if (/^add /.test(t.characters.trim())) { if (await replaceAll(t, ADDONS)) n++; }
+        if (ADD_RE.test(t.characters.trim())) { if (await replaceAll(t, ADDONS)) n++; }
         else if (/cheddar/i.test(t.characters) && mDesc) { if (await replaceAll(t, mDesc.characters)) n++; }
       } catch (e) { report.errors.push(`${top.name} ${t.id}: ${e.message}`); }
     }

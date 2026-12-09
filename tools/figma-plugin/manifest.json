@@ -90,7 +90,7 @@
       "command": "eggFix"
     },
     {
-      "name": "20. Loaded Hash Brown: one wording everywhere + reflow (run this)",
+      "name": "20. Loaded Hash Brown: one wording, add-ons kept on one line + reflow (run again)",
       "command": "loadedHashBrown"
     }
   ]
