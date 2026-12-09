@@ -269,6 +269,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
 /* Every icon fits the same 8 x 6.5rem box (aspect kept), so tall marks (Bay's
    lamppost) and wide ones (Logan's plane) read at a similar weight. */
 .tile-art .shop-icon { display: block; width: 6.5rem; height: 5.25rem; max-width: 100%; object-fit: contain; overflow: visible; }   /* HSP's disc runs a hair past its artboard */
+.tile-art .shop-icon--wide { width: 8rem; }   /* LEX's oval badge: same height as the others */
 /* Column so the open/closed line (or hours) sits on the card's bottom edge,
    level across a row even when names wrap to two lines. */
 .tile-text { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 20px 24px; text-align: center; }
@@ -279,6 +280,7 @@ h3 .star { font-size: .9em; margin-right: 4px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
   .tile-art { padding: 20px 12px 2px; }
   .tile-art .shop-icon { width: 4.75rem; height: 3.75rem; }
+  .tile-art .shop-icon--wide { width: 5.75rem; }
   .tile-text { padding: 14px 16px 20px; gap: 4px; }
   .tile-text h3 { font-size: 1.5rem; }
   .tile-text .muted { font-size: .8125rem; }

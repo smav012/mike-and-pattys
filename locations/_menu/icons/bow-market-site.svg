@@ -1,0 +1,34 @@
+<svg viewBox="0 0 349 258" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Bow Market tile icon for the website: the A-frame arch's legs (no lettering:
+     the tile's own label says Bow Market),
+     bunting redrawn as one pennant strand and one light strand so it reads small.
+     With lettering: icons/bow-market-simple.svg (QR centre). The original
+     A-frame art is icons/bow-market.svg. -->
+<path d="M91.9111 2.87109L42.941 36.2829C39.835 38.3982 36.6497 40.593 34.5073 43.6863C32.4555 46.6431 31.492 50.214 30.6078 53.7053C14.4544 117.151 8.63923 182.713 2.88071 247.944C14.6358 247.501 26.3909 247.057 38.146 246.614C39.9597 187.284 41.7621 127.955 43.5758 68.6257C43.6665 65.5211 43.7798 62.3596 44.8114 59.4369C45.979 56.1389 48.2574 53.3755 50.4792 50.6916C63.8327 34.5884 91.9111 2.87109 91.9111 2.87109Z" fill="currentColor"/>
+<path d="M256.548 2.88247C272.871 14.0159 289.194 25.1608 305.518 36.2943C308.624 38.4095 311.809 40.6044 313.951 43.6976C316.003 46.6544 316.967 50.2253 317.851 53.7166C334.004 117.163 339.82 182.724 345.578 247.944C333.823 247.501 322.068 247.057 310.313 246.614C308.499 187.284 306.697 127.955 304.883 68.6257C304.792 65.5211 304.679 62.3596 303.647 59.4369C302.48 56.1389 300.201 53.3755 297.98 50.6916C284.626 34.5884 256.548 2.87109 256.548 2.87109V2.88247Z" fill="currentColor"/>
+<path d="M86 12Q174 66 262 12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<path d="M88.8 14.0L108.3 24.3L87.4 40.4Z" fill="currentColor"/>
+<path d="M113.3 26.5L134.1 33.8L115.8 52.8Z" fill="currentColor"/>
+<path d="M138.0 34.9L159.7 38.7L144.7 60.4Z" fill="currentColor"/>
+<path d="M163.0 39.0L185.0 39.0L174.0 63.0Z" fill="currentColor"/>
+<path d="M188.3 38.7L210.0 34.9L203.3 60.4Z" fill="currentColor"/>
+<path d="M213.9 33.8L234.7 26.5L232.2 52.8Z" fill="currentColor"/>
+<path d="M239.7 24.3L259.2 14.0L260.6 40.4Z" fill="currentColor"/>
+<path d="M46 48Q174 124 302 48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M74.4 63.0V70.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="74.4" cy="75.0" r="6" fill="currentColor"/>
+<path d="M102.9 74.3V81.3" stroke="currentColor" stroke-width="3"/>
+<circle cx="102.9" cy="86.3" r="6" fill="currentColor"/>
+<path d="M131.3 81.8V88.8" stroke="currentColor" stroke-width="3"/>
+<circle cx="131.3" cy="93.8" r="6" fill="currentColor"/>
+<path d="M159.8 85.5V92.5" stroke="currentColor" stroke-width="3"/>
+<circle cx="159.8" cy="97.5" r="6" fill="currentColor"/>
+<path d="M188.2 85.5V92.5" stroke="currentColor" stroke-width="3"/>
+<circle cx="188.2" cy="97.5" r="6" fill="currentColor"/>
+<path d="M216.7 81.8V88.8" stroke="currentColor" stroke-width="3"/>
+<circle cx="216.7" cy="93.8" r="6" fill="currentColor"/>
+<path d="M245.1 74.3V81.3" stroke="currentColor" stroke-width="3"/>
+<circle cx="245.1" cy="86.3" r="6" fill="currentColor"/>
+<path d="M273.6 63.0V70.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="273.6" cy="75.0" r="6" fill="currentColor"/>
+</svg>

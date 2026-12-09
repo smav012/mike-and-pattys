@@ -51,7 +51,10 @@ them, as they get done.
   probably right. Say so if old `/menu` links should go somewhere else.
   (`/catering` got its own rule 2026-12-04, and the catering page now
   cross-links to wholesale.)
-- **GA admin steps:** step 6 of `docs/FLOURHOUSE-MOVE.md`.
+- **GA admin steps (step 6 of `docs/FLOURHOUSE-MOVE.md`): DONE 2026-12-09**
+  per Seena (domains, unwanted referrals, `generate_lead` key event, custom
+  definitions). Step 6.5, archiving the Flourhouse property after the move, is
+  still open.
 
 ## Hot Box (eathotbox.com) — new, 2026-12-04
 

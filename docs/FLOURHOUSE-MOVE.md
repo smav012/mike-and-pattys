@@ -127,6 +127,8 @@ Do this only after steps 1–3 are live.
 
 ### 6. Google Analytics (Seena, in GA admin)
 
+Steps 1-4 done 2026-12-09 (Seena). Step 5 waits for the move.
+
 Property G-8YPWVHZ04H (www, the locations site and the order site):
 
 1. **Admin → Data streams → Configure tag settings → Configure your domains:**

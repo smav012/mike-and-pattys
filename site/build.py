@@ -41,11 +41,28 @@ INK, MINT_FIGMA = "#074E44", "#C2E6DD"
 def shop_icon(loc):
     """The location's A-frame icon as inline SVG for a green tile: green ink
     becomes currentColor (mint), mint knockouts become Mike's Green. Mint-only
-    artwork (JP) keeps its mint as currentColor. None if the shop has no icon."""
-    f = loc.get("qr_icon") or (loc.get("icon") or {}).get("file")
+    artwork (JP) keeps its mint as currentColor. A `site_icon` (LEX's badge)
+    keeps its own colours. None if the shop has no icon."""
+    own = loc.get("site_icon")  # full-colour badge made for the site (LEX): no recolouring
+    f = own or loc.get("qr_icon") or (loc.get("icon") or {}).get("file")
     if not f:
         return None
     s = (ICONS / pathlib.Path(f).name).read_text(encoding="utf-8")
+    if not own:
+        s = _recolour(s)
+    s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
+    # Figma exports reuse ids like "stroke0_1062_3431" across files; inline on
+    # one page they collide (HSP's disc drew Bay Village's lamppost). Prefix them.
+    p = loc["slug"] + "-"
+    s = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', s)
+    s = re.sub(r'(href="#|url\(#)([^")]+)', lambda m: f"{m.group(1)}{p}{m.group(2)}", s)
+    vb = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', s)
+    wide = vb and float(vb.group(1)) / float(vb.group(2)) > 1.4  # LEX's oval: match the others' height
+    cls = "shop-icon shop-icon--wide" if wide else "shop-icon"
+    return s.replace("<svg ", f'<svg class="{cls}" aria-hidden="true" ', 1).strip()
+
+
+def _recolour(s):
     s = re.sub(r'<rect width="[\d.]+" height="[\d.]+" fill="#E5E5E5"/>\s*', "", s)
     s = re.sub(r'<rect width="3083\.64" height="4594"[^>]*/>\s*', "", s)
     if "#218E83" in s:
@@ -56,13 +73,7 @@ def shop_icon(loc):
         s = s.replace(INK, "@@INK@@").replace(MINT_FIGMA, INK).replace("@@INK@@", "currentColor")
     else:
         s = s.replace(MINT_FIGMA, "currentColor")
-    s = re.sub(r'<svg width="[\d.]+" height="[\d.]+" ', "<svg ", s, count=1)
-    # Figma exports reuse ids like "stroke0_1062_3431" across files; inline on
-    # one page they collide (HSP's disc drew Bay Village's lamppost). Prefix them.
-    p = loc["slug"] + "-"
-    s = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', s)
-    s = re.sub(r'(href="#|url\(#)([^")]+)', lambda m: f"{m.group(1)}{p}{m.group(2)}", s)
-    return s.replace("<svg ", '<svg class="shop-icon" aria-hidden="true" ', 1).strip()
+    return s
 
 
 BRAND = HERE / "static" / "brand"

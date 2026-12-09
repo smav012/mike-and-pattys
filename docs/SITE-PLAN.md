@@ -83,6 +83,14 @@ UTMs go on the printed URL itself — there is no redirect to add them later.
 
 For a QR on another surface (register, table tent) change `utm_source`
 (`register`, `table`) and keep the rest, so the campaign stays per location.
+
+Print menus (added 2026-12-09) carry a **Rewards** QR, one per location, on
+`https://www.mikeandpattys.com/rewards/?utm_source=print_menu&utm_medium=qr&utm_campaign=rewards_<location>`
+with `<location>` = `jamaica_plain`, `bay_village`, `high_street`, `bow_market`,
+`lexington`, `newton` (FHB). Layer name in Figma: `QR rewards <loc>`. Copying a
+menu frame copies its QR, so swap it for the new location's code. The FHB back
+catering QR predates this and is `catering?utm_source=fhb&utm_medium=qr`.
+
 The domain is live (2026-12-01). Scan a proof on a real phone before printing.
 
 ### Per-location data (from mikeandpattys.com/hours-and-locations, 2026-11-30)

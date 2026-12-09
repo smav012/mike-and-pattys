@@ -1498,6 +1498,79 @@ async function loadedHashBrown() {
   await reflowText();
 }
 
+// Audit 2026-12-09: prices and wording checked against Square. Text only:
+// rows were already added/removed from the MCP. Every edit keeps the
+// layer's own font and size (insert before, then delete the old text).
+async function auditFixes() {
+  try { await figma.saveVersionHistoryAsync('Before audit fixes 2026-12-09'); } catch (e) { report.errors.push('version save: ' + e.message); }
+  const swap = async (t, from, to) => {
+    let i, hit = false;
+    while ((i = t.characters.indexOf(from)) >= 0) {
+      await loadFonts(t);
+      t.insertCharacters(i + from.length, to, 'BEFORE');
+      t.deleteCharacters(i, i + from.length);
+      hit = true;
+    }
+    return hit;
+  };
+  const setAll = async (id, to) => {
+    const t = await figma.getNodeByIdAsync(id);
+    if (!t) { report.errors.push('missing ' + id); return 0; }
+    if (t.characters === to) return 0;
+    await loadFonts(t);
+    const len = t.characters.length;
+    t.insertCharacters(len, to, 'BEFORE');
+    t.deleteCharacters(0, len);
+    return 1;
+  };
+  let n = 0;
+  // 1. Everywhere: Vegan Classic is 10.5 in Square; one spelling of Coca-Cola;
+  //    Maple Cream Cold Brew (Square's name) on every surface.
+  const GLOBAL = [['Vegan version: 10 total', 'Vegan version: 10.5 total'], ['Coca Cola', 'Coca-Cola'], ['Maple Cold Brew', 'Maple Cream Cold Brew']];
+  for (const page of figma.root.children) {
+    if (SKIP_PAGES.test(page.name)) continue;
+    await page.loadAsync();
+    for (const t of page.findAllWithCriteria({ types: ['TEXT'] })) {
+      if (!GLOBAL.some(([f]) => t.characters.includes(f))) continue;
+      try { for (const [f, to] of GLOBAL) if (await swap(t, f, to)) n++; } catch (e) { report.errors.push(t.id + ': ' + e.message); }
+    }
+  }
+  // 2. Print menu drink subtitles (JMP, BAY, BOW) and FHB tea rows.
+  const SET = [
+    ['I4502:1348;4278:2735', 'Coca-Cola, Diet Coke, Sprite'],          // JMP soda
+    ['I4502:1787;4278:2735', 'Coca-Cola, Diet Coke'],                  // BAY soda
+    ['I4502:1789;4278:2808', 'Orange, Strawberry Apple, Grape Apple'], // BAY juice
+    ['I4502:2733;4278:2735', 'Coca-Cola, Diet Coke, Sprite'],          // BOW soda
+    ['I4502:2734;4278:2767', 'Lemon, Orange, Blood Orange'],           // BOW San Pellegrino
+    ['I4502:2735;4278:2808', 'Orange, Strawberry Apple, Grape Apple'], // BOW juice
+    ['I4239:10615;3851:7135', '3.5'],                                  // FHB print hot tea
+    ['3795:5190', '3.5'],                                              // FHB screen tea
+    ['I4515:478;3851:7134', 'Patty Mint Tea Latte'], ['I4515:478;3851:7135', '5.5'],  // FHB print, new row
+    ['I4515:481;3851:7134', 'Iced Chai Latte'], ['I4515:481;3851:7135', '4.5'],       // FHB print, new row
+    ['4239:11203', '7-Grain Half Loaf'],                               // FHB print back
+    ['3795:5130', '7-Grain Half Loaf'],                                // FHB screen
+    ['2919:2155', 'Patz Turkey'], ['2919:2198', 'BLT'],               // Logan: no egg, no asterisk
+    ['I4198:547;853:5928', 'Vital Farms scrambled eggs, sharp cheddar, hash brown, avocado, pico de gallo, salsas and crema in a supersized flour tortilla'], // LEX register
+  ];
+  for (const [id, to] of SET) { try { n += await setAll(id, to); } catch (e) { report.errors.push(id + ': ' + e.message); } }
+  // 3. Logan typos.
+  const LOGAN = [['Monteray & gruyere', 'Monterey & Gruyère'], ['Honey Mustard dressings', 'Honey Mustard dressing'], ['Flourhouse english muffin', 'Flourhouse English muffin']];
+  const logan = await figma.getNodeByIdAsync('2895:4022');
+  if (logan) for (const t of logan.findAll(x => x.type === 'TEXT')) {
+    try { for (const [f, to] of LOGAN) if (await swap(t, f, to)) n++; } catch (e) { report.errors.push(t.id + ': ' + e.message); }
+  }
+  // 4. LEX bottled water is 3 in Square (print back, screen 2, register).
+  for (const id of ['1893:448', '4097:6657', '4198:375']) {
+    const f = await figma.getNodeByIdAsync(id); if (!f) continue;
+    for (const inst of f.findAll(x => x.type === 'INSTANCE' && /Bottled Water/.test(x.name))) {
+      const p = inst.findOne(x => x.type === 'TEXT' && x.characters.trim() === '2.5');
+      if (p) { try { n += await setAll(p.id, '3'); } catch (e) { report.errors.push(p.id + ': ' + e.message); } }
+    }
+  }
+  console.log('Audit fixes', JSON.stringify({ updated: n, errors: report.errors }));
+  await reflowText();
+}
+
 const command = figma.command || 'apply';
-const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline, eggFix, loadedHashBrown };
+const commands = { apply: run, textFixes, fixPrint, finishPrint, reflow: reflowText, drinksSides, bowLex, badgeTidy, copyAudit, avocadoPrice, aframeFlow, fhbTidy, lexTidy, lexScreen2Type, lexEvenType, fhbCateringText, modifierCopy, lexDrinksBaseline, eggFix, loadedHashBrown, auditFixes };
 (commands[command] || run)().catch(e => figma.closePlugin('Failed: ' + e.message));

@@ -92,6 +92,10 @@
     {
       "name": "20. Loaded Hash Brown: one wording, add-ons kept on one line + reflow (run again)",
       "command": "loadedHashBrown"
+    },
+    {
+      "name": "21. Audit fixes 2026-12-09: prices + wording vs Square, then reflow (run this)",
+      "command": "auditFixes"
     }
   ]
 }

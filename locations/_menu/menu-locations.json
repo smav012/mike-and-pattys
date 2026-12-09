@@ -195,7 +195,8 @@
         "file": "icons/hotbox.svg",
         "label": "Hotbox"
       },
-      "qr_icon": "icons/bow-market.svg",
+      "qr_icon": "icons/bow-market-simple.svg",
+      "site_icon": "icons/bow-market-site.svg",
       "hours_extra": [
         "Hot Box menu from 11 AM",
         "Mon–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM"
@@ -247,8 +248,9 @@
       ],
       "order_url": "https://order.mikeandpattys.com/?location=L7YN27ECN5BZ7",
       "icon": null,
-      "todo": "No Lexington icon yet (the A-frame still carries BOW's as a placeholder). Add icons/lexington.svg + box when it's drawn.",
-      "phone": "(781) 698-2907"
+      "todo": "The site tile uses icons/lexington.svg (LEX_Icon 1_dark, 2026-12-09). The A-frame still carries BOW's as a placeholder: add an icon + box here when it gets one.",
+      "phone": "(781) 698-2907",
+      "site_icon": "icons/lexington.svg"
     },
     {
       "slug": "newton",
