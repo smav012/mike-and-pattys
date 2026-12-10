@@ -246,6 +246,17 @@
           ]
         },
         {
+          "name": "English Muffins (vegan)",
+          "desc": "One order includes 4 English muffins",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
           "name": "Milk Bread Cinnamon Roll",
           "desc": "Cinnamon brown sugar and cream cheese frosting",
           "at": [
