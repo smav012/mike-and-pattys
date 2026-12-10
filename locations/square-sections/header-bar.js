@@ -642,8 +642,26 @@
     setChoosing(false);
     setPicks(false);
     if (wasChoosing) return;          // Square's popup is already open behind ours
-    var b = document.querySelector('header .site-wide-fulfillment__edit');
-    if (b) b.click();
+    clickSquareEdit();
+  }
+  // Square's "change pickup" button, which opens its popup. On phones Square
+  // only renders its header row while the page is scrolled to the very top
+  // (checked live 2026-12-10: gone at scrollY 100+, back at 0), so after any
+  // scroll the strip's Pickup | Delivery switch had nothing to click. When
+  // it's missing: jump to the top, wait for Vue to mount it, click, and put
+  // the scroll back. The popup is its own dialog and stays open.
+  function clickSquareEdit() {
+    var sel = 'header .site-wide-fulfillment__edit';
+    var b = document.querySelector(sel);
+    if (b) { b.click(); return; }
+    var y = window.scrollY, t0 = Date.now();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    (function wait() {
+      var b2 = document.querySelector(sel);
+      if (b2) { b2.click(); window.scrollTo({ top: y, behavior: 'instant' }); return; }
+      if (Date.now() - t0 < 2000) setTimeout(wait, 40);
+      else window.scrollTo({ top: y, behavior: 'instant' });
+    })();
   }
   // Square's popup, straight to its Delivery tab: time view -> "Pickup at
   // ..." -> location view -> Delivery. m-segment--delivery is Square's own
@@ -742,8 +760,7 @@
       bar.querySelector('.strip .where').addEventListener('click', function () {
         if (choosing) return;
         if (setPicks(!picksOpen())) return;
-        var b = document.querySelector('header .site-wide-fulfillment__edit');
-        if (b) b.click();
+        clickSquareEdit();
       });
       bar.querySelector('.strip .when').addEventListener('click', openSquarePicker);
       bar.querySelector('.strip .mode').addEventListener('click', function (e) {

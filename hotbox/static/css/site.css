@@ -122,13 +122,13 @@ img, svg { max-width: 100%; }
 /* Flame edge on the red bands, matching the menus and A-frames: the edge is
    the deep flame red #9b2500 at full strength, the band's red licks into it.
    Type stays clear of it -- the band's padding is taller than the strip.
-   flames-edge.svg is a seamless repeat-x tile (1482x270, cut where the flame
+   flames-edge.svg is a repeat-x tile of 8 flame periods (11856x270, cut where the flame
    pattern repeats, not stretched). Bottom edge is the same tile flipped. */
 .theme-red { position: relative; isolation: isolate; }
 .theme-red::before, .theme-red::after {
   content: ""; position: absolute; left: 0; right: 0; z-index: -1;
   height: clamp(40px, 5.5vw, 76px); pointer-events: none;
-  background: url(/brand/flames-edge.svg?v=2) repeat-x 0 0 / auto 100%; }
+  background: url(/brand/flames-edge.svg?v=4) repeat-x 0 0 / auto 100%; }
 .theme-red::before { top: 0; }
 .theme-red::after { bottom: 0; transform: scaleY(-1); background-position: 50% 0; }
 /* The pink heroes (home .hero, every .page-head) get the same edge along the
@@ -139,7 +139,7 @@ img, svg { max-width: 100%; }
 .hero::before, .page-head::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1;
   height: clamp(40px, 5.5vw, 76px); pointer-events: none; opacity: .1;
-  background: url(/brand/flames-edge-red.svg?v=1) repeat-x 0 0 / auto 100%; }
+  background: url(/brand/flames-edge-red.svg?v=3) repeat-x 0 0 / auto 100%; }
 .theme-ink p, .theme-ink li, .theme-ink dd { color: #fff; }
 
 .theme-pink { background: var(--pink); --bg: var(--pink); --fg: var(--ink);
