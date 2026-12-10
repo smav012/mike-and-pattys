@@ -97,7 +97,7 @@
   var SQ_DLG = '[role=dialog]:has(.select-location-modal,.modal__fixed-height,.fulfillment-modal__header)';
 
   // Brand palette (hotbox/static/css/site.css :root).
-  var RED = '#ee202e', INK = '#231f20', PAPER = '#fdedeb';
+  var RED = '#ee202e', INK = '#231f20', PAPER = '#fce2e0';
   var FOOT_DIM = '#cfcdce', FOOT_LINK = '#e6e4e5', FOOT_LEGAL = '#b9b7b8';
 
   // CONTRAST, measured against Hot Box red:

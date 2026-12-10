@@ -13,10 +13,10 @@
    COLOUR RULES, measured 2026-12-04 against the brand sheet. Read these before
    painting anything; two of the four brand colours cannot carry text.
 
-     Red     #ee202e   on paper 3.79:1   display type only, never body copy
-     Pink    #fac3c1   fills and bands only — 1.1:1 on paper
-     Grey    #67686b   on paper 4.72:1   fine print, captions
-     Black   #231f20   on paper 14.2:1   all body copy
+     Red     #ee202e   on paper 3.50:1   display type only, never body copy
+     Pink    #fac3c1   fills and bands only — 1.25:1 on paper
+     Grey    #67686b   on paper 4.54:1   fine print, captions
+     Black   #231f20   on paper 13.3:1   all body copy
      White   #ffffff   on Red  4.30:1    UNDER AA — large text only
 
    So: WHITE ON RED IS NOT BODY COPY. A red band carries a headline and a
@@ -29,7 +29,7 @@
   --pink: #fac3c1;
   --grey: #67686b;
   --ink: #231f20;
-  --paper: #fdedeb;          /* the page field: Pink at ~18%, never plain white */
+  --paper: #fce2e0;          /* the page field: Pink at ~45%, never plain white (was #fdedeb, 2026-12-10) */
 
   --display: "Lato", "Helvetica Neue", Arial, sans-serif;
   --body: "Lato", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -118,6 +118,28 @@ img, svg { max-width: 100%; }
    it is 12px anyway. On red it goes white. Pink stays a fill, not a type
    colour -- the same rule as "OG Green can never carry text" on M&P. */
 .theme-red .label { color: #fff; }
+
+/* Flame edge on the red bands, matching the menus and A-frames: the edge is
+   the deep flame red #9b2500 at full strength, the band's red licks into it.
+   Type stays clear of it -- the band's padding is taller than the strip.
+   flames-edge.svg is a seamless repeat-x tile (1482x270, cut where the flame
+   pattern repeats, not stretched). Bottom edge is the same tile flipped. */
+.theme-red { position: relative; isolation: isolate; }
+.theme-red::before, .theme-red::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: -1;
+  height: clamp(40px, 5.5vw, 76px); pointer-events: none;
+  background: url(/brand/flames-edge.svg?v=2) repeat-x 0 0 / auto 100%; }
+.theme-red::before { top: 0; }
+.theme-red::after { bottom: 0; transform: scaleY(-1); background-position: 50% 0; }
+/* The pink heroes (home .hero, every .page-head) get the same edge along the
+   top, under the nav, in the brand red at 10% -- the menu-screen treatment, a
+   texture on the paper rather than a border. Red text never sits on it: both
+   pad their tops more than the strip is tall. */
+.hero, .page-head { position: relative; isolation: isolate; }
+.hero::before, .page-head::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -1;
+  height: clamp(40px, 5.5vw, 76px); pointer-events: none; opacity: .1;
+  background: url(/brand/flames-edge-red.svg?v=1) repeat-x 0 0 / auto 100%; }
 .theme-ink p, .theme-ink li, .theme-ink dd { color: #fff; }
 
 .theme-pink { background: var(--pink); --bg: var(--pink); --fg: var(--ink);
@@ -591,3 +613,11 @@ img, svg { max-width: 100%; }
 /* About gives the photo the larger share of the row -- it is the only picture
    on the page and at 360px it was a stamp next to three paragraphs. */
 @media (min-width: 861px) { .about-grid { grid-template-columns: 0.85fr 1.15fr; } }
+
+/* Contact page head: the match hand (its cuff carries the shop's number).
+   Red line art on paper, decoration only. Off on phones, where it would sit
+   on the lead text. */
+.page-head.has-hand .wrap { position: relative; }
+.head-hand { position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(6deg);
+  width: clamp(120px, 13vw, 190px); height: auto; pointer-events: none; }
+@media (max-width: 720px) { .head-hand { display: none; } }
