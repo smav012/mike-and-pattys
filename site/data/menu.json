@@ -194,6 +194,17 @@
       "title": "Sides & Pastries",
       "items": [
         {
+          "name": "English Muffins pack x4",
+          "desc": "One order includes 4 English muffins",
+          "at": [
+            "jamaica-plain",
+            "bay-village",
+            "bow-market",
+            "lexington",
+            "newton"
+          ]
+        },
+        {
           "name": "Chocolate Chunk Cookie",
           "desc": "Local milled flour, butter, Vital Farms eggs, brown sugar, dark and milk chocolate, sea salt",
           "at": [
@@ -240,17 +251,6 @@
           "desc": "Crispy, golden hash brown",
           "at": [
             "jamaica-plain",
-            "bow-market",
-            "lexington",
-            "newton"
-          ]
-        },
-        {
-          "name": "English Muffins (vegan)",
-          "desc": "One order includes 4 English muffins",
-          "at": [
-            "jamaica-plain",
-            "bay-village",
             "bow-market",
             "lexington",
             "newton"
