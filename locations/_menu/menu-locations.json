@@ -198,13 +198,13 @@
       "qr_icon": "icons/bow-market-simple.svg",
       "site_icon": "icons/bow-market-site.svg",
       "hours_extra": [
-        "Hot Box menu from 11 AM",
-        "Mon–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM"
+        "Hot Box menu from 11 AM (closed Mon & Tue)",
+        "Wed–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM"
       ],
       "partner_order": {
         "label": "Hot Box menu",
         "note": "Bar pizza, subs & burgers at Bow Market",
-        "url": "https://order.eathotbox.com/?location=L53XBTN4HEKNC"
+        "url": "https://www.eathotbox.com/menu/"
       }
     },
     {

@@ -55,7 +55,7 @@
     },
     {
       "q": "What are your hours?",
-      "a": "Mon–Thu 11 AM–2 PM and 5–9 PM, Fri–Sat 11 AM–10 PM, Sun 11 AM–8 PM. Mike & Patty's has the same counter in the morning. Ordering shows the live pickup window."
+      "a": "Wed–Thu 11 AM–2 PM and 5–9 PM, Fri–Sat 11 AM–10 PM, Sun 11 AM–8 PM. Closed Monday and Tuesday for now. Mike & Patty's has the same counter in the morning. Ordering shows the live pickup window."
     },
     {
       "q": "What is South Shore bar pizza?",
@@ -109,8 +109,8 @@
       }
     ]
   },
-  "hours_lead": "Open daily",
-  "hours_text": "Mon–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM",
+  "hours_lead": "Closed Mon & Tue",
+  "hours_text": "Wed–Thu 11 AM–2 PM & 5–9 PM · Fri–Sat 11 AM–10 PM · Sun 11 AM–8 PM",
   "contact": {
     "email": "hello@mabrands.co",
     "email_alt": "hello@eathotbox.com",

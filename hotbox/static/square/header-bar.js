@@ -739,7 +739,7 @@
               // HOURS ARE DUPLICATED from hotbox/content/site.json (hours_lead and
               // hours_text). This file is plain JS served to Square and cannot read
               // that file, so the two must be changed together.
-              'Open daily<br>Mon\u2013Thu 11 AM\u20132 PM &amp; 5\u20139 PM \u00b7 Fri\u2013Sat 11 AM\u201310 PM \u00b7 Sun 11 AM\u20138 PM<br>' +
+              'Closed Mon &amp; Tue<br>Wed\u2013Thu 11 AM\u20132 PM &amp; 5\u20139 PM \u00b7 Fri\u2013Sat 11 AM\u201310 PM \u00b7 Sun 11 AM\u20138 PM<br>' +
               '<a href="tel:+16172849600">(617) 284-9600</a></p>' +
           '</div>' +
           '<nav aria-label="Footer">' + nav + '</nav>' +
