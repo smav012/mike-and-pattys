@@ -98,9 +98,20 @@ left is not code:
   `/product/*` or `/shop/*`** -- those are the live ordering site our bar
   dresses. A deleted Square page serves a bare 404 that runs no custom header
   code, so the bar will not be there to soften it.
-- **GA admin, Hot Box:** mark `generate_lead` as a key event, and add the
-  internal-traffic exclusion for IP `98.110.34.22` (Seena's own visits are in
-  the numbers today). Both in `docs/HOTBOX-GA.md`.
+- **GA audit, done 2026-12-16** (property 552418414):
+  - Hot Box double counting fixed: GTM-NLG2FVX8 v7 pauses "Google tag — M&P
+    property" (G-8YPWVHZ04H) and points `hb_link_click` at G-84D1MBKFME. The
+    Hot Box sites now report to the Hot Box stream only.
+  - Hot Box stream: "page changes based on browser history" off (Square's
+    `?location=` rewrite was adding a page_view per load).
+  - Internal traffic: rule "Seena" (98.110.34.22/32) on both streams, and the
+    Internal Traffic data filter is Active. Update the rule if that IP changes.
+  - `order_click` is a key event; `form_location` is a custom dimension; event
+    data retention is 14 months.
+  - Still open: order.eathotbox.com shows 459 add_to_cart but 2 purchases in
+    28 days (Nov 18-Dec 15). Compare with Square's Hot Box online orders; if
+    far higher, checkout isn't reaching GA. Same check for
+    mike-pattys-bow-market.square.site ($0 tracked).
 - **Optional polish on Square's popup:** it still shows "Find the nearest
   store", a zip field and a "+100 miles" radius for a one-shop business. They
   could be hidden the same way the fulfilment block is -- clipped, not
