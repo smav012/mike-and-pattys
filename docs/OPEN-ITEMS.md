@@ -175,7 +175,7 @@ Waiting on Seena:
 ## Ready for Claude
 
 - **Wire `hotbox/sync_menu.py` into `.github/workflows/menu-sync.yml`.** M&P's
-  menu re-syncs from Square nightly; Hot Box's only moves when someone
+  menu re-syncs from Square weekly (Mondays); Hot Box's only moves when someone
   remembers. That is how `hotbox/data/menu.json` drifted far enough that every
   description was blank. The workflow already does the commit-if-changed
   dance — it needs a second step, and the build's UNCLAIMED line watched after

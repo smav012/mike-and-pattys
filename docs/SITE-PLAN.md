@@ -281,7 +281,7 @@ own tag stays on the ordering site.
 - **Menu:** items and descriptions only, **no prices** on the site; prices
   live in Square ordering. Per-location differences still noted.
 - **Menu syncs itself (2026-12-01):** Seena doesn't edit the menu, so the site
-  reads it from live Square ordering every night (`site/sync_menu.py`,
+  reads it from live Square ordering every Monday (`site/sync_menu.py`,
   `.github/workflows/menu-sync.yml`). Whatever is visible in online ordering
   appears on the site the next morning. The main /menu/ shows the shared core
   (items at 3+ of the 5 Square shops, `core_min_shops`); each location page

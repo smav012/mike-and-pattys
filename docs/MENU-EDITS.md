@@ -17,7 +17,7 @@ menus, A frames". Those do **not** share a source today:
 | Surface | Source of truth |
 |---|---|
 | Print menus, screens, A-frames | Figma masters |
-| mikeandpattys.com menu page | **Square** — `site/data/menu.json` is regenerated from the live Square menu nightly |
+| mikeandpattys.com menu page | **Square** — `site/data/menu.json` is regenerated from the live Square menu weekly (Mondays) |
 | Online ordering | **Square** |
 | Toast (High Street Place) | **Toast** — its own list, `site/data/toast-hsp.txt` |
 | Third-party apps | Each platform's own dashboard |
@@ -183,7 +183,7 @@ after. If it is not used, it is one edit per master and every menu follows.
 
 `DRINK / Bottled Water` already exists as a master at **2.5**, so adding it to
 the Bay menu is placing an instance, not authoring an item. Still worth
-confirming Bay charges 2.5 — the nightly Square sync does not carry prices, so
+confirming Bay charges 2.5 — the weekly Square sync does not carry prices, so
 the repo cannot answer it.
 
 ## 3b. Hot Box A-frame QR — DONE 2026-12-04
