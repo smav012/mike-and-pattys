@@ -4,6 +4,57 @@ Read this first when picking up M&P work on another machine. Updated
 2026-12-08. Each line says who acts on it. Check items off here, or delete
 them, as they get done.
 
+## Netlify ran out of credits and took all three sites down (2026-12-19)
+
+**What happened.** Every Netlify-served site returned `503 usage_exceeded`
+for part of the day — www.mikeandpattys.com, www.eathotbox.com and
+www.flourhousebakery.com (the last two are a domain alias and a second site on
+the same account, which is why they went together). Seena added credits and
+all three came back. Nothing was wrong with the code, the build or DNS.
+
+**What still worked, and this is the part worth remembering:**
+order.mikeandpattys.com is Square-hosted and locations./openings. are on
+GitHub Pages, so online ordering and every printed QR poster kept working
+through the outage. Only the marketing site, the www menus, gift cards and the
+forms were dark. A Netlify outage is not a trading outage.
+
+**Where the credits went.** Production deploys, overwhelmingly:
+
+| | credits | share |
+|---|---|---|
+| Production deploys (53) | 795 | 79% |
+| Bandwidth | 138.2 | 14% |
+| Web requests (377,657) | 75.5 | 7% |
+| Compute | <1 | — |
+
+About 15 credits a deploy. Traffic is not the problem and neither is page
+weight — 377k requests cost less than a tenth of the bill.
+
+**The cause is push cadence, not automation.** The nightly menu sync was the
+obvious suspect and it was wrong: only 7 of the 79 deploy-triggering commits
+in the 30 days before the outage came from it. The rest were ordinary
+development pushes. A push deploys once however many commits it carries, so
+three pushes in an afternoon is three builds where one would have done.
+
+**So: batch pushes.** Commit as often as is useful, push once when a piece of
+work is finished. This is the whole fix and it costs nothing. The `ignore`
+rules in `netlify.toml` and `hotbox/netlify.toml` are already correct — a
+docs-only commit rebuilds neither site.
+
+Already done: the menu sync moved from nightly to **weekly** (Mondays 4:15 AM,
+`.github/workflows/menu-sync.yml`) for the same reason.
+
+Still to do:
+
+- **Set a Netlify usage alert** (Team settings → Usage/Billing → notifications),
+  around 75%. The sites went dark silently and were found by chance; an alert
+  turns the next one into a warning instead of an outage.
+- **Check whether a skipped build is billed a deploy credit.** The ignore
+  rules stop the *build*, but it is unclear whether Netlify still charges for
+  starting one. If it does, the fix is different and bigger than push
+  batching. The deploy list on the usage page shows which deploys were
+  skipped.
+
 ## Waiting on Seena (Square, domains, GA)
 
 - **GA: start with `docs/GA-REPORTS.md`** (2026-12-07). In order: the Hot Box
