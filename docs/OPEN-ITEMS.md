@@ -42,13 +42,15 @@ rules in `netlify.toml` and `hotbox/netlify.toml` are already correct — a
 docs-only commit rebuilds neither site.
 
 Already done: the menu sync moved from nightly to **weekly** (Mondays 4:15 AM,
-`.github/workflows/menu-sync.yml`) for the same reason.
+`.github/workflows/menu-sync.yml`) for the same reason, and Seena added a
+**credit buffer** on 2026-12-19 so the account no longer runs to zero.
 
 Still to do:
 
 - **Set a Netlify usage alert** (Team settings → Usage/Billing → notifications),
-  around 75%. The sites went dark silently and were found by chance; an alert
-  turns the next one into a warning instead of an outage.
+  around 75%. The buffer means the next lapse is unlikely, but it is still
+  silent — nothing tells you the buffer is being eaten until it is gone. The
+  alert is what makes it visible, so it is still worth the two minutes.
 - **Check whether a skipped build is billed a deploy credit.** The ignore
   rules stop the *build*, but it is unclear whether Netlify still charges for
   starting one. If it does, the fix is different and bigger than push
