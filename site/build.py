@@ -160,6 +160,20 @@ def load_content(site):
                           if gp.get("show") and ends and ends >= _dt.date.today().isoformat()
                           else None)
 
+    # Holiday hours band. Same two-stage retirement as the promo above: the
+    # build leaves it out once 'ends' has passed, and the page drops it in the
+    # browser too. Days that have already gone by are dropped client-side, by
+    # the per-day date -- the build cannot do that, because the HTML it writes
+    # may be served for weeks.
+    hn = c.get("holiday-hours", {}).get("notice", {})
+    hends = str(hn.get("ends", "")).strip()
+    days = [d for d in hn.get("days", []) if d.get("when") and d.get("what")]
+    site["holiday_notice"] = ({"heading": hn.get("heading") or "Holiday hours",
+                               "ends": hends, "days": days}
+                              if hn.get("show") and hends and days
+                              and hends >= _dt.date.today().isoformat()
+                              else None)
+
     r = c.get("rewards", {})
     site["rewards"] = {"title": r.get("title", ""), "lead": r.get("lead", ""), "fine": r.get("fine_print", ""),
                        "perks": [[p["title"], p["text"]] for p in r.get("perks", [])]}

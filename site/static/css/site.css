@@ -937,3 +937,56 @@ h3 .star { font-size: .9em; margin-right: 4px; }
     .gc-head .gift-art:hover .gift-front::after { animation: mp-shine .9s ease .05s 1 both; }
   }
 }
+
+/* ---- Holiday hours band ----
+   Mustard on Mike's Green type: 4.90:1, the only brand pair that carries small
+   text, which is why the notice is this colour rather than OG Green. It sits in
+   the page flow under the hero and above the shop tiles -- not pinned to the
+   top, because the sticky header already has the pickup strip above the nav and
+   a third bar is a lot of phone screen for something true for one week.
+   Deliberately tighter than .section: it is an interruption, not a chapter. */
+.holiday-note { background: var(--mustard); color: var(--green); padding: clamp(20px, 3vw, 32px) 0; scroll-margin-top: 120px; }
+
+/* The one-line version, for pages where hours are not the subject. A full
+   band under the homepage hero measured 312px on a 390px phone -- most of the
+   first screen, to say something true for one week. This is one row that
+   points at the band instead. */
+.holiday-link {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--mustard); color: var(--green); text-decoration: none;
+  padding: 6px 20px; font-family: var(--label-font); font-weight: 900;
+  text-transform: uppercase; letter-spacing: .02em; font-size: clamp(.875rem, 1.4vw, .9375rem);
+}
+.holiday-link .star { color: var(--green); font-size: .9em; flex: 0 0 auto; }
+/* The row is centred on the line box, but the type is all caps, so its optical
+   centre sits above that. The arrow and star are nudged up to match the caps
+   rather than the box, which is what "aligned" actually looks like here. */
+.holiday-link .star, .holiday-link .icon { translate: 0 -1px; }
+.holiday-link .icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; flex: 0 0 15px; transition: translate .2s ease; }
+.holiday-link:hover .icon, .holiday-link:focus-visible .icon { translate: 3px -1px; }
+.holiday-link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* The hero smiley is absolutely positioned at right:8px, bottom:-84px -- it
+   hangs 84px BELOW the hero on purpose, so it lands on top of whatever comes
+   next, this link included. Centred text ran into it by 6px on a 390px phone.
+   Left-aligning below 560px clears it without reserving a magic number of
+   pixels that would go stale the moment the badge is resized. */
+@media (max-width: 560px) {
+  .holiday-link { justify-content: flex-start; padding-left: var(--gutter, 20px); padding-right: 104px; }
+}
+.holiday-note h2 {
+  font-family: var(--label-font); font-weight: 900; text-transform: uppercase;
+  letter-spacing: .02em; font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  margin: 0 0 clamp(10px, 1.4vw, 16px);
+}
+.holiday-note dl { margin: 0; display: grid; gap: 6px 28px; }
+/* Label and value on one line, the labels sharing a column so the days line up.
+   minmax(0,…) so a long shop list wraps instead of forcing the row wider. */
+.hn-row { display: grid; grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
+.holiday-note dt { font-weight: 700; }
+.holiday-note dd { margin: 0; }
+@media (max-width: 560px) {
+  /* Stacked: at this width the two columns leave the right-hand one too narrow
+     to hold "Every shop open except High Street Place" on fewer than three lines. */
+  .hn-row { grid-template-columns: 1fr; gap: 0; }
+  .hn-row + .hn-row { margin-top: 10px; }
+}

@@ -69,3 +69,46 @@
      width="297" height="294">
 {% endif %}
 {%- endmacro %}
+
+{# Holiday hours, in two sizes.
+
+   The full band lives on the locations page, where hours are the subject and
+   the height is earned. Everywhere else gets holiday_link: one line pointing
+   at it. Spelling the four days out under the homepage hero came to 312px on
+   a phone -- most of the screen, for something true for one week.
+
+   Neither is pinned to the top: the sticky header already carries the pickup
+   strip above the nav, and a third stacked bar is a lot of phone to give up.
+
+   data-promo-ends retires either one in the browser (base.html), and data-day
+   lets each row of the band retire on its own, so it always leads with the
+   next day that matters rather than one that has passed. #}
+{% macro holiday_link(site) -%}
+{% if site.holiday_notice %}
+<a class="holiday-link" href="/locations/#holiday-hours" data-promo-ends="{{ site.holiday_notice.ends }}">
+  {# The brand star, same idiom as the ".label" kickers ("* Our faves"), in
+     green rather than the usual mustard because the strip IS mustard. #}
+  <svg class="star" aria-hidden="true"><use href="#i-star"/></svg>
+  <span>Holiday hours</span>
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+{% endif %}
+{%- endmacro %}
+
+{% macro holiday_notice(site) -%}
+{% if site.holiday_notice %}
+<aside class="holiday-note" id="holiday-hours" data-promo-ends="{{ site.holiday_notice.ends }}" aria-label="{{ site.holiday_notice.heading }}">
+  <div class="wrap">
+    <h2>{{ site.holiday_notice.heading }}</h2>
+    <dl>
+      {% for d in site.holiday_notice.days %}
+      <div class="hn-row"{% if d.date %} data-day="{{ d.date }}"{% endif %}>
+        <dt>{{ d.when }}</dt>
+        <dd>{{ d.what }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</aside>
+{% endif %}
+{%- endmacro %}

@@ -1,5 +1,5 @@
 ﻿{% extends "base.html" %}
-{% from "_deco.html" import stars, smiley, promo_sticker %}
+{% from "_deco.html" import stars, smiley, promo_sticker, holiday_link %}
 {% block main %}
 {# Same split hero as Catering: headline left, the Breakfast Grilled Crack
    cut-out zoomed in and cropped by the band's edges, so it stays apart from
@@ -25,6 +25,8 @@
   <div class="badge-burst star-burst"></div>
   {{ smiley("hero-badge") }}
 </div>
+
+{{ holiday_link(site) }}
 
 <section class="section">
   <div class="wrap">

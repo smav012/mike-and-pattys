@@ -423,15 +423,26 @@
   });
 })();
 </script>
-{%- if site.gift_promo %}
-{# The build drops the promo after its end date, but only if something rebuilds
-   the site that day. This retires it in the browser too, on every page. #}
+{%- if site.gift_promo or site.holiday_notice %}
+{# The build drops dated things after their end date, but only if something
+   rebuilds the site that day. This retires them in the browser too, on every
+   page -- which is what actually carries it, since the site can go weeks
+   between builds.
+
+   The date is Boston's, not the visitor's: these are shop opening times, so a
+   customer reading this in another timezone still wants the day the shop is
+   having. #}
 <script>
 (function () {
-  var today = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD, local
+  var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   document.querySelectorAll('[data-promo-ends]').forEach(function (el) {
     var ends = el.getAttribute('data-promo-ends');
     if (!ends || today > ends) el.remove();
+  });
+  // A day that has been and gone is noise, so each row retires on its own and
+  // the band keeps leading with the next one that matters.
+  document.querySelectorAll('[data-day]').forEach(function (el) {
+    if (today > el.getAttribute('data-day')) el.remove();
   });
 })();
 </script>

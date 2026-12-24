@@ -1,0 +1,14 @@
+{
+  "_comment": "The holiday hours band, shown under the homepage hero and above the shop tiles on the locations page. Unlike the gift-card promo, the WORDING here is editable -- these dates move every year and nobody should need a developer to change them. Each day needs a 'date' in YYYY-MM-DD: the page uses it to drop days that have already passed, so on Dec 31 the band no longer leads with Christmas Eve. 'ends' is the last day the whole band shows, after which it retires twice over -- build.py leaves it out of the HTML, and the page removes it in the browser, so a site that has not rebuilt still stops showing it. Turn 'show' off to kill it immediately. Say what is OPEN rather than what is closed where you can: it is the question people actually have.",
+  "notice": {
+    "show": true,
+    "heading": "Holiday hours",
+    "ends": "2027-01-01",
+    "days": [
+      { "date": "2026-12-24", "when": "Christmas Eve", "what": "Every shop open except High Street Place" },
+      { "date": "2026-12-25", "when": "Christmas Day", "what": "Jamaica Plain only" },
+      { "date": "2026-12-31", "when": "New Year's Eve", "what": "Every shop open" },
+      { "date": "2027-01-01", "when": "New Year's Day", "what": "Every shop open except High Street Place" }
+    ]
+  }
+}

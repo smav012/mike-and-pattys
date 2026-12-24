@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set has_email_band = true %}{# the footer skips its own sign-up #}
-{% from "_deco.html" import stars, email_band %}
+{% from "_deco.html" import stars, email_band, holiday_notice %}
 {% block description %}Every Mike & Patty's: hours, addresses and online ordering.{% endblock %}
 {% block main %}
 <section class="page-head theme-green has-stars">
@@ -10,6 +10,8 @@
     <p class="lead">Hours, directions and ordering for every shop</p>
   </div>
 </section>
+{{ holiday_notice(site) }}
+
 {# One mint band: the shop tiles, then what's opening soon. #}
 <section class="section theme-mint loc-list">
   <div class="wrap">

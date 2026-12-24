@@ -46,6 +46,46 @@ content:
             description: 'YYYY-MM-DD. The promo disappears by itself after this date, even if nobody rebuilds the site and even if the switch above is still on.'
 
 
+  - name: holiday-hours
+    label: Holiday hours
+    type: file
+    path: site/content/holiday-hours.json
+    format: json
+    fields:
+      - name: notice
+        label: Holiday hours notice
+        type: object
+        fields:
+          - name: show
+            label: Show the holiday hours
+            type: boolean
+            description: 'Turns on the band on the Locations page and the "Updated holiday hours" link under the homepage hero, together. Turn it off to remove both at once.'
+          - name: heading
+            label: Heading
+            type: string
+            description: 'Shown above the list on the Locations page, e.g. "Holiday hours".'
+          - name: ends
+            label: Last day to show it
+            type: date
+            description: 'YYYY-MM-DD, normally the last day in the list below. The whole notice disappears by itself after this date, even if nobody rebuilds the site and even if the switch above is still on.'
+          - name: days
+            label: Days
+            type: list
+            description: 'One row per day. Days that have already passed drop off on their own, so the list always leads with the next one. Say what is OPEN rather than what is closed where you can -- that is the question people actually have.'
+            fields:
+              - name: date
+                label: Date
+                type: date
+                description: 'YYYY-MM-DD. Not shown to anyone: it is what makes the row disappear once the day has passed. Get it wrong and the row goes early or lingers.'
+              - name: when
+                label: Day name
+                type: string
+                description: 'What people call it, e.g. "Christmas Eve" or "New Year''s Day".'
+              - name: what
+                label: What is open
+                type: string
+                description: 'e.g. "Every shop open except High Street Place", or "Jamaica Plain only".'
+
   - name: catering
     label: Catering page
     type: file
