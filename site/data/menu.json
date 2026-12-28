@@ -447,6 +447,12 @@
           "at": [
             "newton"
           ]
+        },
+        {
+          "name": "Lemonade + Tea",
+          "at": [
+            "newton"
+          ]
         }
       ]
     },
@@ -532,6 +538,24 @@
           "name": "Bottled Iced Tea",
           "at": [
             "lexington",
+            "newton"
+          ]
+        },
+        {
+          "name": "Cranberry Juice",
+          "at": [
+            "newton"
+          ]
+        },
+        {
+          "name": "Apple Juice",
+          "at": [
+            "newton"
+          ]
+        },
+        {
+          "name": "Orange Mango Juice",
+          "at": [
             "newton"
           ]
         }
