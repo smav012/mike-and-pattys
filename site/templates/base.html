@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% set page_title %}{% if title %}{{ title }} · Mike &amp; Patty's{% else %}Mike &amp; Patty's · Boston's favorite sandwich spot since 2008{% endif %}{% endset %}
 <title>{{ page_title }}</title>
-<meta name="description" content="{% block description %}Breakfast sandwiches on house-made bread at seven Boston-area shops. Order ahead, find a location or book catering.{% endblock %}">
+<meta name="description" content="{% block description %}Breakfast sandwiches on house-made bread at seven Boston-area shops. Order ahead, find a location, or book catering.{% endblock %}">
 {# Link previews (Facebook, Instagram DMs, iMessage, Slack, LinkedIn, X). Every page
    shares one image, static/og/share.png (1200 x 630); site_url is the domain the
    build is for (preview or live), since these need absolute URLs. #}
@@ -125,7 +125,7 @@
       {# Email list lives in Square Marketing: the button opens Square's own sign-up. #}
       {% if not has_email_band %}<div class="footer-email">
         <p class="footer-email-title">Get the M&amp;P email</p>
-        <p>New sandos, openings and deals.</p>
+        <p>New sandos, openings, and deals.</p>
         {{ email_form(site, "footer") }}
       </div>{% endif %}
     </div>

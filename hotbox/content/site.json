@@ -1,6 +1,6 @@
 {
   "_comment": "DRAFT COPY. Rewritten from eathotbox.com, which reads in the register the M&P brand sheet rules out. Hot Box shares a counter and a location record with M&P Bow Market, so address and map come from locations/_menu/menu-locations.json (slug bow-market) -- keep them in step. Anything still marked UNCONFIRMED needs checking; the build counts them.",
-  "description": "South Shore bar pizza, subs and burgers in Bow Market, Somerville. Order ahead for pickup.",
+  "description": "South Shore bar pizza, subs, and burgers in Bow Market, Somerville. Order ahead for pickup.",
   "town": "Bow Market, Somerville",
   "address": "5 Bow Market Way, Somerville MA 02143",
   "maps_url": "https://maps.app.goo.gl/CMDiMfzDwVdcPEob9",
@@ -75,7 +75,7 @@
     },
     {
       "q": "Is there anything vegetarian?",
-      "a": "Yes — the Tomato Pie, Classic, Onion & Mushroom and Spicy Pickle pizzas are all meat-free. Ask about the fryer if that matters to you."
+      "a": "Yes — the Tomato Pie, Classic, Onion & Mushroom, and Spicy Pickle pizzas are all meat-free. Ask about the fryer if that matters to you."
     }
   ],
   "about": {
@@ -142,7 +142,7 @@
       },
       {
         "title": "Good at all three",
-        "text": "Mike & Patty's, Flourhouse Bakery and Hot Box run on the same account."
+        "text": "Mike & Patty's, Flourhouse Bakery, and Hot Box run on the same account."
       },
       {
         "title": "Offers and birthdays",
@@ -152,7 +152,7 @@
     "fine_print": "Takes a minute. You finish signing up on Square, who run the programme."
   },
   "gift_cards": {
-    "lead": "One card, good at Hot Box, Mike & Patty's and Flourhouse Bakery. Send one, buy a stack for the team, reload a card or check a balance.",
+    "lead": "One card, good at Hot Box, Mike & Patty's, and Flourhouse Bakery. Send one, buy a stack for the team, reload a card, or check a balance.",
     "note": "Checkout runs on Square."
   },
   "_open_questions": [

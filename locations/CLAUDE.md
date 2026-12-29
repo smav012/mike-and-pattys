@@ -34,6 +34,13 @@ Charlestown (opening — 297 Main Street, Charlestown MA 02129).
 - Voice is playful, concrete, plain-spoken ("GOOD EATS AHEAD"). Avoid generic
   marketing constructions — "not just X, but Y", "where tradition meets
   innovation", "culinary creation". Copy in that register gets rewritten.
+- **Oxford commas, always** (settled 2026-12-29): "sourdough, multigrain, and
+  batards", never "multigrain and batards" at the end of a list of three or
+  more. Two-item joins take no comma ("picked up or delivered"). The whole of
+  `site/` was swept for this; `hotbox/` has not been, so watch for it there.
+  **Customer reviews are quotes and are never edited** — `reviews.json` has
+  three missing serial commas that stay missing, because fixing someone's
+  punctuation is still changing what they are recorded as having said.
 
 ## Brand palette (official brand sheet, 2026-09)
 

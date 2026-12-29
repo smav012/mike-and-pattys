@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_deco.html" import stars, promo_line, promo_sticker %}
-{% block description %}Mike & Patty's gift cards: send one to a friend, buy in bulk, reload a card or check a balance. Good at every Mike & Patty's.{% endblock %}
+{% block description %}Mike & Patty's gift cards: send one to a friend, buy in bulk, reload a card, or check a balance. Good at every Mike & Patty's.{% endblock %}
 {% block main %}
 {# Square's gift card page, framed. Square allows framing (no X-Frame-Options or
    frame-ancestors). Safari blocks cookies inside frames, so a checkout can fail
@@ -9,7 +9,7 @@
   {{ stars([("left:4%;bottom:14%", 26, 12, "m"), ("right:6%;top:12%", 16, -10, "g!"), ("left:16%;top:18%", 12, 20, "m!")]) }}
   <div class="wrap">
     <h1>Gift cards</h1>
-    <p class="lead">Good eats ahead. Send one to a friend, buy a stack for the team, reload a card or check your balance.</p>
+    <p class="lead">Good eats ahead. Send one to a friend, buy a stack for the team, reload a card, or check your balance.</p>
   </div>
   {# The same fanned stack as the homepage, but here the cards ARE the subject,
      so they fan on arrival instead of waiting for a hover the page may never
