@@ -48,3 +48,14 @@
 # the home page.
 /s/stories               https://order.eathotbox.com/s/stories           301!
 /s/stories/*             https://order.eathotbox.com/s/stories/:splat    301!
+
+# --- Legacy paths and icon probes (added 2026-12-29) ----------------------
+# From Netlify's "resources not found", Dec 22-29.
+/contact-us          /contact/      301
+/sitemap_index.xml   /sitemap.xml   301
+/wp-sitemap.xml      /sitemap.xml   301
+
+# Clients that guess icon paths rather than read the declared <link>.
+/apple-touch-icon-precomposed.png           /apple-touch-icon.png   301
+/apple-touch-icon-240x240.png               /apple-touch-icon.png   301
+/apple-touch-icon-240x240-precomposed.png   /apple-touch-icon.png   301

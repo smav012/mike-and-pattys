@@ -85,3 +85,22 @@ https://www.flourhousebakery.com/*              https://www.mikeandpattys.com/lo
 /s/*                    https://order.mikeandpattys.com/s/:splat         301
 /product/*              https://order.mikeandpattys.com/product/:splat   301
 /shop/*                 https://order.mikeandpattys.com/shop/:splat      301
+
+# --- Legacy icon probes (added 2026-12-29) --------------------------------
+# From Netlify's "resources not found", Dec 22-29. The site's own icons are
+# declared correctly and serve fine; these are clients that GUESS icon paths
+# instead of reading the HTML -- crawlers, link unfurlers, old iOS bookmarks.
+# ~950 requests a week between them. Not a cost item (about 2 credits a
+# month), just noise that hides real 404s in the log.
+/apple-touch-icon-precomposed.png           /apple-touch-icon.png   301
+/apple-touch-icon-240x240.png               /apple-touch-icon.png   301
+/apple-touch-icon-240x240-precomposed.png   /apple-touch-icon.png   301
+
+# Icon URLs from the Square era, still in caches and crawler indexes. Every
+# request seen under this hash has been an icon (icon_180x180..., the old
+# m&pfavicon2.png), so the whole directory goes to the current one.
+/uploads/b/b527f320-9913-11ee-95a8-770726d591ff/*   /apple-touch-icon.png   301
+
+# Yoast-style sitemap names, probed by SEO crawlers that assume WordPress.
+/wp-sitemap.xml      /sitemap.xml   301
+/sitemap_index.xml   /sitemap.xml   301

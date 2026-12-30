@@ -66,11 +66,22 @@ white 9.62:1, **OG Green 2.41:1**.
 
 ## Fonts — four faces, not two
 
-All self-hosted on mikeandpattys.com and served with
-`access-control-allow-origin: *` (verified 2026-09-02), so they load
-cross-origin from GitHub Pages or anywhere else.
+**They are NOT on mikeandpattys.com any more** (re-verified 2026-12-29).
+That was true while the apex was Square; since the move to Netlify those
+`/uploads/b/e73c.../` URLs return 404. Older notes saying "self-hosted on
+mikeandpattys.com" are wrong.
 
-Base: `https://www.mikeandpattys.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/`
+The live locations site loads them from Square's own CDN, which still serves
+them with `access-control-allow-origin: *`:
+
+Base: `https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/`
+
+**This is a live dependency on Square infrastructure for a brand that has
+left Square.** All four faces returned 200 on 2026-12-29, but nothing holds
+that CDN open -- if the Square account lapses, every page using these fonts
+falls back to system sans at once. Copying the four files into the repo and
+serving them from the site itself would end the dependency; until that is
+done, treat the CDN as borrowed, not owned.
 
 | Face | File |
 |---|---|
