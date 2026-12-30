@@ -1,0 +1,30 @@
+# locations.mikeandpattys.com — a THIRD Netlify site from this repo.
+#
+# DRAFT, added 2026-12-29. This file does nothing until someone creates the
+# Netlify site with "Base directory = locations". Until then GitHub Pages
+# still serves locations.mikeandpattys.com and nothing here is read.
+#
+# Why it exists: Pages is the one thing forcing this repo to stay public --
+# Pages will not serve a private repo on the Free plan, and locations/ holds
+# the paths printed on QR posters. Moving the site here frees the repo to go
+# private without a GitHub plan. See docs/LOCATIONS-ON-NETLIFY.md.
+#
+# There is no build step. This reproduces exactly what
+# .github/workflows/pages.yml does: copy locations/ to the site root, leaving
+# out anything starting with "_" or "." and all Markdown. That keeps
+# _template/ and _menu/ unpublished and serves /charlestown/ from the root,
+# which is where the printed QR codes point. Never rename a location folder.
+#
+# The '_*' exclude also covers the _site output dir itself, which matters
+# here because (unlike the Pages job) the build runs INSIDE locations/.
+[build]
+  base    = "locations"
+  # CNAME and netlify.toml are build-system artefacts, not site content:
+  # Pages needs CNAME in the repo, but neither should be served here.
+  command = "mkdir -p _site && rsync -a --delete --exclude='_*' --exclude='.*' --exclude='*.md' --exclude='CNAME' --exclude='netlify.toml' ./ _site/"
+  publish = "_site"
+  # Skip the build when a push touches nothing this site serves. Runs from the
+  # base dir; exit 0 = skip, 1 = build.
+  ignore  = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+# 404.html at the root is picked up by Netlify automatically, same as Pages.
