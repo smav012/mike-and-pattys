@@ -66,22 +66,30 @@ white 9.62:1, **OG Green 2.41:1**.
 
 ## Fonts — four faces, not two
 
-**They are NOT on mikeandpattys.com any more** (re-verified 2026-12-29).
-That was true while the apex was Square; since the move to Netlify those
-`/uploads/b/e73c.../` URLs return 404. Older notes saying "self-hosted on
-mikeandpattys.com" are wrong.
+**Self-hosted in this repo since 2026-12-30.** Both sites serve their own
+copy, so there is no cross-origin fetch and no CORS to maintain:
 
-The live locations site loads them from Square's own CDN, which still serves
-them with `access-control-allow-origin: *`:
+| Site | Files | URL |
+|---|---|---|
+| mikeandpattys.com | `site/static/fonts/` | `/fonts/<file>` |
+| locations.mikeandpattys.com | `locations/assets/fonts/` | `/assets/fonts/<file>` |
 
-Base: `https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/`
+History worth keeping: they were on mikeandpattys.com while the apex was
+Square, then those URLs started 404ing at the Netlify move and the sites
+quietly fell back to loading them from Square's CDN
+(`e73c79618ff1da015b84.cdn6.editmysite.com`) -- a live dependency on Square
+for a brand that had left it. Nothing held that CDN open. Any note saying
+the faces live on mikeandpattys.com or on a CDN is out of date.
 
-**This is a live dependency on Square infrastructure for a brand that has
-left Square.** All four faces returned 200 on 2026-12-29, but nothing holds
-that CDN open -- if the Square account lapses, every page using these fonts
-falls back to system sans at once. Copying the four files into the repo and
-serving them from the site itself would end the dependency; until that is
-done, treat the CDN as borrowed, not owned.
+`locations/square-sections/header-bar.js` still points at the Square CDN **on
+purpose**: it is injected into a Square-hosted page on another origin, where
+a root-relative `/fonts/` path would resolve against Square, not us.
+
+The filenames keep the foundry's version stamp, so a new cut arrives as a new
+filename and `/fonts/*` is cached `immutable` for a year (`site/static/_headers`).
+Fonts are fetched in CORS mode even same-origin -- that is why the
+`<link rel=preload>` in `base.html` keeps `crossorigin`. Drop it and the
+browser fetches each file twice.
 
 | Face | File |
 |---|---|

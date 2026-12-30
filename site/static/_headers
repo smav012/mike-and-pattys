@@ -49,3 +49,12 @@
 # The share card is requested with ?v=<content hash>, so it is safe to pin.
 /og/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The Benton faces, self-hosted here since 2026-12-30 (they used to come from
+# Square's CDN; see docs/SITE-PLAN.md). The filenames carry the foundry's own
+# version stamp -- a new cut arrives as a new filename -- so these are safe to
+# pin hard. Fonts are fetched in CORS mode even same-origin, which is why the
+# <link rel=preload> in base.html keeps its crossorigin attribute.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *

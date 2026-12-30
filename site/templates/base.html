@@ -30,9 +30,8 @@
 {# Fonts live on Square's CDN (see @font-face in site.css; these URLs must match it).
    Connect early and fetch the two used above the fold on every page: headings
    (ExtraComp Black) and body text (Regular). #}
-<link rel="preconnect" href="https://e73c79618ff1da015b84.cdn6.editmysite.com" crossorigin>
-<link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans%20ExtraComp%20Black_1723575496.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="https://e73c79618ff1da015b84.cdn6.editmysite.com/uploads/b/e73c79618ff1da015b842ba2db40f8f7f27c3bbc172f2b63b8b5d1561d835e69/BentonSans-Regular_1723575608.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/fonts/BentonSans%20ExtraComp%20Black_1723575496.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="/fonts/BentonSans-Regular_1723575608.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={{ css_v }}">
 {# GA only on the real domain. Netlify sets URL to the primary domain on deploy
    previews too, so the build-time `live` flag can't tell a preview apart: GA
